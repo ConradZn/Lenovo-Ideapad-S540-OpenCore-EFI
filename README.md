@@ -1,130 +1,131 @@
-# Lenovo IdeaPad S540 OpenCore EFI (macOS Tahoe 26.x)
+# Lenovo IdeaPad S540-14IWL (`81ND`) OpenCore EFI — macOS Tahoe 26.x
 
 <img width="1344" height="756" alt="Snímek obrazovky 2026-11-22 v 20 23 33" src="https://github.com/user-attachments/assets/d8b4a400-fd95-406d-af3e-b06e6e1a40bb" />
 
 ![macOS](https://img.shields.io/badge/macOS-Tahoe%2026.x-black?style=for-the-badge&logo=apple)
 ![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-blue?style=for-the-badge)
-![Release](https://img.shields.io/badge/Release-v3.0-purple?style=for-the-badge)
-![Image](https://img.shields.io/badge/Installer-Olarila%20Vanilla%20Tahoe-orange?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Stable-brightgreen?style=for-the-badge)
+![Release](https://img.shields.io/badge/Release-v1.0--Reborn-purple?style=for-the-badge)
+![SMBIOS](https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-informational?style=for-the-badge)
+![Status](https://img.shields.io/badge/ocvalidate-0%20Errors-brightgreen?style=for-the-badge)
 
-Custom **OpenCore 1.0.8** EFI configuration tailored for the **Lenovo IdeaPad S540** (Whiskey Lake / Comet Lake iGPU `00009B3E`, iGPU-only without NVIDIA dGPU), installed using the **Olarila Vanilla macOS Tahoe** image. Tuned for responsive CPU performance (`CPUFriend`), clean S3 sleep/wake, custom 9-port USB mapping (`UTBMap`), **OpenCanopy** GUI (`Flavours-NewAppleDisk`), and **OCLP-Mod** Intel Wi-Fi & Audio patching.
-
----
-
-## 📋 Changelog & Updates (`v3.0`)
-
-- **Critical Sleep / Wake ACPI Fix:** Disabled broken orphan ACPI renames (`_PTS → ZPTS`, `_WAK → ZWAK`, `GPRW → XPRW`) that had no companion SSDTs and prevented native ACPI sleep/wake routines from executing, fixing post-sleep CPU/power degradation.
-- **Activated `SSDT-XOSI.aml` (`_OSI → XOSI`):** Added the missing `_OSI → XOSI` ACPI rename patch so Windows ACPI mode, `GPI0` interrupts for the I2C precision trackpad, and Lenovo EC power/thermal paths initialize properly.
-- **More Responsive CPU Power Management (`CPUFriend`):** Retuned `CPUFriendDataProvider.kext` across both frequency vectors to **`EPP 0x20`** (from `0x40`) and **`PerfBias 0x02`** (from `0x05`) while keeping `LFM 800 MHz` and `HWP` enabled for snappier Turbo Boost ramp-up.
-- **Custom 9-Port USB Map (`UTBMap.kext`):** Replaced generic `UTBDefault.kext` with a custom **`USBToolBox` (`UTBMap.kext`)** mapping all **9 ports** (`2× USB-A`, `1× USB-C`, and `3× Internal` for Bluetooth/camera/reader) and disabled unnecessary `XHCI-unsupported.kext`.
-- **Cleaned Up Unused ACPI & Kexts:** Disabled `SSDT-NDGP_OFF-Air14IML.aml` (not needed on iGPU-only S540 models without NVIDIA dGPU), disabled desktop-only `SMCSuperIO.kext`, and set `Misc → Debug → Target = 0`.
-- **OpenCanopy GUI Theme (`Flavours-NewAppleDisk`):** Enabled `OpenCanopy.efi` (`PickerMode = External`, `PickerAttributes = 145` for Flavour icons) with the `chris1111\Flavours-NewAppleDisk` theme (includes macOS Tahoe `Apple26` & Windows 11 icons).
-- **OCLP-Mod Ready:** Preserved full `IOSkywalkFamily` downgrade stack (`Kernel → Block`, `IOSkywalkFamily`, `IO80211FamilyLegacy`, `AirPortBrcmNIC`, `AMFIPass`, `AirportItlwm`), `AppleALC` (`layout-id = 15`), `SecureBootModel = Disabled`, and `csr-active-config = 030A0000`.
+Completely rebuilt **OpenCore 1.0.8** EFI tailored specifically for the **Lenovo IdeaPad S540-14IWL (`81ND`, Intel Core i3-8145U Whiskey Lake-U, Intel UHD Graphics 620, Intel Wi-Fi 6E AX210, Synaptics CX8070 Audio)** running **macOS Tahoe 26.x**. Every ACPI SSDT was compiled directly from this laptop's dumped DSDT (`LENOVO CB-01`) and both included configurations pass `ocvalidate` with **0 errors**.
 
 ---
 
-## 💻 Hardware Specifications
+## 📋 Changelog — `v1.0-Reborn`
 
-| Component | Specification | Status |
+> **Complete Ground-Up Rebuild:** All previous legacy releases (`v1.0` – `v3.1-experimental`) were retired and replaced with a clean, hardware-exact OpenCore 1.0.8 build generated from scratch for this exact Lenovo IdeaPad S540-14IWL (`81ND`).
+
+- **Rebuilt Completely From Scratch on OpenCore `1.0.8`:** Clean `config.plist` generated directly from OpenCore 1.0.8 `Sample.plist`, verified with `ocvalidate` (**0 errors, 0 missing files**).
+- **Custom DSDT-Matched ACPI SSDTs (6× `.aml`, 0 compiler errors/warnings):**
+  - `SSDT-PLUG.aml` targeting the exact `\_SB.PR00` processor scope for native XCPM power management.
+  - `SSDT-AWAC.aml` setting `STAS = 1` to disable `AWAC` and enable native `RTC`.
+  - `SSDT-EC-USBX.aml` adding a laptop-safe dummy `EC` under `\_SB.PCI0.LPCB` (keeping real `EC0` intact for battery/keyboard) + USB power properties (`USBX`).
+  - `SSDT-PNLF.aml` (`_UID = 0x13`) under `\_SB.PCI0.GFX0` for native Coffee/Whiskey Lake backlight control.
+  - `SSDT-XOSI.aml` + `_OSI → XOSI` patch for Windows 2015 ACPI mode (`I2C0.TPAD` + `GPI0 INT34BB`).
+  - `SSDT-SBUS-MCHC.aml` adding `MCHC` and `SBUS.BUS0`.
+- **Dual Intel Wi-Fi 6E AX210 (`8086:2725`) Support for macOS Tahoe:**
+  - **`config.plist` (Default):** Uses native macOS Tahoe WCL **`AirportItlwm-Tahoe.kext` (`v2.4.0`)** + `itlwm_he=1` (802.11ax / Wi-Fi 6) + `AMFIPass.kext` (`v1.4.1`) — works out of the box including in Installer/Recovery without root patches.
+  - **`config-IOSkywalk.plist` (Ready-to-Swap Alternative):** Pre-configured with the full OCLP **`IOSkywalkFamily.kext` (`v1.2.0`) + `IO80211FamilyLegacy.kext` (`v1.0.0`) + `AirportItlwm-Ventura.kext` (`v2.3.0`) + `AMFIPass.kext` + `Kernel → Block com.apple.iokit.IOSkywalkFamily`** stack (just rename to `config.plist` if you prefer OCLP-Mod Modern Wireless root patching).
+- **Intel AX210 Bluetooth (`8087:0032` on `HS10`):** Updated to `IntelBluetoothFirmware` (`v2.4.0`), `IntelBTPatcher`, and `BlueToolFixup` (`v2.7.2`) with `-ibtcompatbeta` and NVRAM BT initialization keys.
+- **macOS 26 Tahoe Analog Audio Fix (`SimpleHDA` + `AppleALC`):** Added **`SimpleHDA.kext` (`v1.0.2`)** + `DisableLinkeditJettison = true` alongside **`AppleALC.kext` (`v1.9.8`)** with `layout-id = 15` (`0F000000`) for the **Synaptics/Conexant CX8070** (`14F1:1F86`) codec — restores onboard audio removed in macOS Tahoe without breaking SSV.
+- **Exact Whiskey Lake iGPU & Laptop Hardware Tuning:** Configured `Intel UHD Graphics 620` (`8086:3EA0` → spoof `3EA5`, `AAPL,ig-platform-id = 0900A53E`, `stolenmem = 19 MB`, `fbmem = 9 MB`), `VoodooI2C 2.9.1` + `VoodooI2CHID` (without duplicate `VoodooInput`), `ECEnabler 1.0.6` + `SMCBatteryManager`, `BrightnessKeys 1.0.3`, and `NVMeFix 1.1.3`.
+
+---
+
+## 💻 Exact Hardware Specifications
+
+| Component | Exact Hardware (`Lenovo IdeaPad S540-14IWL / 81ND`) | Status |
 | :--- | :--- | :--- |
-| **Model** | Lenovo IdeaPad S540 (iGPU-only, no NVIDIA dGPU) | ✅ Supported |
-| **CPU** | Intel Core i3 / i5 / i7 (Whiskey Lake 8th Gen / Comet Lake 10th Gen) | ✅ Full XCPM + CPUFriend (`EPP 0x20`) |
-| **iGPU** | Intel UHD Graphics 620 (`00009B3E`, `2048 MB` unified VRAM, HDMI LSPCON) | ✅ Full Metal Acceleration |
-| **Audio** | Realtek ALC (`AppleALC.kext`, `layout-id = 15` + OCLP-Mod Sound Fix) | ✅ Working |
-| **Wi-Fi & Bluetooth** | Intel Wireless (`OCLP-Mod` + `AirportItlwm` + `IntelBluetoothFirmware`) | ✅ Working |
-| **USB Ports** | Custom 9-port `UTBMap.kext` (2× USB-A, 1× USB-C, 3× Internal) | ✅ Fully Mapped |
-| **Trackpad** | I2C Precision Touchpad (`VoodooI2C` + `VoodooI2CHID` + `GPI0`) | ✅ Native MT2 Gestures |
-| **Keyboard** | PS/2 Internal Keyboard (`VoodooPS2Controller` + `BrightnessKeys`) | ✅ Working |
-| **Sleep / Wake** | Native ACPI `_PTS`/`_WAK` restored, `HibernateMode = None` | ✅ Working |
-| **Boot Picker** | OpenCanopy GUI (`chris1111\Flavours-NewAppleDisk`) | ✅ Working |
-| **SMBIOS** | `MacBookPro16,2` | ✅ Native Tahoe Support |
+| **Model / Board** | Lenovo IdeaPad S540-14IWL (`81ND`, `LNVNB161216`, BIOS `AHCN28WW(V2.05)`) | ✅ Supported |
+| **CPU** | Intel Core i3-8145U (Whiskey Lake-U, 2C/4T, `0x806EB`) | ✅ Native XCPM (`SSDT-PLUG` on `\_SB.PR00`) |
+| **iGPU** | Intel UHD Graphics 620 (`VEN_8086&DEV_3EA0`, 1920×1080 @ 60 Hz) | ✅ Full Metal (`0900A53E`, spoof `3EA5`) |
+| **Audio** | Intel Cannon Point-LP (`8086:9DC8`) + Synaptics/Conexant **CX8070** (`14F1:1F86`) | ✅ Working (`AppleALC` `layout-id=15` + `SimpleHDA`) |
+| **Wi-Fi** | Intel Wi-Fi 6E **AX210** 160MHz (`VEN_8086&DEV_2725`) | ✅ Working (`AirportItlwm-Tahoe` + `IOSkywalk` alt) |
+| **Bluetooth** | Intel Wireless Bluetooth (`USB\VID_8087&PID_0032`, port `HS10`) | ✅ Working (`IntelBluetoothFirmware` + `BlueToolFixup`) |
+| **NVMe SSD** | SK Hynix `HFM128GDHTNG-831` (128 GB) | ✅ Working (`NVMeFix`, **BIOS must be AHCI**) |
+| **Trackpad** | I2C HID Precision Touchpad (`ACPI\MSFT0001` on `\_SB.PCI0.I2C0.TPAD`, `GPI0 INT34BB`) | ✅ Native MT2 Gestures (`VoodooI2C` + `VoodooI2CHID`) |
+| **Keyboard** | Internal PS/2 Keyboard (`\_SB.PCI0.LPCB.PS2K`) | ✅ Working (`VoodooPS2Controller` + `BrightnessKeys`) |
+| **Camera** | Integrated USB Camera (`VID_13D3&PID_56B2`, port `HS06`) | ✅ Working |
+| **Battery / EC** | `\_SB.PCI0.LPCB.EC0` (`ACPI\PNP0C09`) | ✅ Working (`SMCBatteryManager` + `ECEnabler`) |
+| **SMBIOS** | `MacBookPro16,2` | ✅ Natively Supported on macOS 26 Tahoe |
+| **Fingerprint** | Synaptics UWP WBDI SGX (`VID_06CB&PID_00BE`, port `HS07`) | ❌ Unsupported on macOS |
+| **SD Card Reader** | BayHubTech Integrated MMC/SD (`VEN_1217&DEV_8621`) | ❌ Unsupported on macOS |
 
 ---
 
 ## 📂 EFI Structure (`ACPI`, `Drivers` & `Kexts`)
 
 ### ACPI (`EFI/OC/ACPI/`)
-- `SSDT-PLUG.aml` — Enables native Intel `X86PlatformPlugin` (XCPM) CPU power management
-- `SSDT-EC.aml` & `SSDT-USBX.aml` — Embedded Controller fix & USB power properties
-- `SSDT-XOSI.aml` — Windows `_OSI` spoofing (paired with `_OSI → XOSI` patch)
-- `SSDT-GPI0.aml` — Enables GPIO controller for `VoodooI2C` trackpad interrupts
-- `SSDT-TPAD-Air14IML.aml` & `SSDT-RMCF-Air14IML.aml` — I2C precision trackpad (`TPXX`) configuration
-- `SSDT-PNLF.aml` — Native macOS backlight control (paired with `PNLF → XNLF`)
-- `SSDT-RTCAWAC.aml` — System clock compatibility patch
-- `SSDT-PMC.aml` — Native NVRAM support
-- `SSDT-ALS0.aml` — Ambient Light Sensor device
-- `SSDT-MCHC.aml` & `SSDT-SBUS.aml` — Memory Controller & SMBus support
-- *(Disabled: `SSDT-NDGP_OFF-Air14IML.aml` — only needed if your model has a discrete NVIDIA GPU)*
+- `SSDT-PLUG.aml` — CPU XCPM power management (`\_SB.PR00`)
+- `SSDT-AWAC.aml` — Disables `AWAC` and enables native `RTC` (`STAS = 1`)
+- `SSDT-EC-USBX.aml` — Dummy `EC` under `\_SB.PCI0.LPCB` + `USBX` power properties
+- `SSDT-PNLF.aml` — Native backlight control (`_UID = 0x13` on `\_SB.PCI0.GFX0`)
+- `SSDT-XOSI.aml` — Windows 2015 `_OSI` spoofing (paired with `_OSI → XOSI` patch)
+- `SSDT-SBUS-MCHC.aml` — `MCHC` and `SBUS.BUS0` devices
 
 ### UEFI Drivers (`EFI/OC/Drivers/`)
-- `HfsPlus.efi` — HFS+ filesystem support
 - `OpenRuntime.efi` — OpenCore runtime services
-- `OpenCanopy.efi` — Graphical boot picker (`chris1111\Flavours-NewAppleDisk`, `PickerAttributes = 145`)
-- `ResetNvramEntry.efi` — Reset NVRAM option in boot picker
+- `HfsPlus.efi` — HFS+ filesystem driver
+- `ResetNvramEntry.efi` — Reset NVRAM option in OpenCore picker
 
 ### Kexts (`EFI/OC/Kexts/`)
-- `Lilu.kext` (`v1.7.3`) — Core patching engine
-- `VirtualSMC.kext` (`v1.3.8`) + `SMCProcessor.kext`, `SMCBatteryManager.kext`, `SMCLightSensor.kext` — SMC emulation & laptop sensors *(desktop-only `SMCSuperIO.kext` disabled)*
-- `YogaSMC.kext` (`v1.5.3`) — Lenovo EC integration, Fn keys & thermal/battery sensors
-- `CPUFriend.kext` (`v1.3.0`) + `CPUFriendDataProvider.kext` — Custom power profile (`EPP 0x20`, `PerfBias 0x02`, `LFM 800 MHz`)
-- `WhateverGreen.kext` (`v1.7.1`) — iGPU framebuffer (`00009B3E`), HDMI LSPCON & Metal acceleration
-- `AppleALC.kext` (`v1.9.8`) — Onboard audio (`layout-id = 15` via `DeviceProperties`)
-- `BrightnessKeys.kext` (`v1.0.4`) — Native brightness hotkeys
-- `NVMeFix.kext` (`v1.1.4`) — Improved NVMe SSD power management
-- `USBToolBox.kext` (`v1.2.0`) + `UTBMap.kext` — Custom 9-port USB map (2× USB-A, 1× USB-C, 3× Internal)
-- `VoodooPS2Controller.kext` (`v2.3.7`, keyboard plugin only) — Internal keyboard
-- `VoodooI2C.kext` (`v2.9.1`) + `VoodooI2CHID.kext` — I2C Precision Touchpad & multi-touch gestures
-- **OCLP-Mod Wireless Stack:** `IOSkywalkFamily.kext` (+ `Kernel → Block`), `IO80211FamilyLegacy.kext` (+ `AirPortBrcmNIC.kext`), `AMFIPass.kext` (`v1.4.1`), `AirportItlwm.kext` (`v2.3.0`), `IntelBluetoothFirmware.kext` (`v2.5.0`), `IntelBTPatcher.kext` (`v2.5.0`), `BlueToolFixup.kext` (`v2.7.3`)
+- `Lilu.kext` (`v1.7.2`) — Core patching engine
+- `VirtualSMC.kext` (`v1.3.8`) + `SMCProcessor.kext`, `SMCBatteryManager.kext` — SMC emulation & battery/CPU sensors
+- `ECEnabler.kext` (`v1.0.6`) — Allows `SMCBatteryManager` to read >8-bit EC battery fields without DSDT battery patches
+- `WhateverGreen.kext` (`v1.7.1`) — Intel UHD 620 framebuffer & Metal patches
+- `AppleALC.kext` (`v1.9.8`) + `SimpleHDA.kext` (`v1.0.2`) — Synaptics CX8070 audio (`layout-id = 15`) with Tahoe `AppleHDA` restoration
+- `NVMeFix.kext` (`v1.1.3`) — NVMe SSD power management
+- `BrightnessKeys.kext` (`v1.0.3`) — Native ACPI brightness hotkeys
+- `RestrictEvents.kext` (`v1.1.6`) — System event & update compatibility
+- `AMFIPass.kext` (`v1.4.1`) — AMFI compatibility for Tahoe wireless/legacy kexts
+- `VoodooPS2Controller.kext` (`v2.3.7`, keyboard plugin only) — Internal PS/2 keyboard
+- `VoodooI2C.kext` (`v2.9.1`) + `VoodooI2CHID.kext` — I2C0 HID precision trackpad & multitouch gestures
+- **Bluetooth Stack:** `IntelBluetoothFirmware.kext` (`v2.4.0`), `IntelBTPatcher.kext`, `BlueToolFixup.kext` (`v2.7.2`)
+- **Wi-Fi Stack (both included):**
+  - Default (`config.plist`): `AirportItlwm-Tahoe.kext` (`v2.4.0` native Tahoe WCL)
+  - Alternative (`config-IOSkywalk.plist`): `IOSkywalkFamily.kext` (`v1.2.0`, + `Kernel → Block`), `IO80211FamilyLegacy.kext` (`v1.0.0`), `AirportItlwm-Ventura.kext` (`v2.3.0`)
+
+---
+
+## ⚙️ Required BIOS Settings
+
+- **Storage / SATA Controller Mode:** **`AHCI`** *(CRITICAL — Windows ships with Intel RST/RAID `8086:282A`; macOS will not see the SK Hynix NVMe SSD until switched to AHCI!)*
+- **Secure Boot:** `Disabled`
+- **Fast Boot:** `Disabled`
+- **Intel PTT / SGX:** `Disabled` (recommended)
 
 ---
 
 ## 🚀 USB Creation & Installation Guide (Windows)
 
-### 1. Download & Flash the RAW Image
-1. Download the **Olarila Vanilla RAW Image (macOS Tahoe)**. Here: https://www.mediafire.com/file_premium/zni17vl0io4k7t1/Olarila_Tahoe_26.7.1.raw/file?action=check
-2. Open **balenaEtcher**, select the downloaded `.raw` image, choose your USB flash drive, and click **Flash!**.
-
-### 2. Partition Setup (MiniTool Partition Wizard)
-1. Open **MiniTool Partition Wizard** on Windows and locate your flashed USB drive.
-2. Right-click the small **EFI** partition on the USB drive, select **Change Letter**, and assign it a drive letter (e.g., **`F:`**).
-3. Select the remaining unallocated space on the USB drive, click **Create**, format it as **exFAT** or **NTFS**, and label it **`OpenCore`**.
-4. Click **Apply** in the top-left corner to save the partition changes.
-
-### 3. Copy Custom EFI & OCLP-Mod Tools
-1. Download **Explorer++**, right-click it, and select **Run as administrator**.
-2. Open your newly assigned EFI drive (**`F:\`**), delete the existing `EFI` folder if present, and paste the **`EFI`** folder from the latest Release into **`F:\`**.
-3. Open `F:\EFI\OC\config.plist` in **ProperTree** or **OpenCore Auxiliary Tools (OCAT)** and generate unique SMBIOS values under `PlatformInfo -> Generic` for **`MacBookPro16,2`** (`SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM`).
-4. Open the **`OpenCore`** partition you created on the USB drive and copy the **OCLP-Mod** installer/app inside it so you have it ready offline after macOS installs.
-5. On first boot in OpenCore, press **`Spacebar`** (if hidden) and select **Reset NVRAM** before booting the installer.
+1. Flash your macOS Tahoe installer image (e.g. **Olarila Vanilla Tahoe RAW** via **balenaEtcher**) or create a Recovery USB with `macrecovery.py`.
+2. Mount the USB **EFI** partition (e.g. via **MiniTool Partition Wizard** + **Explorer++** as Administrator) and copy the **`EFI`** folder from the **`v1.0-Reborn`** Release into the root of the EFI partition.
+3. Generate your own unique **`MacBookPro16,2`** serials (`SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM`) in `EFI/OC/config.plist` under `PlatformInfo → Generic` using **GenSMBIOS** / **OCAT** before signing into iCloud/iServices.
+4. On first boot in OpenCore, select **Reset NVRAM** before booting the macOS Tahoe installer.
+5. *(Optional — switching to classic `IOSkywalkFamily` Wi-Fi stack):* If you prefer using OCLP-Mod's Modern Wireless root patch instead of native `AirportItlwm-Tahoe.kext`, rename `EFI/OC/config-IOSkywalk.plist` to `config.plist` and run OCLP-Mod after installing macOS.
 
 ---
 
-## 🛠️ Post-Install Setup (Wi-Fi, Audio, Sleep & UI Tuning)
+## 🛠️ Post-Install Tweaks
 
-### 1. Patch Intel Wi-Fi & Audio via OCLP-Mod
-1. Boot from the USB drive, install **macOS Tahoe** onto your SSD, and complete initial setup.
-2. Copy **OCLP-Mod** from your USB **`OpenCore`** partition to `/Applications` and launch it.
-3. Run **Post-Install Root Patch** and apply the **Intel Wi-Fi** patch first, then **reboot**.
-4. After rebooting, connect to Wi-Fi, open **OCLP-Mod** again, download support files, apply the **Sound Fix** patch, and **reboot**.
-
-### 2. Stabilize S3 Sleep (`pmset`)
-Run once in Terminal to disable macOS hibernation / DarkWake modes that cause sleep/wake issues on Hackintosh laptops (normal lid-close S3 sleep stays fully functional):
-
+### 1. Stabilize S3 Sleep (`pmset`)
 ```bash
 sudo pmset -a standby 0 autopoweroff 0 powernap 0 proximitywake 0 tcpkeepalive 0
 ```
 
-### 3. Recommended UI & Trackpad Tweaks (Intel UHD 620)
-- **Smoother UI on Tahoe:** Enable **System Settings → Accessibility → Display → Reduce transparency** to cut heavy Liquid Glass blur overhead on UHD 620.
-- **Trackpad Feel:** Raise **System Settings → Trackpad → Tracking speed** to ~75–90%, or use **[LinearMouse](https://linearmouse.app/)** if you prefer a Windows Precision-like acceleration curve.
+### 2. Custom USB Port Map (`USBToolBox`)
+Run **USBToolBox** on Windows to generate a custom `UTBMap.kext` for your exact port layout (keep `HS10` Intel Bluetooth and `HS06` Integrated Camera set to `Internal / 255`).
+
+### 3. Smoother UI on UHD 620
+Enable **System Settings → Accessibility → Display → Reduce transparency** to reduce Liquid Glass blur overhead on Intel UHD 620.
 
 ---
 
-## 🆘 Recovery Troubleshooting (If Boot Hangs After Patching)
+## 🆘 Recovery Troubleshooting
 
-1. **First step — Reset NVRAM:** Reboot into the OpenCore boot picker, select **Reset NVRAM** (press `Spacebar` if hidden), and boot macOS again.
-2. **If a root patch still causes a boot loop:** Boot into **macOS Recovery**, open **Utilities → Terminal**, and revert to the last sealed Apple APFS snapshot:
+1. Reboot into OpenCore and run **Reset NVRAM**.
+2. If an OCLP-Mod root patch causes a boot loop, boot into **macOS Recovery → Utilities → Terminal** and revert to the last sealed APFS snapshot:
 
 ```bash
 mount -uw "/Volumes/Macintosh HD"
