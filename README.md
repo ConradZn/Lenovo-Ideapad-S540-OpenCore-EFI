@@ -102,12 +102,25 @@
 
 ---
 
-## 🚀 Quick Install & Post-Install Setup
+## 🚀 USB Creation & Offline Installation Guide (Windows)
 
-1. Download **`EFI-Lenovo-IdeaPad-S540-14IWL-Tahoe-v1.0-Reborn.zip`** from the **[Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)** and copy the `EFI` folder to your FAT32 EFI partition.
-2. Open `EFI/OC/config.plist` in **ProperTree** or **OCAT (OpenCore 1.0.8 database)** and generate your own unique **`MacBookPro16,2`** serials under `PlatformInfo → Generic` (`SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM`) before signing into iServices.
-3. On first boot in OpenCore, select **Reset NVRAM** before booting the macOS Tahoe installer.
-4. **After installing macOS Tahoe:** Open **OCLP-Mod**, run **Post-Install Root Patch**, apply the **Intel Wi-Fi** patch → reboot → connect to Wi-Fi → apply the **Sound Fix** patch → reboot.
+> **Important — Offline Installer Required (No Ethernet / No Wi-Fi in Recovery):**  
+> Because the IdeaPad S540-14IWL has no built-in Ethernet port and Intel Wi-Fi on macOS Tahoe requires **OCLP-Mod** post-install root patching, **standard online macOS Recovery (`macrecovery.py`) will NOT work unless you have a supported USB Ethernet adapter**. You must use a **full offline macOS Tahoe installer image** (e.g., **Olarila Vanilla macOS Tahoe RAW**).
+
+### 1. Download & Flash Full macOS Tahoe RAW Image
+1. Download the full offline **Olarila Vanilla macOS Tahoe `.raw` image** (complete macOS Tahoe installer, not online recovery).
+2. Open **balenaEtcher**, select the downloaded `.raw` image, choose your USB flash drive, and click **Flash!**.
+
+### 2. Mount USB EFI & Copy Custom EFI (MiniTool Partition Wizard + Explorer++)
+1. Open **MiniTool Partition Wizard** on Windows and locate your flashed USB drive.
+2. Right-click the small **EFI** partition on the USB drive, choose **Change Letter**, and assign it a drive letter (e.g., **`F:`**).
+3. *(Recommended)* Create an **exFAT / NTFS** partition on the remaining unallocated USB space, click **Apply**, and copy the **OCLP-Mod** app/installer onto it so you have it ready offline after macOS installs.
+4. Download **Explorer++**, run it **as Administrator**, open your mounted EFI partition (**`F:\`**), delete any existing `EFI` folder, and copy the **`EFI`** folder from the **[Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)** into **`F:\`**.
+5. Open `F:\EFI\OC\config.plist` in **ProperTree** or **OCAT (OpenCore 1.0.8 database)** and generate unique **`MacBookPro16,2`** serials under `PlatformInfo → Generic` (`SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM`) before signing into iServices.
+
+### 3. Boot & Post-Install Patching
+1. On first boot in OpenCore, press **`Spacebar`** (if hidden), select **Reset NVRAM**, and then boot **Install macOS Tahoe**.
+2. **After installing macOS Tahoe:** Copy **OCLP-Mod** from your USB drive to `/Applications`, run **Post-Install Root Patch**, apply the **Intel Wi-Fi** patch → **reboot** → connect to Wi-Fi → apply the **Sound Fix** patch → **reboot**.
 
 ---
 
