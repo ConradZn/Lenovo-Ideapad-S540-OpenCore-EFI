@@ -71,18 +71,16 @@
 - `ResetNvramEntry.efi` — Reset NVRAM entry in boot picker
 
 ### Kexts (`EFI/OC/Kexts/`)
-- `Lilu.kext` (`v1.7.2`) — Core patching engine
-- `VirtualSMC.kext` (`v1.3.8`) + `SMCProcessor.kext`, `SMCBatteryManager.kext` — SMC emulation & battery/CPU sensors
-- `ECEnabler.kext` (`v1.0.6`) — Reads >8-bit EC battery fields natively without DSDT patches
-- `WhateverGreen.kext` (`v1.7.1`) — Intel UHD 620 framebuffer (`00009B3E`) & Metal acceleration
-- `AppleALC.kext` (`v1.9.8`) — Synaptics CX8070 audio (`layout-id = 15`, pair with OCLP-Mod Sound Fix)
-- `NVMeFix.kext` (`v1.1.3`) — SK Hynix NVMe power management
-- `BrightnessKeys.kext` (`v1.0.3`) — Native ACPI brightness hotkeys
-- `RestrictEvents.kext` (`v1.1.6`) — System event & OTA compatibility
-- `VoodooPS2Controller.kext` (`v2.3.7`, keyboard plugin only) — Internal PS/2 keyboard
+- `Lilu.kext` (`v1.7.3`) — Core patching engine
+- `VirtualSMC.kext` (`v1.3.9`) + `SMCProcessor.kext`, `SMCBatteryManager.kext` — SMC emulation & battery/CPU sensors
+- `WhateverGreen.kext` (`v1.7.2`) — Intel UHD 620 framebuffer (`00009B3E` + LSPCON) & Metal acceleration
+- `AppleALC.kext` (`v1.9.9`) — Synaptics CX8070 audio (`layout-id = 15`, pair with OCLP-Mod Sound Fix)
+- `NVMeFix.kext` (`v1.1.4`) — SK Hynix NVMe power management
+- `BrightnessKeys.kext` (`v1.0.4`) — Native ACPI brightness hotkeys
+- `VoodooPS2Controller.kext` (`v2.3.8`, keyboard plugin only) — Internal PS/2 keyboard
 - `VoodooI2C.kext` (`v2.9.1`) + `VoodooI2CHID.kext` — I2C0 HID precision trackpad & multitouch gestures
-- `USBToolBox.kext` (`v1.2.0`) + `UTBMap.kext` — Custom 9-port USB map (`0x9ded8086`, `HS06`/`HS07`/`HS10` = Internal `255`)
-- **Bluetooth Stack:** `IntelBluetoothFirmware.kext` (`v2.4.0`), `IntelBTPatcher.kext`, `BlueToolFixup.kext` (`v2.7.2`)
+- `USBToolBox.kext` (`v1.2.0`) + `UTBMap.kext` — Custom 9-port USB map (`IONameMatch = XHC`, `HS06`/`HS07`/`HS10` = Internal `255`)
+- **Bluetooth Stack:** `IntelBluetoothFirmware.kext` (`v2.5.0`), `IntelBTPatcher.kext` (`v2.5.0`), `BlueToolFixup.kext` (`v2.7.3`)
 - **OCLP-Mod Wireless Stack:** `AMFIPass.kext` (`v1.4.1`), `IOSkywalkFamily.kext` (`v1.2.0`, + `Kernel → Block`), `IO80211FamilyLegacy.kext` (`v1.0.0`), `AirportItlwm.kext` (`v2.3.0`)
 
 </details>
