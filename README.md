@@ -29,6 +29,7 @@ Completely rebuilt **OpenCore 1.0.8** EFI tailored specifically for the **Lenovo
   - **`config-IOSkywalk.plist` (Ready-to-Swap Alternative):** Pre-configured with the full OCLP **`IOSkywalkFamily.kext` (`v1.2.0`) + `IO80211FamilyLegacy.kext` (`v1.0.0`) + `AirportItlwm-Ventura.kext` (`v2.3.0`) + `AMFIPass.kext` + `Kernel → Block com.apple.iokit.IOSkywalkFamily`** stack (just rename to `config.plist` if you prefer OCLP-Mod Modern Wireless root patching).
 - **Intel AX210 Bluetooth (`8087:0032` on `HS10`):** Updated to `IntelBluetoothFirmware` (`v2.4.0`), `IntelBTPatcher`, and `BlueToolFixup` (`v2.7.2`) with `-ibtcompatbeta` and NVRAM BT initialization keys.
 - **macOS 26 Tahoe Analog Audio Fix (`SimpleHDA` + `AppleALC`):** Added **`SimpleHDA.kext` (`v1.0.2`)** + `DisableLinkeditJettison = true` alongside **`AppleALC.kext` (`v1.9.8`)** with `layout-id = 15` (`0F000000`) for the **Synaptics/Conexant CX8070** (`14F1:1F86`) codec — restores onboard audio removed in macOS Tahoe without breaking SSV.
+- **Custom 9-Port USB Map (`USBToolBox 1.2.0` + `UTBMap.kext`):** Built directly from this laptop's DSDT (`0x9ded8086`) — maps `2× USB-A` (`HS01/SS01`, `HS02/SS02`), `1× USB-C` (`HS03/SS03`), and `3× Internal (255)` (`HS06` Camera, `HS07` Fingerprint, `HS10` Intel Bluetooth — fixing Lenovo's BIOS `_UPC` mislabeling that breaks BT on sleep/boot).
 - **Exact Whiskey Lake iGPU & Laptop Hardware Tuning:** Configured `Intel UHD Graphics 620` (`8086:3EA0` → spoof `3EA5`, `AAPL,ig-platform-id = 0900A53E`, `stolenmem = 19 MB`, `fbmem = 9 MB`), `VoodooI2C 2.9.1` + `VoodooI2CHID` (without duplicate `VoodooInput`), `ECEnabler 1.0.6` + `SMCBatteryManager`, `BrightnessKeys 1.0.3`, and `NVMeFix 1.1.3`.
 
 ---
@@ -42,7 +43,8 @@ Completely rebuilt **OpenCore 1.0.8** EFI tailored specifically for the **Lenovo
 | **iGPU** | Intel UHD Graphics 620 (`VEN_8086&DEV_3EA0`, 1920×1080 @ 60 Hz) | ✅ Full Metal (`0900A53E`, spoof `3EA5`) |
 | **Audio** | Intel Cannon Point-LP (`8086:9DC8`) + Synaptics/Conexant **CX8070** (`14F1:1F86`) | ✅ Working (`AppleALC` `layout-id=15` + `SimpleHDA`) |
 | **Wi-Fi** | Intel Wi-Fi 6E **AX210** 160MHz (`VEN_8086&DEV_2725`) | ✅ Working (`AirportItlwm-Tahoe` + `IOSkywalk` alt) |
-| **Bluetooth** | Intel Wireless Bluetooth (`USB\VID_8087&PID_0032`, port `HS10`) | ✅ Working (`IntelBluetoothFirmware` + `BlueToolFixup`) |
+| **Bluetooth** | Intel Wireless Bluetooth (`USB\VID_8087&PID_0032`, port `HS10`) | ✅ Working (`IntelBluetoothFirmware` + `BlueToolFixup`, `HS10 = Internal 255`) |
+| **USB Ports** | Intel Cannon Point-LP xHCI (`8086:9DED`, 9-port `UTBMap.kext`) | ✅ Fully Mapped (`2× USB-A`, `1× USB-C`, `3× Internal`) |
 | **NVMe SSD** | SK Hynix `HFM128GDHTNG-831` (128 GB) | ✅ Working (`NVMeFix`, **BIOS must be AHCI**) |
 | **Trackpad** | I2C HID Precision Touchpad (`ACPI\MSFT0001` on `\_SB.PCI0.I2C0.TPAD`, `GPI0 INT34BB`) | ✅ Native MT2 Gestures (`VoodooI2C` + `VoodooI2CHID`) |
 | **Keyboard** | Internal PS/2 Keyboard (`\_SB.PCI0.LPCB.PS2K`) | ✅ Working (`VoodooPS2Controller` + `BrightnessKeys`) |
@@ -61,7 +63,7 @@ Completely rebuilt **OpenCore 1.0.8** EFI tailored specifically for the **Lenovo
 - `SSDT-AWAC.aml` — Disables `AWAC` and enables native `RTC` (`STAS = 1`)
 - `SSDT-EC-USBX.aml` — Dummy `EC` under `\_SB.PCI0.LPCB` + `USBX` power properties
 - `SSDT-PNLF.aml` — Native backlight control (`_UID = 0x13` on `\_SB.PCI0.GFX0`)
-- `SSDT-XOSI.aml` — Windows 2015 `_OSI` spoofing (paired with `_OSI → XOSI` patch)
+- `SSDT-XOSI.aml` — Windows 2015 `_OSI` spoofing (paired with `_OSI → XOSI` ACPI patch)
 - `SSDT-SBUS-MCHC.aml` — `MCHC` and `SBUS.BUS0` devices
 
 ### UEFI Drivers (`EFI/OC/Drivers/`)
@@ -81,6 +83,7 @@ Completely rebuilt **OpenCore 1.0.8** EFI tailored specifically for the **Lenovo
 - `AMFIPass.kext` (`v1.4.1`) — AMFI compatibility for Tahoe wireless/legacy kexts
 - `VoodooPS2Controller.kext` (`v2.3.7`, keyboard plugin only) — Internal PS/2 keyboard
 - `VoodooI2C.kext` (`v2.9.1`) + `VoodooI2CHID.kext` — I2C0 HID precision trackpad & multitouch gestures
+- `USBToolBox.kext` (`v1.2.0`) + `UTBMap.kext` — Custom 9-port USB map (`0x9ded8086`, `HS06`/`HS07`/`HS10` = Internal `255`)
 - **Bluetooth Stack:** `IntelBluetoothFirmware.kext` (`v2.4.0`), `IntelBTPatcher.kext`, `BlueToolFixup.kext` (`v2.7.2`)
 - **Wi-Fi Stack (both included):**
   - Default (`config.plist`): `AirportItlwm-Tahoe.kext` (`v2.4.0` native Tahoe WCL)
@@ -114,10 +117,7 @@ Completely rebuilt **OpenCore 1.0.8** EFI tailored specifically for the **Lenovo
 sudo pmset -a standby 0 autopoweroff 0 powernap 0 proximitywake 0 tcpkeepalive 0
 ```
 
-### 2. Custom USB Port Map (`USBToolBox`)
-Run **USBToolBox** on Windows to generate a custom `UTBMap.kext` for your exact port layout (keep `HS10` Intel Bluetooth and `HS06` Integrated Camera set to `Internal / 255`).
-
-### 3. Smoother UI on UHD 620
+### 2. Smoother UI on UHD 620
 Enable **System Settings → Accessibility → Display → Reduce transparency** to reduce Liquid Glass blur overhead on Intel UHD 620.
 
 ---
