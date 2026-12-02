@@ -19,8 +19,8 @@
 ## ✨ Highlights (`v1.0-Reborn`)
 
 - **Rebuilt Completely From Scratch:** All legacy releases (`v1.0` – `v3.1-experimental`) were retired and replaced with a clean OpenCore `1.0.8` build validated with `ocvalidate` (**0 errors, 0 missing files**).
-- **OpenCanopy Graphical Boot Picker:** Pre-configured with `OpenCanopy.efi` (`PickerMode = External`, `PickerAttributes = 145`) and the **`chris1111\Flavours-OSX26`** theme + clean silent Apple-logo boot (no `-v`).
-- **Proven Whiskey Lake iGPU & MAT Booter Quirks:** Uses `AAPL,ig-platform-id = 00009B3E`, `device-id = 9B3E0000`, `framebuffer-unifiedmem = 2048 MB`, `enable-backlight-registers-fix`, `igfxonln=1`, and modern MAT quirks (`EnableWriteUnprotector = false`, `RebuildAppleMemoryMap = true`, `SyncRuntimePermissions = true`) for full Metal acceleration without blackscreens.
+- **OpenCanopy Graphical Boot Picker:** Pre-configured with `OpenCanopy.efi` (`PickerMode = External`, `PickerAttributes = 145`, `HideAuxiliary = true`) and the **`chris1111\Flavours-OSX26`** theme + clean silent Apple-logo boot (no `-v`).
+- **Proven Whiskey Lake iGPU & Booter Quirks:** Uses `AAPL,ig-platform-id = 00009B3E`, `device-id = 9B3E0000`, `framebuffer-unifiedmem = 2048 MB` (no `stolenmem`/`fbmem` overrides, preventing pixel/color corruption), `enable-backlight-registers-fix`, `-igfxblt`, and Lenovo S540-14IWL `Booter → Quirks` (`EnableWriteUnprotector = true`, `RebuildAppleMemoryMap = false`, `SyncRuntimePermissions = false`) for full Metal acceleration without blackscreens.
 - **6× Custom DSDT-Compiled ACPI SSDTs (0 errors/warnings):** Tailored directly to this laptop's `LENOVO CB-01` DSDT (`\_SB.PR00`, `STAS = 1`, laptop-safe dummy `EC` + `USBX`, `PNLF`, `XOSI`, `SBUS-MCHC`).
 - **Proven OCLP-Mod `IOSkywalkFamily` Wireless & Audio Stack:** Pre-configured with `IOSkywalkFamily.kext` (`v1.2.0`), `IO80211FamilyLegacy.kext` (`v1.0.0`), `AirportItlwm-Ventura.kext` (`v2.3.0`), `AMFIPass.kext` (`v1.4.1`), `Kernel → Block com.apple.iokit.IOSkywalkFamily`, `AppleALC.kext` (`layout-id = 15`), `SecureBootModel = Disabled`, and `csr-active-config = 030A0000`.
   > **Note:** Experimental `AirportItlwm-Tahoe` (`v2.4.0-alpha`) and `SimpleHDA` are intentionally **not used** — they cause installer / Apple-logo freezes on this hardware on macOS Tahoe 26.x. Use **OCLP-Mod** post-install patches for Intel Wi-Fi & Audio instead.
@@ -83,7 +83,7 @@
 - `VoodooI2C.kext` (`v2.9.1`) + `VoodooI2CHID.kext` — I2C0 HID precision trackpad & multitouch gestures
 - `USBToolBox.kext` (`v1.2.0`) + `UTBMap.kext` — Custom 9-port USB map (`0x9ded8086`, `HS06`/`HS07`/`HS10` = Internal `255`)
 - **Bluetooth Stack:** `IntelBluetoothFirmware.kext` (`v2.4.0`), `IntelBTPatcher.kext`, `BlueToolFixup.kext` (`v2.7.2`)
-- **OCLP-Mod Wireless Stack:** `AMFIPass.kext` (`v1.4.1`), `IOSkywalkFamily.kext` (`v1.2.0`, + `Kernel → Block`), `IO80211FamilyLegacy.kext` (`v1.0.0`), `AirportItlwm-Ventura.kext` (`v2.3.0`)
+- **OCLP-Mod Wireless Stack:** `AMFIPass.kext` (`v1.4.1`), `IOSkywalkFamily.kext` (`v1.2.0`, + `Kernel → Block`), `IO80211FamilyLegacy.kext` (`v1.0.0`), `AirportItlwm.kext` (`v2.3.0`)
 
 </details>
 
