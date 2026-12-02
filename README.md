@@ -8,9 +8,9 @@
 [![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-0071E3?style=for-the-badge)](https://github.com/acidanthera/OpenCorePkg)
 [![Release](https://img.shields.io/badge/Release-v1.0--Reborn-7C3AED?style=for-the-badge)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/tag/v1.0-Reborn)
 [![SMBIOS](https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-0EA5E9?style=for-the-badge)](#hardware-specifications)
-[![ocvalidate](https://img.shields.io/badge/ocvalidate-0%20Errors-22C55E?style=for-the-badge)](#changelog--v10-reborn)
+[![ocvalidate](https://img.shields.io/badge/ocvalidate-0%20Errors-22C55E?style=for-the-badge)](#highlights-v10-reborn)
 
-**Clean, ground-up OpenCore 1.0.8 EFI built directly from the Lenovo IdeaPad S540-14IWL (`81ND`) ACPI DSDT for macOS Tahoe 26.x** — featuring silent Apple-logo boot, **OpenCanopy GUI** (`chris1111\Flavours-OSX26`), native Tahoe **Intel Wi-Fi 6E AX210** & **Bluetooth**, **SimpleHDA + AppleALC** analog audio, and a custom **9-port USB map** with Bluetooth fixed.
+**Clean, ground-up OpenCore 1.0.8 EFI built directly from the Lenovo IdeaPad S540-14IWL (`81ND`) ACPI DSDT for macOS Tahoe 26.x** — featuring silent Apple-logo boot, **OpenCanopy GUI** (`chris1111\Flavours-OSX26`), proven **OCLP-Mod `IOSkywalkFamily`** Intel Wi-Fi 6E AX210 & Audio support, Intel Bluetooth, and a custom **9-port USB map** with Bluetooth fixed.
 
 </div>
 
@@ -20,12 +20,11 @@
 
 - **Rebuilt Completely From Scratch:** All legacy releases (`v1.0` – `v3.1-experimental`) were retired and replaced with a clean OpenCore `1.0.8` build validated with `ocvalidate` (**0 errors, 0 missing files**).
 - **OpenCanopy Graphical Boot Picker:** Pre-configured with `OpenCanopy.efi` (`PickerMode = External`, `PickerAttributes = 145`) and the **`chris1111\Flavours-OSX26`** theme + clean silent Apple-logo boot (no `-v`).
+- **Proven Whiskey Lake iGPU & MAT Booter Quirks:** Uses `AAPL,ig-platform-id = 00009B3E`, `device-id = 9B3E0000`, `framebuffer-unifiedmem = 2048 MB`, `enable-backlight-registers-fix`, `igfxonln=1`, and modern MAT quirks (`EnableWriteUnprotector = false`, `RebuildAppleMemoryMap = true`, `SyncRuntimePermissions = true`) for full Metal acceleration without blackscreens.
 - **6× Custom DSDT-Compiled ACPI SSDTs (0 errors/warnings):** Tailored directly to this laptop's `LENOVO CB-01` DSDT (`\_SB.PR00`, `STAS = 1`, laptop-safe dummy `EC` + `USBX`, `PNLF`, `XOSI`, `SBUS-MCHC`).
-- **Intel Wi-Fi 6E AX210 (`8086:2725`) — Dual Stack Ready:**
-  - **Default (`config.plist`):** Native macOS Tahoe WCL **`AirportItlwm-Tahoe.kext` (`v2.4.0`)** + `itlwm_he=1` (802.11ax / Wi-Fi 6) + `AMFIPass.kext` (`v1.4.1`) — works out of the box including in Recovery/Installer without root patches.
-  - **Included Alternative (`IOSkywalkFamily`):** `IOSkywalkFamily.kext` (`v1.2.0`), `IO80211FamilyLegacy.kext` (`v1.0.0`), `AirportItlwm-Ventura.kext` (`v2.3.0`), and `Kernel → Block com.apple.iokit.IOSkywalkFamily` are pre-included and ready to toggle if you prefer OCLP-Mod Modern Wireless root patching.
+- **Proven OCLP-Mod `IOSkywalkFamily` Wireless & Audio Stack:** Pre-configured with `IOSkywalkFamily.kext` (`v1.2.0`), `IO80211FamilyLegacy.kext` (`v1.0.0`), `AirportItlwm-Ventura.kext` (`v2.3.0`), `AMFIPass.kext` (`v1.4.1`), `Kernel → Block com.apple.iokit.IOSkywalkFamily`, `AppleALC.kext` (`layout-id = 15`), `SecureBootModel = Disabled`, and `csr-active-config = 030A0000`.
+  > **Note:** Experimental `AirportItlwm-Tahoe` (`v2.4.0-alpha`) and `SimpleHDA` are intentionally **not used** — they cause installer / Apple-logo freezes on this hardware on macOS Tahoe 26.x. Use **OCLP-Mod** post-install patches for Intel Wi-Fi & Audio instead.
 - **Intel Bluetooth (`8087:0032`) + Custom 9-Port USB Map (`USBToolBox 1.2.0` + `UTBMap.kext`):** Built directly from DSDT (`0x9ded8086`) with `HS10` (Intel BT) and `HS06` (Camera) forced to **`Internal (255)`**, fixing Lenovo's BIOS `_UPC` bug that previously broke Bluetooth on boot/sleep.
-- **macOS 26 Tahoe Analog Audio (`SimpleHDA` + `AppleALC`):** Restores onboard **Synaptics/Conexant CX8070** (`14F1:1F86`, `layout-id = 15`) audio removed in macOS Tahoe without modifying the sealed system volume.
 
 ---
 
@@ -35,9 +34,9 @@
 | :--- | :--- | :--- |
 | **Model / Board** | Lenovo IdeaPad S540-14IWL (`81ND`, `LNVNB161216`, BIOS `AHCN28WW(V2.05)`) | ✅ Supported |
 | **CPU** | Intel Core i3-8145U (Whiskey Lake-U, 2C/4T, `0x806EB`) | ✅ Native XCPM (`\_SB.PR00`) |
-| **iGPU** | Intel UHD Graphics 620 (`VEN_8086&DEV_3EA0`, 1920×1080 @ 60 Hz) | ✅ Full Metal (`0900A53E`, spoof `3EA5`) |
-| **Audio** | Intel Cannon Point-LP (`8086:9DC8`) + Synaptics **CX8070** (`14F1:1F86`) | ✅ Working (`AppleALC` `15` + `SimpleHDA`) |
-| **Wi-Fi** | Intel Wi-Fi 6E **AX210** 160MHz (`VEN_8086&DEV_2725`) | ✅ Working (`AirportItlwm-Tahoe` + `IOSkywalk` ready) |
+| **iGPU** | Intel UHD Graphics 620 (`VEN_8086&DEV_3EA0`, 1920×1080 @ 60 Hz) | ✅ Full Metal (`00009B3E`, `2048 MB`, `igfxonln=1`) |
+| **Audio** | Intel Cannon Point-LP (`8086:9DC8`) + Synaptics **CX8070** (`14F1:1F86`) | ✅ Working (`AppleALC` `15` + OCLP-Mod Sound Fix) |
+| **Wi-Fi** | Intel Wi-Fi 6E **AX210** 160MHz (`VEN_8086&DEV_2725`) | ✅ Working (`IOSkywalkFamily` + `AirportItlwm` + OCLP-Mod) |
 | **Bluetooth** | Intel Wireless Bluetooth (`USB\VID_8087&PID_0032`, port `HS10`) | ✅ Working (`HS10 = Internal 255`, `-ibtcompatbeta`) |
 | **USB Ports** | Intel Cannon Point-LP xHCI (`8086:9DED`, 9-port `UTBMap.kext`) | ✅ Mapped (`2× USB-A`, `1× USB-C`, `3× Internal`) |
 | **NVMe SSD** | SK Hynix `HFM128GDHTNG-831` (128 GB) | ✅ Working (`NVMeFix`, **BIOS must be AHCI**) |
@@ -75,17 +74,16 @@
 - `Lilu.kext` (`v1.7.2`) — Core patching engine
 - `VirtualSMC.kext` (`v1.3.8`) + `SMCProcessor.kext`, `SMCBatteryManager.kext` — SMC emulation & battery/CPU sensors
 - `ECEnabler.kext` (`v1.0.6`) — Reads >8-bit EC battery fields natively without DSDT patches
-- `WhateverGreen.kext` (`v1.7.1`) — Intel UHD 620 framebuffer & Metal patches
-- `AppleALC.kext` (`v1.9.8`) + `SimpleHDA.kext` (`v1.0.2`) — Synaptics CX8070 audio (`layout-id = 15`) with macOS 26 Tahoe `AppleHDA` restoration
+- `WhateverGreen.kext` (`v1.7.1`) — Intel UHD 620 framebuffer (`00009B3E`) & Metal acceleration
+- `AppleALC.kext` (`v1.9.8`) — Synaptics CX8070 audio (`layout-id = 15`, pair with OCLP-Mod Sound Fix)
 - `NVMeFix.kext` (`v1.1.3`) — SK Hynix NVMe power management
 - `BrightnessKeys.kext` (`v1.0.3`) — Native ACPI brightness hotkeys
 - `RestrictEvents.kext` (`v1.1.6`) — System event & OTA compatibility
-- `AMFIPass.kext` (`v1.4.1`) — AMFI compatibility for Tahoe wireless/legacy kexts
 - `VoodooPS2Controller.kext` (`v2.3.7`, keyboard plugin only) — Internal PS/2 keyboard
 - `VoodooI2C.kext` (`v2.9.1`) + `VoodooI2CHID.kext` — I2C0 HID precision trackpad & multitouch gestures
 - `USBToolBox.kext` (`v1.2.0`) + `UTBMap.kext` — Custom 9-port USB map (`0x9ded8086`, `HS06`/`HS07`/`HS10` = Internal `255`)
 - **Bluetooth Stack:** `IntelBluetoothFirmware.kext` (`v2.4.0`), `IntelBTPatcher.kext`, `BlueToolFixup.kext` (`v2.7.2`)
-- **Wi-Fi Stack:** `AirportItlwm-Tahoe.kext` (`v2.4.0`, enabled by default) + pre-bundled `IOSkywalkFamily.kext` (`v1.2.0`), `IO80211FamilyLegacy.kext` (`v1.0.0`), and `AirportItlwm-Ventura.kext` (`v2.3.0`)
+- **OCLP-Mod Wireless Stack:** `AMFIPass.kext` (`v1.4.1`), `IOSkywalkFamily.kext` (`v1.2.0`, + `Kernel → Block`), `IO80211FamilyLegacy.kext` (`v1.0.0`), `AirportItlwm-Ventura.kext` (`v2.3.0`)
 
 </details>
 
@@ -104,11 +102,12 @@
 
 ---
 
-## 🚀 Quick Install & Setup
+## 🚀 Quick Install & Post-Install Setup
 
-1. Download **`EFI-Lenovo-IdeaPad-S540-14IWL-Tahoe-v1.0-Reborn.zip`** from the **[Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)** and extract the `EFI` folder to your FAT32 EFI partition.
-2. Open `EFI/OC/config.plist` in **ProperTree** or **OCAT (OpenCore 1.0.8 database)** and generate your own unique **`MacBookPro16,2`** serials under `PlatformInfo → Generic` (`SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM`) before signing into Apple ID / iServices.
+1. Download **`EFI-Lenovo-IdeaPad-S540-14IWL-Tahoe-v1.0-Reborn.zip`** from the **[Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)** and copy the `EFI` folder to your FAT32 EFI partition.
+2. Open `EFI/OC/config.plist` in **ProperTree** or **OCAT (OpenCore 1.0.8 database)** and generate your own unique **`MacBookPro16,2`** serials under `PlatformInfo → Generic` (`SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM`) before signing into iServices.
 3. On first boot in OpenCore, select **Reset NVRAM** before booting the macOS Tahoe installer.
+4. **After installing macOS Tahoe:** Open **OCLP-Mod**, run **Post-Install Root Patch**, apply the **Intel Wi-Fi** patch → reboot → connect to Wi-Fi → apply the **Sound Fix** patch → reboot.
 
 ---
 
