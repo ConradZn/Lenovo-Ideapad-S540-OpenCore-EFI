@@ -6,10 +6,10 @@
 
 [![macOS](https://img.shields.io/badge/macOS-Tahoe%2026.x-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
 [![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-0071E3?style=for-the-badge)](https://github.com/acidanthera/OpenCorePkg)
-[![Release](https://img.shields.io/badge/Release-v2.0--Native--Tahoe-7C3AED?style=for-the-badge)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/tag/v2.0-Native-Tahoe)
+[![Release](https://img.shields.io/badge/Release-v2.0.1--Native--Tahoe-7C3AED?style=for-the-badge)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/tag/v2.0.1-Native-Tahoe)
 [![SMBIOS](https://img.shields.io/badge/SMBIOS-MacBookPro16%2C2-0EA5E9?style=for-the-badge)](#hardware-specifications)
-[![SIP](https://img.shields.io/badge/SIP-Enabled%20(No%20OCLP)-10B981?style=for-the-badge)](#highlights-v20-native-tahoe)
-[![ocvalidate](https://img.shields.io/badge/ocvalidate-0%20Errors-22C55E?style=for-the-badge)](#highlights-v20-native-tahoe)
+[![SIP](https://img.shields.io/badge/SIP-Enabled%20(No%20OCLP)-10B981?style=for-the-badge)](#highlights-v201-native-tahoe)
+[![ocvalidate](https://img.shields.io/badge/ocvalidate-0%20Errors-22C55E?style=for-the-badge)](#highlights-v201-native-tahoe)
 
 **Verified, 100% Native OpenCore 1.0.8 EFI built directly from the Lenovo IdeaPad S540-14IWL (`81ND`) ACPI DSDT for macOS Tahoe 26.x (tested on `26.7.1`)** — featuring **zero OCLP-Mod root patches** (full SIP enabled), native Tahoe **Intel AX210 Wi-Fi 6E** (`AirportItlwm` WCL) & **Synaptics CX8070 Audio** (`SimpleHDA` + `AppleALC`), custom **`CPUFriend` Max-Turbo** tuning for **i3-8145U**, clean **OpenCanopy GUI** (`chris1111\Flavours-OSX26`, `EFI` hidden via `ScanPolicy = 769`), Intel Bluetooth, and a custom **9-port USB map**.
 
@@ -17,7 +17,7 @@
 
 ---
 
-## ✨ Highlights (`v2.0-Native-Tahoe`)
+## ✨ Highlights (`v2.0.1-Native-Tahoe`)
 
 - **100% Native macOS 26 Tahoe Stack (No OCLP Root Patches & Full SIP Enabled):** Runs on a completely sealed system volume (`csr-active-config = 00000000`) with native `AirportItlwm.kext` (`v2.4.0` Tahoe WCL + `itlwm_he=1`) for Intel AX210 Wi-Fi 6E and `SimpleHDA.kext` (`v1.0.2`) + `AppleALC.kext` (`v1.9.9`, `layout-id = 15`, `DisableLinkeditJettison = true`) for analog audio — no `IOSkywalkFamily` downgrade or OCLP-Mod patching required.
   > **Note:** Need the legacy OCLP-Mod `IOSkywalkFamily` build instead? It remains available under [Releases (`v1.0-Reborn`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/tag/v1.0-Reborn).
@@ -25,7 +25,7 @@
 - **Clean OpenCanopy Boot Picker (`ScanPolicy = 769`):** Pre-configured with `OpenCanopy.efi` (`PickerMode = External`, `PickerAttributes = 145`, `HideAuxiliary = true`) using the **`chris1111\Flavours-OSX26`** theme, silent Apple-logo boot (no `-v`), and **`ScanPolicy = 769`** (`APFS + HFS+`) so `EFI` partitions never clutter the boot picker while macOS volumes and USB installers remain visible.
 - **Proven Whiskey Lake iGPU & Booter Quirks:** Uses `AAPL,ig-platform-id = 00009B3E`, `device-id = 9B3E0000`, `framebuffer-unifiedmem = 2048 MB` (no `stolenmem`/`fbmem` overrides, preventing pixel/color corruption), LSPCON `con2`, `enable-backlight-registers-fix`, `-igfxblt`, and Lenovo S540-14IWL `Booter → Quirks` (`EnableWriteUnprotector = true`, `RebuildAppleMemoryMap = false`, `SyncRuntimePermissions = false`) for full Metal acceleration without blackscreens.
 - **6× Custom DSDT-Compiled ACPI SSDTs (0 errors/warnings):** Tailored directly to this laptop's `LENOVO CB-01` DSDT (`\_SB.PR00`, `STAS = 1`, laptop-safe dummy `EC` + `USBX`, `PNLF`, `XOSI`, `SBUS-MCHC`).
-- **Intel Bluetooth (`8087:0032`) + Custom 9-Port USB Map (`USBToolBox 1.2.0` + `UTBMap.kext`):** Built directly from DSDT (`0x9ded8086`) with `HS10` (Intel BT) and `HS06` (Camera) forced to **`Internal (255)`**, fixing Lenovo's BIOS `_UPC` bug that previously broke Bluetooth on boot/sleep.
+- **Native macOS 26 Tahoe 9-Port USB Map (`USBMap-Tahoe.kext`) + Intel Bluetooth Sleep Fix:** Replaces `USBToolBox` on Darwin 25+ with a native codeless **`AppleUSBHostMergeProperties`** injector (`IOParentMatch = 0x9ded8086`, Tahoe `usb-port-number` / `usb-port-type` keys, `MinKernel = 25.0.0`) so `HS10` (Intel BT `8087:0032`), `HS06` (Camera), and `HS07` (Fingerprint) actually apply as **`Internal (255)`**, eliminating false `externaldevice` assertions and fixing Bluetooth turning off after sleep. *(Legacy `USBToolBox` + `UTBMap` remain included for macOS 15 Sequoia & older via `MaxKernel = 24.99.99`.)*
 
 ---
 
@@ -39,7 +39,7 @@
 | **Audio** | Intel Cannon Point-LP (`8086:9DC8`) + Synaptics **CX8070** (`14F1:1F86`) | ✅ Native (`AppleALC 15` + `SimpleHDA`, No OCLP) |
 | **Wi-Fi** | Intel Wi-Fi 6E **AX210** 160MHz (`VEN_8086&DEV_2725`) | ✅ Native (`AirportItlwm 2.4.0` Tahoe WCL + `itlwm_he=1`, No OCLP) |
 | **Bluetooth** | Intel Wireless Bluetooth (`USB\VID_8087&PID_0032`, port `HS10`) | ✅ Working (`HS10 = Internal 255`, `-ibtcompatbeta`) |
-| **USB Ports** | Intel Cannon Point-LP xHCI (`8086:9DED`, 9-port `UTBMap.kext`) | ✅ Mapped (`2× USB-A`, `1× USB-C`, `3× Internal`) |
+| **USB Ports** | Intel Cannon Point-LP xHCI (`8086:9DED`, native 9-port `USBMap-Tahoe.kext`) | ✅ Mapped (`2× USB-A`, `1× USB-C`, `3× Internal 255`) |
 | **NVMe SSD** | SK Hynix `HFM128GDHTNG-831` (128 GB) | ✅ Working (`NVMeFix`, **BIOS must be AHCI**) |
 | **Trackpad** | I2C HID Precision Touchpad (`ACPI\MSFT0001` on `I2C0.TPAD`, `GPI0 INT34BB`) | ✅ Native MT2 Gestures (`VoodooI2C` + `HID`) |
 | **Keyboard** | Internal PS/2 Keyboard (`\_SB.PCI0.LPCB.PS2K`) | ✅ Working (`VoodooPS2` + `BrightnessKeys`) |
@@ -81,7 +81,8 @@
 - `BrightnessKeys.kext` (`v1.0.4`) — Native ACPI brightness hotkeys
 - `VoodooPS2Controller.kext` (`v2.3.8`, keyboard plugin only) — Internal PS/2 keyboard
 - `VoodooI2C.kext` (`v2.9.1`) + `VoodooI2CHID.kext` — I2C0 HID precision trackpad & multitouch gestures
-- `USBToolBox.kext` (`v1.2.0`) + `UTBMap.kext` — Custom 9-port USB map (`IONameMatch = XHC`, `HS06`/`HS07`/`HS10` = Internal `255`)
+- `USBMap-Tahoe.kext` (`v1.0.0`, `MinKernel = 25.0.0`) — Native macOS 26 Tahoe 9-port USB map via `AppleUSBHostMergeProperties` (`0x9ded8086`, `HS06`/`HS07`/`HS10` = Internal `255`)
+- `USBToolBox.kext` (`v1.2.0`) + `UTBMap.kext` (`v1.1`, `MaxKernel = 24.99.99`) — Fallback USB map for macOS 15 Sequoia & older
 - **Bluetooth Stack:** `IntelBluetoothFirmware.kext` (`v2.5.0`), `IntelBTPatcher.kext` (`v2.5.0`), `BlueToolFixup.kext` (`v2.7.3`)
 - **Native Tahoe Wireless Stack:** `AirportItlwm.kext` (`v2.4.0` Tahoe WCL + `itlwm_he=1`, no OCLP needed)
 
@@ -131,7 +132,7 @@ Reboot and select **`1440×810 (HiDPI)`** in **System Settings → Displays** �
 
 ### 2. Stabilize S3 Sleep (`pmset`)
 ```bash
-sudo pmset -a standby 0 autopoweroff 0 powernap 0 proximitywake 0 tcpkeepalive 0
+sudo pmset -a hibernatemode 0 womp 0 standby 0 autopoweroff 0 powernap 0 proximitywake 0 tcpkeepalive 0
 ```
 
 ### 3. Verify CPUFriend Max-Turbo Profile
