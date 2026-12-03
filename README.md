@@ -122,19 +122,26 @@
 
 ## 🛠️ Post-Install Tweaks
 
-### 1. Stabilize S3 Sleep (`pmset`)
+### 1. Enable HiDPI Scaling (`1440×810 HiDPI` Recommended for 14" Display)
+For crisp Retina-like text and icons on the built-in 14" 1920×1080 panel, enable HiDPI with `one-key-hidpi`:
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/xzhih/one-key-hidpi/master/hidpi.sh)"
+```
+Reboot and select **`1440×810 (HiDPI)`** in **System Settings → Displays** — it offers the best compromise between sharpness and comfortable macOS UI element sizing on a 14" screen.
+
+### 2. Stabilize S3 Sleep (`pmset`)
 ```bash
 sudo pmset -a standby 0 autopoweroff 0 powernap 0 proximitywake 0 tcpkeepalive 0
 ```
 
-### 2. Verify CPUFriend Max-Turbo Profile
+### 3. Verify CPUFriend Max-Turbo Profile
 ```bash
 ioreg -r -c X86PlatformPlugin -d 1 | grep -E "CPUFloor|Frequencies"
 ```
 Expected output includes `"CPUFloor"=800` and `"3900"=0`.
 
-### 3. Smoother Liquid Glass UI on Intel UHD 620
+### 4. Smoother Liquid Glass UI on Intel UHD 620
 Enable **System Settings → Accessibility → Display → Reduce transparency** to minimize blur overhead on UHD 620.
 
-### 4. Dual-Booting Windows Later?
+### 5. Dual-Booting Windows Later?
 `ScanPolicy` is set to `769` (`APFS + HFS+`) to hide stray `EFI` partitions from the boot picker. If you add Windows on a shared/second drive, change `Misc → Security → ScanPolicy` to **`1793`** (`769 + 1024` for ESP).
