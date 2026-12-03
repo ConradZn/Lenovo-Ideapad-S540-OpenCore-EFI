@@ -24,7 +24,7 @@
 - **Custom `CPUFriend` Max-Turbo Power Management (`i3-8145U`):** Ships with `CPUFriend.kext` (`v1.3.0`) + custom `CPUFriendDataProvider.kext` built from macOS 26 Tahoe's `Mac-5F9802EFE386AA28.plist` and tuned specifically for **Intel Core i3-8145U (Whiskey Lake-U)** — **`LFM = 800 MHz` (`0x08`)**, **`CPUFloor = 800`**, **`EPP = 0x00`** (Maximum Performance), **`perf-bias = 0x00`**, **`HWP = on`**, and explicit **`3900 MHz`** Turbo mapping for instant 3.9 GHz Turbo ramp-up while idling coolly at 800 MHz.
 - **Clean OpenCanopy Boot Picker (`ScanPolicy = 769`):** Pre-configured with `OpenCanopy.efi` (`PickerMode = External`, `PickerAttributes = 145`, `HideAuxiliary = true`) using the **`chris1111\Flavours-OSX26`** theme, silent Apple-logo boot (no `-v`), and **`ScanPolicy = 769`** (`APFS + HFS+`) so `EFI` partitions never clutter the boot picker while macOS volumes and USB installers remain visible.
 - **Proven Whiskey Lake iGPU & Booter Quirks:** Uses `AAPL,ig-platform-id = 00009B3E`, `device-id = 9B3E0000`, `framebuffer-unifiedmem = 2048 MB` (no `stolenmem`/`fbmem` overrides, preventing pixel/color corruption), LSPCON `con2`, `enable-backlight-registers-fix`, `-igfxblt`, and Lenovo S540-14IWL `Booter → Quirks` (`EnableWriteUnprotector = true`, `RebuildAppleMemoryMap = false`, `SyncRuntimePermissions = false`) for full Metal acceleration without blackscreens.
-- **6× Custom DSDT-Compiled ACPI SSDTs (0 errors/warnings):** Tailored directly to this laptop's `LENOVO CB-01` DSDT (`\_SB.PR00`, `STAS = 1`, laptop-safe dummy `EC` + `USBX`, `PNLF`, `XOSI`, `SBUS-MCHC`).
+- **7× Custom DSDT-Compiled ACPI SSDTs (0 errors/warnings):** Tailored directly to this laptop's `LENOVO CB-01` DSDT (`\_SB.PR00`, `STAS = 1`, laptop-safe dummy `EC` + `USBX`, `PNLF`, `XOSI`, `SBUS-MCHC`, plus **`SSDT-GPRW.aml`** + `GPRW → XPRW` patch fixing Whiskey Lake `0x6D` `XDCI/CNVW/XHC` instant wake for true S3 sleep).
 - **Native macOS 26 Tahoe 9-Port USB Map (`USBMap-Tahoe.kext`) + Intel Bluetooth Sleep Fix:** Replaces `USBToolBox` on Darwin 25+ with a native codeless **`AppleUSBHostMergeProperties`** injector (`IOParentMatch = 0x9ded8086`, Tahoe `usb-port-number` / `usb-port-type` keys, `MinKernel = 25.0.0`) so `HS10` (Intel BT `8087:0032`), `HS06` (Camera), and `HS07` (Fingerprint) actually apply as **`Internal (255)`**, eliminating false `externaldevice` assertions and fixing Bluetooth turning off after sleep. *(Legacy `USBToolBox` + `UTBMap` remain included for macOS 15 Sequoia & older via `MaxKernel = 24.99.99`.)*
 
 ---
@@ -64,6 +64,7 @@
 - `SSDT-PNLF.aml` — Coffee/Whiskey Lake backlight control (`_UID = 0x13` on `\_SB.PCI0.GFX0`)
 - `SSDT-XOSI.aml` — Windows 2015 `_OSI` spoof (paired with `_OSI → XOSI` ACPI patch)
 - `SSDT-SBUS-MCHC.aml` — `MCHC` and `SBUS.BUS0` devices
+- `SSDT-GPRW.aml` — Fixes Whiskey Lake instant wake (`GPRW` `0x6D`/`0x0D` for `XHC`/`XDCI`/`CNVW`/`HDAS`, paired with `GPRW → XPRW` ACPI patch)
 
 ### UEFI Drivers (`EFI/OC/Drivers/`)
 - `OpenRuntime.efi` — OpenCore runtime services
@@ -135,14 +136,44 @@ Reboot and select **`1440×810 (HiDPI)`** in **System Settings → Displays** �
 sudo pmset -a hibernatemode 0 womp 0 standby 0 autopoweroff 0 powernap 0 proximitywake 0 tcpkeepalive 0
 ```
 
-### 3. Verify CPUFriend Max-Turbo Profile
+### 3. Prevent `bluetoothd` `SIGBUS` Disconnects on 8 GB RAM (`BlueToolFixup` + APFS `decmpfs`)
+On macOS 26 Tahoe with full SIP enabled, `BlueToolFixup`'s in-memory patches to compressed `/usr/sbin/bluetoothd` can occasionally trigger `decmpfs_pagein_compressed` (`error 94` / `SIGBUS`) when connecting Bluetooth audio devices after boot or S3 wake. Pre-warming `/usr/sbin/bluetoothd` via a tiny background `LaunchAgent` prevents this permanently:
+```bash
+cat << 'EOF' > ~/Library/LaunchAgents/com.local.warmbluetoothd.plist
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.local.warmbluetoothd</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>/bin/cat /usr/sbin/bluetoothd &gt; /dev/null</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>120</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>LowPriorityIO</key>
+	<true/>
+</dict>
+</plist>
+EOF
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoothd.plist
+```
+
+### 4. Verify CPUFriend Max-Turbo Profile
 ```bash
 ioreg -r -c X86PlatformPlugin -d 1 | grep -E "CPUFloor|Frequencies"
 ```
 Expected output includes `"CPUFloor"=800` and `"3900"=0`.
 
-### 4. Smoother Liquid Glass UI on Intel UHD 620
+### 5. Smoother Liquid Glass UI on Intel UHD 620
 Enable **System Settings → Accessibility → Display → Reduce transparency** to minimize blur overhead on UHD 620.
 
-### 5. Dual-Booting Windows Later?
+### 6. Dual-Booting Windows Later?
 `ScanPolicy` is set to `769` (`APFS + HFS+`) to hide stray `EFI` partitions from the boot picker. If you add Windows on a shared/second drive, change `Misc → Security → ScanPolicy` to **`1793`** (`769 + 1024` for ESP).
