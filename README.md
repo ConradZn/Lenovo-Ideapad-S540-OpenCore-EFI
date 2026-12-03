@@ -74,9 +74,14 @@ Save & Exit (`F10`).
 ---
 
 ### Step 2: Create the macOS Tahoe USB Installer
-1. Download a full **offline macOS Tahoe installer image** (e.g., an offline macOS Tahoe `.raw` image on Windows, or create a standard USB installer with `createinstallmedia` on a Mac).
-2. On Windows, flash the `.raw` image onto a **16 GB+ USB flash drive** using **[balenaEtcher](https://etcher.balena.io/)**.
-3. Download the **`EFI`** ZIP from the **[Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)** and extract it.
+Because this build includes **native Intel AX210 Wi-Fi (`AirportItlwm`)**, **both Online Recovery and Offline installers work out of the box** (no Ethernet adapter needed):
+
+- **Option A — Online Recovery USB (Recommended, Small Download):**  
+  Follow the standard [Dortania OpenCore USB guide](https://dortania.github.io/OpenCore-Install-Guide/installer-guide/) using **`macrecovery.py`** (`com.apple.recovery.boot`) on Windows, Linux, or macOS — Wi-Fi works directly inside macOS Tahoe Recovery so it can download macOS over Wi-Fi.
+- **Option B — Full Offline Installer USB:**  
+  Flash a full offline macOS Tahoe `.raw` image onto a **16 GB+ USB flash drive** with **[balenaEtcher](https://etcher.balena.io/)** on Windows, or create a full USB installer with `createinstallmedia` on an existing Mac.
+
+Then download the **`EFI`** ZIP from the **[Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)** and extract it.
 
 ---
 
