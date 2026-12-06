@@ -6,7 +6,7 @@
 
 [![macOS](https://img.shields.io/badge/macOS-Tahoe%2026.x-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
 [![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-0071E3?style=for-the-badge)](https://github.com/acidanthera/OpenCorePkg)
-[![Release](https://img.shields.io/badge/Latest-v3.1--ReYogaSMC--Tahoe-7C3AED?style=for-the-badge)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
+[![Release](https://img.shields.io/badge/Latest-v3.2--LenSMC--Tahoe-7C3AED?style=for-the-badge)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
 [![Status](https://img.shields.io/badge/Status-Fully%20Working-22C55E?style=for-the-badge)](#-what-works)
 [![SIP](https://img.shields.io/badge/SIP-Enabled%20(No%20OCLP)-10B981?style=for-the-badge)](#-why-this-build)
 
@@ -33,9 +33,9 @@ Everything you need for daily use works natively on **macOS 26.7.3 Tahoe**:
 
 | Feature | Status | Notes |
 | :--- | :---: | :--- |
-| **Intel UHD 620 Graphics** | ✅ Works | Full Metal acceleration, Apple GuC (`igfxfw=2`), `1536 MB` VRAM, brightness slider & hotkeys |
+| **Intel UHD 620 Graphics** | ✅ Works | Full Metal acceleration, RPS clock fix (`igfxrpsc=1`, flicker-free fullscreen QuickTime/video), `1536 MB` VRAM, brightness slider & hotkeys |
 | **CPU Power & Max Turbo** | ✅ Works | Custom `CPUFriend` tuned for i3-8145U (`800 MHz` cool idle → `3.9 GHz` Max Turbo, `EPP 0x40`) |
-| **Lenovo Thermal & EC Controls** | ✅ Works | Native `ReYogaSMC` (`v2.2.1`) — DYTC thermal profiles (`Fn+Q`), Conservation Mode, Rapid Charge, FnLock, sensors |
+| **Lenovo Thermal & EC Controls** | ✅ Works | Native **[LenSMC](https://github.com/ConradZn/LenSMC)** (`LenSMC.kext` + `LenSMC.app`) — DYTC thermal profiles (`Fn+Q`), Conservation Mode, Rapid Charge, FnLock, localized HUD & sensors |
 | **Wi-Fi (Intel AX210)** | ✅ Works | Native macOS Tahoe Wi-Fi 6/6E (`built-in` `en0` for iServices) — **no OCLP-Mod required** |
 | **Bluetooth (Intel AX210)** | ✅ Works | Properly mapped as Internal (`255`) — survives sleep & connects headphones cleanly |
 | **Speakers, Mic & Headphone Jack** | ✅ Works | Native audio (`SimpleHDA` + `AppleALC`) — **no OCLP-Mod required** |
@@ -164,7 +164,8 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 ---
 
 ### ✨ Optional Nice-to-Have Tweaks
-- **Install the `ReYogaSMC` companion app (`v2.2.1`):** Download `ReYogaSMC-App-2.2.1-RELEASE.zip` from the [Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) and copy `ReYogaSMC.app` into `/Applications` to switch Lenovo DYTC thermal profiles (*Quiet / Balance / Performance*), toggle Battery Conservation Mode / Rapid Charge, and view hardware sensors. *(If upgrading from v3.0 / old `YogaSMC`, remove `/Library/PreferencePanes/YogaSMCPane.prefPane`.)*
+- **Install the [LenSMC](https://github.com/ConradZn/LenSMC) companion app (`v1.0`):** Download `LenSMC-v1.0.dmg` from the [Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) (or [LenSMC Releases](https://github.com/ConradZn/LenSMC/releases/latest)) and drag `LenSMC.app` into `/Applications` for 1-click DYTC thermal profiles (*Quiet / Balance / Performance* + working hardware `Fn+Q` cycling), Battery Conservation Mode, Rapid Charge, FnLock, localized 6-language HUD, and live sensors. *(If upgrading from older `YogaSMC` / `ReYogaSMC`, remove `/Library/PreferencePanes/YogaSMCPane.prefPane` or the old companion app.)*
+- **Optional — Zero-delay double-tap-to-drag on Trackpad:** Pair this EFI with **[Aera](https://github.com/ConradZn/Aera)** for Windows Precision-style `0 ms` double-tap dragging on `VoodooI2CHID`.
 - **Show ONLY macOS in the OpenCore boot picker (after installing to your internal SSD):** The public Release ZIP uses `ScanPolicy = 0` and `HideAuxiliary = false` so FAT32 Online Recovery USBs and `Reset NVRAM` appear out of the box. Once macOS is running from your internal SSD, set `Misc → Boot → HideAuxiliary = true` and `Misc → Security → ScanPolicy = 257` (APFS-only) in `config.plist` to show **only macOS** (press **Spacebar** in the boot picker anytime to reveal Recovery / Reset NVRAM).
 - **Even smoother animations on Intel UHD 620:** Go to **System Settings → Accessibility → Display** and turn on **Reduce transparency** (cuts Liquid Glass blur overhead).
 - **Wait ~15 seconds for Bluetooth after deep sleep:** When waking from deep S3 sleep, Lenovo cuts power to the AX210 card while asleep, so Bluetooth takes ~15 seconds to reload its firmware automatically. That's completely normal!
@@ -187,7 +188,7 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 | :--- | :--- |
 | **Model / Board** | Lenovo IdeaPad S540-14IWL (`81ND`, `LNVNB161216`, BIOS `AHCN28WW(V2.05)`) |
 | **CPU** | Intel Core i3-8145U (Whiskey Lake-U, 2C/4T, `0x806EB`, `800 MHz`–`3.9 GHz`) |
-| **iGPU** | Intel UHD Graphics 620 (`8086:3EA0`, 1920×1080 @ 60 Hz, `00009B3E`, `1536 MB`, `-igfxblt igfxfw=2`) |
+| **iGPU** | Intel UHD Graphics 620 (`8086:3EA0`, 1920×1080 @ 60 Hz, `00009B3E`, `1536 MB`, `-igfxblt igfxrpsc=1`) |
 | **Audio** | Intel Cannon Point-LP (`8086:9DC8`) + Synaptics CX8070 (`14F1:1F86`, `layout-id = 15`) |
 | **Wi-Fi / BT** | Intel Wi-Fi 6E AX210 (`8086:2725`) + Intel Wireless Bluetooth (`8087:0032` on `HS10`) |
 | **USB Controller** | Intel Cannon Point-LP xHCI (`8086:9DED`, native 9-port Tahoe map) |
@@ -216,7 +217,7 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 ### Kexts (`EFI/OC/Kexts/`)
 - `Lilu.kext` (`v1.7.3`)
 - `VirtualSMC.kext` (`v1.3.9`) + `SMCProcessor.kext`, `SMCBatteryManager.kext`
-- `ReYogaSMC.kext` (`v2.2.1`) — native macOS 26 SDK build for Lenovo `VPC2004` (`IdeaVPC`, `IdeaSMC`, `DYTC` thermal profiles, battery conservation, rapid charge, sensors & hotkeys)
+- [`LenSMC.kext`](https://github.com/ConradZn/LenSMC) (`v1.1.0`) — custom macOS 26 SDK build (based on YogaSMC, GPL-2.0) for Lenovo `VPC2004` (`IdeaVPC`, `IdeaSMC`, `DYTC` v4 Balance fix, battery conservation, rapid charge, sensors & hotkeys)
 - `WhateverGreen.kext` (`v1.7.2`)
 - `AppleALC.kext` (`v1.9.9`) + `SimpleHDA.kext` (`v1.0.2`) — native Tahoe audio
 - `AirportItlwm.kext` (`v2.4.0` Tahoe WCL + `itlwm_he=1`) — native Tahoe Wi-Fi (`built-in` `en0`)
