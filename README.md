@@ -6,7 +6,7 @@
 
 [![macOS](https://img.shields.io/badge/macOS-Tahoe%2026.x-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
 [![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-0071E3?style=for-the-badge)](https://github.com/acidanthera/OpenCorePkg)
-[![Release](https://img.shields.io/badge/Latest-v2.0.1--Native--Tahoe-7C3AED?style=for-the-badge)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
+[![Release](https://img.shields.io/badge/Latest-v3.1--ReYogaSMC--Tahoe-7C3AED?style=for-the-badge)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
 [![Status](https://img.shields.io/badge/Status-Fully%20Working-22C55E?style=for-the-badge)](#-what-works)
 [![SIP](https://img.shields.io/badge/SIP-Enabled%20(No%20OCLP)-10B981?style=for-the-badge)](#-why-this-build)
 
@@ -29,21 +29,22 @@ No OCLP-Mod root patching needed • Full SIP enabled • True overnight S3 Slee
 
 ## ✅ What Works
 
-Everything you need for daily use works natively on **macOS 26.7.1 Tahoe**:
+Everything you need for daily use works natively on **macOS 26.7.3 Tahoe**:
 
 | Feature | Status | Notes |
 | :--- | :---: | :--- |
-| **Intel UHD 620 Graphics** | ✅ Works | Full Metal acceleration, brightness slider & brightness hotkeys |
-| **CPU Power & Max Turbo** | ✅ Works | Custom `CPUFriend` tuned for i3-8145U (`800 MHz` cool idle → `3.9 GHz` Max Turbo) |
-| **Wi-Fi (Intel AX210)** | ✅ Works | Native macOS Tahoe Wi-Fi 6/6E — **no OCLP-Mod required** |
+| **Intel UHD 620 Graphics** | ✅ Works | Full Metal acceleration, Apple GuC (`igfxfw=2`), `1536 MB` VRAM, brightness slider & hotkeys |
+| **CPU Power & Max Turbo** | ✅ Works | Custom `CPUFriend` tuned for i3-8145U (`800 MHz` cool idle → `3.9 GHz` Max Turbo, `EPP 0x40`) |
+| **Lenovo Thermal & EC Controls** | ✅ Works | Native `ReYogaSMC` (`v2.2.1`) — DYTC thermal profiles (`Fn+Q`), Conservation Mode, Rapid Charge, FnLock, sensors |
+| **Wi-Fi (Intel AX210)** | ✅ Works | Native macOS Tahoe Wi-Fi 6/6E (`built-in` `en0` for iServices) — **no OCLP-Mod required** |
 | **Bluetooth (Intel AX210)** | ✅ Works | Properly mapped as Internal (`255`) — survives sleep & connects headphones cleanly |
 | **Speakers, Mic & Headphone Jack** | ✅ Works | Native audio (`SimpleHDA` + `AppleALC`) — **no OCLP-Mod required** |
 | **Precision Touchpad** | ✅ Works | Full native macOS multitouch gestures |
-| **Keyboard & Hotkeys** | ✅ Works | Internal keyboard + brightness keys |
+| **Keyboard & Hotkeys** | ✅ Works | Internal keyboard + brightness keys + Lenovo Fn hotkeys |
 | **Sleep & Wake (Overnight S3)** | ✅ Works | Fixed instant wake (`SSDT-GPRW`) & 5-min overnight RTC DarkWake crashes |
 | **USB Ports & Webcam** | ✅ Works | Native Tahoe 9-port USB map (2× USB-A, 1× USB-C, Webcam, Bluetooth) |
 | **Battery Percentage** | ✅ Works | Accurate battery readout & power management |
-| **Graphical Boot Menu** | ✅ Works | Clean OpenCanopy GUI (`Flavours-OSX26`) with stray `EFI` partitions hidden |
+| **Graphical Boot Menu** | ✅ Works | Clean OpenCanopy GUI (`Flavours-OSX26`) with FAT32 USB Recovery support out of the box |
 | **Fingerprint Reader** | ❌ No | Not supported on macOS (hardware limitation) |
 | **Built-in SD Card Reader** | ❌ No | BayHubTech reader is not supported on macOS |
 
@@ -163,9 +164,11 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 ---
 
 ### ✨ Optional Nice-to-Have Tweaks
+- **Install the `ReYogaSMC` companion app (`v2.2.1`):** Download `ReYogaSMC-App-2.2.1-RELEASE.zip` from the [Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) and copy `ReYogaSMC.app` into `/Applications` to switch Lenovo DYTC thermal profiles (*Quiet / Balance / Performance*), toggle Battery Conservation Mode / Rapid Charge, and view hardware sensors. *(If upgrading from v3.0 / old `YogaSMC`, remove `/Library/PreferencePanes/YogaSMCPane.prefPane`.)*
+- **Show ONLY macOS in the OpenCore boot picker (after installing to your internal SSD):** The public Release ZIP uses `ScanPolicy = 0` and `HideAuxiliary = false` so FAT32 Online Recovery USBs and `Reset NVRAM` appear out of the box. Once macOS is running from your internal SSD, set `Misc → Boot → HideAuxiliary = true` and `Misc → Security → ScanPolicy = 257` (APFS-only) in `config.plist` to show **only macOS** (press **Spacebar** in the boot picker anytime to reveal Recovery / Reset NVRAM).
 - **Even smoother animations on Intel UHD 620:** Go to **System Settings → Accessibility → Display** and turn on **Reduce transparency** (cuts Liquid Glass blur overhead).
 - **Wait ~15 seconds for Bluetooth after deep sleep:** When waking from deep S3 sleep, Lenovo cuts power to the AX210 card while asleep, so Bluetooth takes ~15 seconds to reload its firmware automatically. That's completely normal!
-- **Dual-booting Windows later?** Right now `ScanPolicy` is set to `769` to hide stray `EFI` entries from the boot menu. If you add Windows, just change `Misc → Security → ScanPolicy` in `config.plist` to **`1793`** so Windows Boot Manager shows up.
+- **Dual-booting Windows later?** Leave `ScanPolicy = 0` (the default in this Release) or use `1793` (`APFS + HFS+ + ESP`) so Windows Boot Manager shows up alongside macOS.
 - **Verify CPUFriend Max-Turbo is active:**
   ```bash
   ioreg -r -c X86PlatformPlugin -d 1 | grep -E "CPUFloor|Frequencies"
@@ -184,7 +187,7 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 | :--- | :--- |
 | **Model / Board** | Lenovo IdeaPad S540-14IWL (`81ND`, `LNVNB161216`, BIOS `AHCN28WW(V2.05)`) |
 | **CPU** | Intel Core i3-8145U (Whiskey Lake-U, 2C/4T, `0x806EB`, `800 MHz`–`3.9 GHz`) |
-| **iGPU** | Intel UHD Graphics 620 (`8086:3EA0`, 1920×1080 @ 60 Hz, `00009B3E`, `2048 MB`, `-igfxblt`) |
+| **iGPU** | Intel UHD Graphics 620 (`8086:3EA0`, 1920×1080 @ 60 Hz, `00009B3E`, `1536 MB`, `-igfxblt igfxfw=2`) |
 | **Audio** | Intel Cannon Point-LP (`8086:9DC8`) + Synaptics CX8070 (`14F1:1F86`, `layout-id = 15`) |
 | **Wi-Fi / BT** | Intel Wi-Fi 6E AX210 (`8086:2725`) + Intel Wireless Bluetooth (`8087:0032` on `HS10`) |
 | **USB Controller** | Intel Cannon Point-LP xHCI (`8086:9DED`, native 9-port Tahoe map) |
@@ -204,7 +207,8 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 
 ### Key Kernel Patches & Quirks
 - `Disable RTC wake scheduling` (`com.apple.driver.AppleRTC` → `__ZN8AppleRTC18setupDateTimeAlarmEPK11RTCDateTime`) + `DisableRtcChecksum = true` — stops overnight 5-min `GaugingMitigationActions` RTC DarkWake loops (`0x002A001F`).
-- `ScanPolicy = 769` (`APFS + HFS+`) — hides stray `EFI` entries in OpenCanopy while keeping macOS drives & USB installers visible.
+- `ScanPolicy = 0` & `HideAuxiliary = false` in the public Release ZIP — ensures FAT32 `macrecovery.py` Recovery USBs and `Reset NVRAM` are immediately visible during installation *(set `HideAuxiliary = true` and `ScanPolicy = 257` on your internal SSD for a macOS-only boot picker)*.
+- `AppleXcpmCfgLock = true` in the public Release ZIP for stock-BIOS safety *(can be set to `false` if you have unlocked BIOS and disabled CFG Lock)*.
 
 ### UEFI Drivers (`EFI/OC/Drivers/`)
 - `OpenRuntime.efi`, `OpenCanopy.efi` (`chris1111\Flavours-OSX26`), `HfsPlus.efi`, `ResetNvramEntry.efi`
@@ -212,11 +216,12 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 ### Kexts (`EFI/OC/Kexts/`)
 - `Lilu.kext` (`v1.7.3`)
 - `VirtualSMC.kext` (`v1.3.9`) + `SMCProcessor.kext`, `SMCBatteryManager.kext`
+- `ReYogaSMC.kext` (`v2.2.1`) — native macOS 26 SDK build for Lenovo `VPC2004` (`IdeaVPC`, `IdeaSMC`, `DYTC` thermal profiles, battery conservation, rapid charge, sensors & hotkeys)
 - `WhateverGreen.kext` (`v1.7.2`)
 - `AppleALC.kext` (`v1.9.9`) + `SimpleHDA.kext` (`v1.0.2`) — native Tahoe audio
-- `AirportItlwm.kext` (`v2.4.0` Tahoe WCL + `itlwm_he=1`) — native Tahoe Wi-Fi
+- `AirportItlwm.kext` (`v2.4.0` Tahoe WCL + `itlwm_he=1`) — native Tahoe Wi-Fi (`built-in` `en0`)
 - `IntelBluetoothFirmware.kext` (`v2.5.0`), `IntelBTPatcher.kext` (`v2.5.0`), `BlueToolFixup.kext` (`v2.7.3`)
-- `CPUFriend.kext` (`v1.3.0`) + `CPUFriendDataProvider.kext` (`v1.0.1`) — tuned for i3-8145U Max Turbo (`LFM 800 MHz`, `CPUFloor 800`, `EPP 0x00`, `perf-bias 0x00`, `3.9 GHz`)
+- `CPUFriend.kext` (`v1.3.0`) + `CPUFriendDataProvider.kext` (`v1.0.2`, fixed valid XML DOCTYPE) — Balanced-Perf Turbo for i3-8145U (`LFM 800 MHz`, `CPUFloor 800`, `EPP 0x40`, `perf-bias 0x01`, `3.9 GHz`)
 - `USBMap-Tahoe.kext` (`v1.0.0`, `MinKernel = 25.0.0`) — native `AppleUSBHostMergeProperties` 9-port map (`HS06`/`HS07`/`HS10` = Internal `255`)
 - `USBToolBox.kext` (`v1.2.0`) + `UTBMap.kext` (`v1.1`, `MaxKernel = 24.99.99`) — Sequoia & older fallback
 - `NVMeFix.kext` (`v1.1.4`), `BrightnessKeys.kext` (`v1.0.4`)
