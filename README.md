@@ -112,7 +112,7 @@ Then download the **`EFI`** ZIP from the **[Latest Release](https://github.com/C
 
 Open the **Terminal** app (`Cmd + Space` → type `Terminal`) and run these 3 quick steps. You only need to do them once!
 
-### 1. Turn On Crisp Retina Scaling (`1334×756 or 1600x900 HiDPI` — Best for 14" Screen)
+### 1. Turn On Crisp Retina Scaling (`1344×756 or 1600x900 HiDPI` — Best for 14" Screen)
 By default, 1080p on a 14" screen looks either too tiny or blurry. Run this script to enable crisp Apple Retina HiDPI scaling:
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/xzhih/one-key-hidpi/master/hidpi.sh)"
