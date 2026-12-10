@@ -110,16 +110,14 @@ Then download the **`EFI`** ZIP from the **[Latest Release](https://github.com/C
 
 ## 🛠️ Post-Install Steps (Do This Right After First Boot!)
 
-Open the **Terminal** app (`Cmd + Space` → type `Terminal`) and run these 3 quick steps. You only need to do them once!
+O### Display Fix: Force RGB EDID Override + 1280×720 HiDPI
 
-### Display Fix: Force RGB EDID Override + `1440×810` LoDPI (No HiDPI)
+**Why 1280×720 HiDPI?**
+Native 1080p LoDPI looks blurry on macOS due to the lack of subpixel antialiasing, while 1440×810 HiDPI forces the integrated Intel UHD 620 / HD 620 to render a heavy 2880×1620 framebuffer that causes noticeable UI lag on macOS Tahoe. **1280×720 HiDPI** is the best balance: it renders at 2560×1440 for sharp Retina-quality text while keeping iGPU performance usable.
 
-> **Why not HiDPI?**
-> Our integrated Intel UHD 620 / HD 620 simply **cannot handle HiDPI smoothly** on macOS Tahoe. Rendering a 2K/3K/4K framebuffer and downscaling it to 1080p kills iGPU performance and makes the system sluggish (especially with Liquid Glass effects).
-
-Instead, run this single Terminal command to create a macOS Tahoe-compatible Display Override that:
-1. Forces **RGB 4:4:4** mode via EDID (fixes blurry/washed-out text caused by YCbCr/TV mode).
-2. Unlocks **`1440×810` LoDPI** (native 16:9, using the 12-byte format required by macOS Tahoe) without heavy HiDPI downscaling overhead.
+Open the **Terminal** app (`Cmd + Space` → type `Terminal`) and run this single command to create a macOS Tahoe-compatible Display Override that:
+1. Forces **RGB 4:4:4** mode via EDID (fixes washed-out colors and fuzzy text caused by YCbCr/TV mode).
+2. Unlocks **1280×720 HiDPI** (native 16:9, using the 12-byte format required by macOS Tahoe).
 
 ```bash
 sudo -v && sudo bash << 'EOF'
@@ -128,8 +126,7 @@ sudo -v && sudo bash << 'EOF'
 /"IODisplayEDID"/ { gsub(/.*<|>.*/, ""); edid=$0 }
 /"DisplayVendorID"/ { vend=$NF }
 /"DisplayProductID"/ { prod=$NF }
-edid && vend && prod { print vend, prod, edid; edid=""; vend=""; prod="" }
-' | while read -r vend prod edid; do
+edid && vend && prod { print vend, prod, edid; edid=""; vend=""; prod="" }' | while read -r vend prod edid; do
   [ ${#edid} -lt 256 ] && continue
   edid=${edid:0:256}
   b24=$(printf "%02x" $(( 0x${edid:48:2} & 0xE7 )))
@@ -139,16 +136,16 @@ edid && vend && prod { print vend, prod, edid; edid=""; vend=""; prod="" }
     sum=$(( sum + 0x${body:$i:2} ))
     i=$(( i + 2 ))
   done
-  csum=$(printf "%02x" $(( (256 - (sum % 256)) % 256 )))
+  csum=$(printf "\%02x" $(( (256 - (sum % 256)) % 256 )))
   edid_b64=$(printf "%s" "${body}${csum}" | xxd -r -p | base64)
-  vhex=$(printf "%x" "$vend")
-  phex=$(printf "%x" "$prod")
+  vhex=$(printf "\%x" "$vend")
+  phex=$(printf "\%x" "$prod")
   dir="/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-${vhex}"
   file="${dir}/DisplayProductID-${phex}"
   mkdir -p "$dir"
   cat > "$file" << XML
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "[http://www.apple.com/DTDs/PropertyList-1.0.dtd](http://www.apple.com/DTDs/PropertyList-1.0.dtd)">
 <plist version="1.0">
 <dict>
   <key>DisplayProductName</key>
@@ -161,7 +158,8 @@ edid && vend && prod { print vend, prod, edid; edid=""; vend=""; prod="" }
   <integer>${prod}</integer>
   <key>scale-resolutions</key>
   <array>
-    <data>AAAFoAAAAyoAAAAB</data>
+    <data>AAAKAAAABaAAAAAB</data>
+    <data>AAAFAAAAAtAAAAAJ</data>
   </array>
 </dict>
 </plist>
@@ -169,18 +167,6 @@ XML
   plutil -lint "$file" && echo "Installed: $file"
 done
 EOF
-```
-
-Reboot afterwards, then:
-1. Verify in **System Settings → Displays** that your screen shows **`Display (RGB Override)`**.
-2. Right-click the resolution thumbnails → **Show List** (or go to **Advanced… → Show resolutions as list**), toggle **Show all resolutions**, and select **`1440 × 810`** (or use **RDM** / **BetterDisplay** if macOS hides it in Settings).
-3. **Browser tip (Google Chrome):** For the best readability and layout at `1440×810` LoDPI, open `chrome://settings/appearance` and set **Page zoom** to **`90%`** and **Font size** to **`Large`**.
-
-> **Note:** Stripping CEA extension blocks may disable HDMI audio output. To revert, delete the created `DisplayVendorID-*` folder from `/Library/Displays/Contents/Resources/Overrides/` and reboot:
-> ```bash
-> sudo rm -rf /Library/Displays/Contents/Resources/Overrides/DisplayVendorID-*
-> ```
----
 
 ### 2. Stabilize Overnight S3 Sleep
 Run this one-liner in Terminal (enter your Mac password when asked) to turn off macOS hibernation/Power Nap features that break Hackintosh sleep:
