@@ -167,7 +167,7 @@ XML
   plutil -lint "$file" && echo "Installed: $file"
 done
 EOF
-
+```
 ---
 
 ### 2. Stabilize Overnight S3 Sleep
