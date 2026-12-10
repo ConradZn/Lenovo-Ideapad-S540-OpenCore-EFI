@@ -168,6 +168,8 @@ XML
 done
 EOF
 
+---
+
 ### 2. Stabilize Overnight S3 Sleep
 Run this one-liner in Terminal (enter your Mac password when asked) to turn off macOS hibernation/Power Nap features that break Hackintosh sleep:
 ```bash
