@@ -174,12 +174,12 @@ EOF
 Reboot afterwards, then:
 1. Verify in **System Settings → Displays** that your screen shows **`Display (RGB Override)`**.
 2. Right-click the resolution thumbnails → **Show List** (or go to **Advanced… → Show resolutions as list**), toggle **Show all resolutions**, and select **`1440 × 810`** (or use **RDM** / **BetterDisplay** if macOS hides it in Settings).
+3. **Browser tip (Google Chrome):** For the best readability and layout at `1440×810` LoDPI, open `chrome://settings/appearance` and set **Page zoom** to **`90%`** and **Font size** to **`Large`**.
 
 > **Note:** Stripping CEA extension blocks may disable HDMI audio output. To revert, delete the created `DisplayVendorID-*` folder from `/Library/Displays/Contents/Resources/Overrides/` and reboot:
 > ```bash
 > sudo rm -rf /Library/Displays/Contents/Resources/Overrides/DisplayVendorID-*
 > ```
-
 ---
 
 ### 2. Stabilize Overnight S3 Sleep
