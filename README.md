@@ -112,13 +112,73 @@ Then download the **`EFI`** ZIP from the **[Latest Release](https://github.com/C
 
 Open the **Terminal** app (`Cmd + Space` → type `Terminal`) and run these 3 quick steps. You only need to do them once!
 
-### 1. Turn On Crisp Retina Scaling (`1344×756 or 1600x900 HiDPI` — Best for 14" Screen)
-By default, 1080p on a 14" screen looks either too tiny or blurry. Run this script to enable crisp Apple Retina HiDPI scaling:
+### Display Fix: Force RGB EDID Override + `1440×810` LoDPI (No HiDPI)
+
+> **Why not HiDPI?**
+> Our integrated Intel UHD 620 / HD 620 simply **cannot handle HiDPI smoothly** on macOS Tahoe. Rendering a 2K/3K/4K framebuffer and downscaling it to 1080p kills iGPU performance and makes the system sluggish (especially with Liquid Glass effects).
+
+Instead, run this single Terminal command to create a macOS Tahoe-compatible Display Override that:
+1. Forces **RGB 4:4:4** mode via EDID (fixes blurry/washed-out text caused by YCbCr/TV mode).
+2. Unlocks **`1440×810` LoDPI** (native 16:9, using the 12-byte format required by macOS Tahoe) without heavy HiDPI downscaling overhead.
+
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/xzhih/one-key-hidpi/master/hidpi.sh)"
+sudo -v && sudo bash << 'EOF'
+(ioreg -l -w0 -r -c AppleDisplay; ioreg -l -w0 -r -c AppleBacklightDisplay) | awk '
+/\+\-o / { edid=""; vend=""; prod="" }
+/"IODisplayEDID"/ { gsub(/.*<|>.*/, ""); edid=$0 }
+/"DisplayVendorID"/ { vend=$NF }
+/"DisplayProductID"/ { prod=$NF }
+edid && vend && prod { print vend, prod, edid; edid=""; vend=""; prod="" }
+' | while read -r vend prod edid; do
+  [ ${#edid} -lt 256 ] && continue
+  edid=${edid:0:256}
+  b24=$(printf "%02x" $(( 0x${edid:48:2} & 0xE7 )))
+  body="${edid:0:48}${b24}${edid:50:202}00"
+  sum=0; i=0
+  while [ $i -lt 254 ]; do
+    sum=$(( sum + 0x${body:$i:2} ))
+    i=$(( i + 2 ))
+  done
+  csum=$(printf "%02x" $(( (256 - (sum % 256)) % 256 )))
+  edid_b64=$(printf "%s" "${body}${csum}" | xxd -r -p | base64)
+  vhex=$(printf "%x" "$vend")
+  phex=$(printf "%x" "$prod")
+  dir="/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-${vhex}"
+  file="${dir}/DisplayProductID-${phex}"
+  mkdir -p "$dir"
+  cat > "$file" << XML
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>DisplayProductName</key>
+  <string>Display (RGB Override)</string>
+  <key>IODisplayEDID</key>
+  <data>${edid_b64}</data>
+  <key>DisplayVendorID</key>
+  <integer>${vend}</integer>
+  <key>DisplayProductID</key>
+  <integer>${prod}</integer>
+  <key>scale-resolutions</key>
+  <array>
+    <data>AAAFoAAAAyoAAAAB</data>
+  </array>
+</dict>
+</plist>
+XML
+  plutil -lint "$file" && echo "Installed: $file"
+done
+EOF
 ```
-1. Choose **Enable HiDPI** and pick a custom, write both resolutions and apply
-2. **Reboot**, then open **System Settings → Displays** and select **`1440×810 (HiDPI)`** — it's the sweet spot between razor-sharp text and comfortable UI size on this 14" display!
+
+Reboot afterwards, then:
+1. Verify in **System Settings → Displays** that your screen shows **`Display (RGB Override)`**.
+2. Right-click the resolution thumbnails → **Show List** (or go to **Advanced… → Show resolutions as list**), toggle **Show all resolutions**, and select **`1440 × 810`** (or use **RDM** / **BetterDisplay** if macOS hides it in Settings).
+
+> **Note:** Stripping CEA extension blocks may disable HDMI audio output. To revert, delete the created `DisplayVendorID-*` folder from `/Library/Displays/Contents/Resources/Overrides/` and reboot:
+> ```bash
+> sudo rm -rf /Library/Displays/Contents/Resources/Overrides/DisplayVendorID-*
+> ```
 
 ---
 
