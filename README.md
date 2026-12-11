@@ -110,63 +110,40 @@ Then download the **`EFI`** ZIP from the **[Latest Release](https://github.com/C
 
 ## 🛠️ Post-Install Steps (Do This Right After First Boot!)
 
-O### Display Fix: Force RGB EDID Override + 1280×720 HiDPI
+## Post-Install: Display Fix (`Color LCD` + `1440×810`)
 
-**Why 1280×720 HiDPI?**
-Native 1080p LoDPI looks blurry on macOS due to the lack of subpixel antialiasing, while 1440×810 HiDPI forces the integrated Intel UHD 620 / HD 620 to render a heavy 2880×1620 framebuffer that causes noticeable UI lag on macOS Tahoe. **1280×720 HiDPI** is the best balance: it renders at 2560×1440 for sharp Retina-quality text while keeping iGPU performance usable.
+Fixes the `Unknown Display` color profile on the internal LG `LP140WFA-SPD1` (`0x30e4` / `0x5ec`) panel, restores the native **Color LCD** profile, and adds a clean **1440×810** (LoDPI) resolution without HiDPI GPU overhead.
 
-Open the **Terminal** app (`Cmd + Space` → type `Terminal`) and run this single command to create a macOS Tahoe-compatible Display Override that:
-1. Forces **RGB 4:4:4** mode via EDID (fixes washed-out colors and fuzzy text caused by YCbCr/TV mode).
-2. Unlocks **1280×720 HiDPI** (native 16:9, using the 12-byte format required by macOS Tahoe).
+### 1. Apply Display Override & Reset Caches
+
+Run the following block in Terminal:
 
 ```bash
-sudo -v && sudo bash << 'EOF'
-(ioreg -l -w0 -r -c AppleDisplay; ioreg -l -w0 -r -c AppleBacklightDisplay) | awk '
-/\+\-o / { edid=""; vend=""; prod="" }
-/"IODisplayEDID"/ { gsub(/.*<|>.*/, ""); edid=$0 }
-/"DisplayVendorID"/ { vend=$NF }
-/"DisplayProductID"/ { prod=$NF }
-edid && vend && prod { print vend, prod, edid; edid=""; vend=""; prod="" }' | while read -r vend prod edid; do
-  [ ${#edid} -lt 256 ] && continue
-  edid=${edid:0:256}
-  b24=$(printf "%02x" $(( 0x${edid:48:2} & 0xE7 )))
-  body="${edid:0:48}${b24}${edid:50:202}00"
-  sum=0; i=0
-  while [ $i -lt 254 ]; do
-    sum=$(( sum + 0x${body:$i:2} ))
-    i=$(( i + 2 ))
-  done
-  csum=$(printf "\%02x" $(( (256 - (sum % 256)) % 256 )))
-  edid_b64=$(printf "%s" "${body}${csum}" | xxd -r -p | base64)
-  vhex=$(printf "\%x" "$vend")
-  phex=$(printf "\%x" "$prod")
-  dir="/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-${vhex}"
-  file="${dir}/DisplayProductID-${phex}"
-  mkdir -p "$dir"
-  cat > "$file" << XML
+sudo mkdir -p /Library/Displays/Contents/Resources/Overrides/DisplayVendorID-30e4
+sudo tee /Library/Displays/Contents/Resources/Overrides/DisplayVendorID-30e4/DisplayProductID-5ec > /dev/null << 'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "[http://www.apple.com/DTDs/PropertyList-1.0.dtd](http://www.apple.com/DTDs/PropertyList-1.0.dtd)">
 <plist version="1.0">
 <dict>
-  <key>DisplayProductName</key>
-  <string>Display (RGB Override)</string>
-  <key>IODisplayEDID</key>
-  <data>${edid_b64}</data>
-  <key>DisplayVendorID</key>
-  <integer>${vend}</integer>
-  <key>DisplayProductID</key>
-  <integer>${prod}</integer>
-  <key>scale-resolutions</key>
-  <array>
-    <data>AAAKAAAABaAAAAAB</data>
-    <data>AAAFAAAAAtAAAAAJ</data>
-  </array>
+	<key>DisplayProductID</key>
+	<integer>1516</integer>
+	<key>DisplayProductName</key>
+	<string>Color LCD</string>
+	<key>DisplayVendorID</key>
+	<integer>12516</integer>
+	<key>scale-resolutions</key>
+	<array>
+		<data>AAAFoAAAAyo=</data>
+	</array>
 </dict>
 </plist>
-XML
-  plutil -lint "$file" && echo "Installed: $file"
-done
 EOF
+
+sudo rm -f /Library/ColorSync/Profiles/Displays/Unknown*
+sudo rm -f /Library/ColorSync/Profiles/Displays/Virtual*
+rm -f ~/Library/ColorSync/Profiles/Displays/Virtual*
+sudo rm -f /Library/Preferences/com.apple.ColorSync.Devices.plist
+sudo rm -f /Library/Preferences/com.apple.windowserver.displays.plist
 ```
 ---
 
