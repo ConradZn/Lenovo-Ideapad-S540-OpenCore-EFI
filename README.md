@@ -6,7 +6,7 @@
 
 [![macOS](https://img.shields.io/badge/macOS-Tahoe%2026.x-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
 [![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-0071E3?style=for-the-badge)](https://github.com/acidanthera/OpenCorePkg)
-[![Release](https://img.shields.io/badge/Latest-v3.2--LenSMC--Tahoe-7C3AED?style=for-the-badge)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
+[![Release](https://img.shields.io/badge/Latest-v3.3--SharpScaler--Tahoe-7C3AED?style=for-the-badge)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
 [![Status](https://img.shields.io/badge/Status-Fully%20Working-22C55E?style=for-the-badge)](#-what-works)
 [![SIP](https://img.shields.io/badge/SIP-Enabled%20(No%20OCLP)-10B981?style=for-the-badge)](#-why-this-build)
 
@@ -21,7 +21,7 @@ No OCLP-Mod root patching needed • Full SIP enabled • True overnight S3 Slee
 > **PLEASE READ AFTER INSTALLING!**  
 > As soon as macOS Tahoe finishes installing and boots to your desktop, **go straight to the [Post-Install Steps](#-post-install-steps-do-this-right-after-first-boot)**!  
 > Those 3 quick copy-paste commands take less than 2 minutes and give you:
-> - Sharp **Retina HiDPI display scaling (`1440×810`)** made for this 14" screen
+> - Sharp **Native `HW PIPE 2×` Retina HiDPI (`1344×756` / `1440×810`) + hardware `SharpScaler` sharpening** tailored for this 14" 1080p screen
 > - **Rock-solid overnight S3 sleep & wake**
 > - **Crash-free Bluetooth headphones & audio**
 
@@ -33,7 +33,8 @@ Everything you need for daily use works natively on **macOS 26.7.3 Tahoe**:
 
 | Feature | Status | Notes |
 | :--- | :---: | :--- |
-| **Intel UHD 620 Graphics** | ✅ Works | Full Metal acceleration, RPS clock fix (`igfxrpsc=1`, flicker-free fullscreen QuickTime/video), `1536 MB` VRAM, brightness slider & hotkeys |
+| **Intel UHD 620 Graphics** | ✅ Works | Full Metal acceleration, RPS clock fix (`igfxrpsc=1`, flicker-free fullscreen QuickTime/video), `2048 MB` VRAM, brightness slider & hotkeys |
+| **Display Scaling & Sharpness** | ✅ Works | Built-in **[SharpScaler](https://github.com/ConradZn/SharpScaler)** (`SharpScaler.kext` v1.1.0 + `SharpScaler.app` v2.1.0) — Native `HW PIPE 2×` Retina HiDPI (`1280×720`, `1344×756`, `1440×810`) with hardware Intel `PS_1A` `HQ 7×5 + Edge Enhance` (`0x91000000`) |
 | **CPU Power & Max Turbo** | ✅ Works | Custom `CPUFriend` tuned for i3-8145U (`800 MHz` cool idle → `3.9 GHz` Max Turbo, `EPP 0x40`) |
 | **Lenovo Thermal & EC Controls** | ✅ Works | Native **[LenSMC](https://github.com/ConradZn/LenSMC)** (`LenSMC.kext` + `LenSMC.app`) — DYTC thermal profiles (`Fn+Q`), Conservation Mode, Rapid Charge, FnLock, localized HUD & sensors |
 | **Wi-Fi (Intel AX210)** | ✅ Works | Native macOS Tahoe Wi-Fi 6/6E (`built-in` `en0` for iServices) — **no OCLP-Mod required** |
@@ -110,19 +111,23 @@ Then download the **`EFI`** ZIP from the **[Latest Release](https://github.com/C
 
 ## 🛠️ Post-Install Steps (Do This Right After First Boot!)
 
-## Post-Install: Display Fix (`Color LCD` + `1440×810`)
+### 1. Sharp Display Scaling & Native `HW PIPE 2×` Retina HiDPI (`SharpScaler`)
 
-Fixes the `Unknown Display` color profile on the internal LG `LP140WFA-SPD1` (`0x30e4` / `0x5ec`) panel, restores the native **Color LCD** profile, and adds a clean **1440×810** (LoDPI) resolution without HiDPI GPU overhead.
+Fixes the `Unknown Display` color profile on the internal LG `LP140WFA-SPD1` (`30e4:05ec`) 14" 1080p panel and unlocks native **Apple Retina `2×` HiDPI** (`1280×720`, `1344×756`, `1440×810`) downscaled directly by the **Intel Hardware Pipe Scaler (`PS_1A`) with 0% extra GPU shader downscale**, paired with **`SharpScaler.kext` (`HQ 7×5 + Edge Enhance` `0x91000000`)** already built into this EFI.
 
-### 1. Apply Display Override & Reset Caches
+#### Option A — 1-Click Setup with `SharpScaler.app` *(Recommended)*
+1. Download **`SharpScaler-2.1.0-App.zip`** from the [Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) (or [SharpScaler Releases](https://github.com/ConradZn/SharpScaler/releases/latest)) and move **`SharpScaler.app`** to `/Applications`.
+2. Open **`SharpScaler.app`**, click **`Install HiDPI`**, and reboot once.
+3. After reboot, click **`1344×756`** or **`1440×810`** (tagged green **`HW PIPE 2×`**) — **Smart Retina Sharpness Boost** automatically engages Intel **`HQ 7×5 + Edge Enhance`** (`0x91000000`) and sets **`AppleFontSmoothing = 0`** for crisp Retina typography.
 
-Run the following block in Terminal:
+#### Option B — Manual Terminal Override & Cache Reset
+If you prefer installing the native Apple Retina override manually in Terminal:
 
 ```bash
 sudo mkdir -p /Library/Displays/Contents/Resources/Overrides/DisplayVendorID-30e4
 sudo tee /Library/Displays/Contents/Resources/Overrides/DisplayVendorID-30e4/DisplayProductID-5ec > /dev/null << 'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "[http://www.apple.com/DTDs/PropertyList-1.0.dtd](http://www.apple.com/DTDs/PropertyList-1.0.dtd)">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
 	<key>DisplayProductID</key>
@@ -131,20 +136,36 @@ sudo tee /Library/Displays/Contents/Resources/Overrides/DisplayVendorID-30e4/Dis
 	<string>Color LCD</string>
 	<key>DisplayVendorID</key>
 	<integer>12516</integer>
+	<key>IOGFlags</key>
+	<integer>4</integer>
 	<key>scale-resolutions</key>
 	<array>
-		<data>AAAFoAAAAyo=</data>
+		<data>AAAFAAAAAtAAAAAB</data>
+		<data>AAAFQAAAAvQAAAAB</data>
+		<data>AAAFoAAAAyoAAAAB</data>
+		<data>AAAGAAAAA2AAAAAB</data>
+		<data>AAAGQAAAA4QAAAAB</data>
+		<data>AAAHgAAABDgAAAAB</data>
+		<data>AAAKAAAABaAAAAAJAKAAAA==</data>
+		<data>AAAKgAAABegAAAAJAKAAAA==</data>
+		<data>AAALQAAABlQAAAAJAKAAAA==</data>
+		<data>AAAMAAAABsAAAAAJAKAAAA==</data>
+		<data>AAAMgAAABwgAAAAJAKAAAA==</data>
+		<data>AAAHgAAABDgAAAAJACAAAA==</data>
 	</array>
 </dict>
 </plist>
 EOF
 
+sudo defaults write /Library/Preferences/com.apple.windowserver DisplayResolutionEnabled -bool true
+defaults -currentHost write -g AppleFontSmoothing -int 0
 sudo rm -f /Library/ColorSync/Profiles/Displays/Unknown*
 sudo rm -f /Library/ColorSync/Profiles/Displays/Virtual*
 rm -f ~/Library/ColorSync/Profiles/Displays/Virtual*
 sudo rm -f /Library/Preferences/com.apple.ColorSync.Devices.plist
 sudo rm -f /Library/Preferences/com.apple.windowserver.displays.plist
 ```
+Reboot once to activate `1280×720`, `1344×756`, and `1440×810` native **`HW PIPE 2×`** Retina modes. *(Tip: boot-arg `-ssoff` completely disables `SharpScaler.kext` if you ever want to test stock `PS_1A` behavior.)*
 ---
 
 ### 2. Stabilize Overnight S3 Sleep
@@ -189,6 +210,7 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 ---
 
 ### ✨ Optional Nice-to-Have Tweaks
+- **Install the [SharpScaler](https://github.com/ConradZn/SharpScaler) companion app (`v2.1.0`):** Included in the [Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) (`SharpScaler-2.1.0-App.zip`) for 1-click native `HW PIPE 2×` HiDPI setup, live Intel `PS_1A` filter/geometry switching, and Menu Bar quick control.
 - **Install the [LenSMC](https://github.com/ConradZn/LenSMC) companion app (`v1.0`):** Download `LenSMC-v1.0.dmg` from the [Latest Release](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) (or [LenSMC Releases](https://github.com/ConradZn/LenSMC/releases/latest)) and drag `LenSMC.app` into `/Applications` for 1-click DYTC thermal profiles (*Quiet / Balance / Performance* + working hardware `Fn+Q` cycling), Battery Conservation Mode, Rapid Charge, FnLock, localized 6-language HUD, and live sensors. *(If upgrading from older `YogaSMC` / `ReYogaSMC`, remove `/Library/PreferencePanes/YogaSMCPane.prefPane` or the old companion app.)*
 - **Optional — Zero-delay double-tap-to-drag on Trackpad:** Pair this EFI with **[Aera](https://github.com/ConradZn/Aera)** for Windows Precision-style `0 ms` double-tap dragging on `VoodooI2CHID`.
 - **Show ONLY macOS in the OpenCore boot picker (after installing to your internal SSD):** The public Release ZIP uses `ScanPolicy = 0` and `HideAuxiliary = false` so FAT32 Online Recovery USBs and `Reset NVRAM` appear out of the box. Once macOS is running from your internal SSD, set `Misc → Boot → HideAuxiliary = true` and `Misc → Security → ScanPolicy = 257` (APFS-only) in `config.plist` to show **only macOS** (press **Spacebar** in the boot picker anytime to reveal Recovery / Reset NVRAM).
@@ -244,6 +266,7 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 - `VirtualSMC.kext` (`v1.3.9`) + `SMCProcessor.kext`, `SMCBatteryManager.kext`
 - [`LenSMC.kext`](https://github.com/ConradZn/LenSMC) (`v1.1.0`) — custom macOS 26 SDK build (based on YogaSMC, GPL-2.0) for Lenovo `VPC2004` (`IdeaVPC`, `IdeaSMC`, `DYTC` v4 Balance fix, battery conservation, rapid charge, sensors & hotkeys)
 - `WhateverGreen.kext` (`v1.7.2`)
+- [`SharpScaler.kext`](https://github.com/ConradZn/SharpScaler) (`v1.1.0`, `MinKernel = 22.0.0`) — WhateverGreen-safe Lilu plugin for live Intel Pipe Scaler (`PS_1A` `HQ 7×5 + Edge Enhance` `0x91000000`, `1:1 Centered`, `Integer k×`, `ssfilter=2 sshq=1`, `-ssoff` kill-switch)
 - `AppleALC.kext` (`v1.9.9`) + `SimpleHDA.kext` (`v1.0.2`) — native Tahoe audio
 - `AirportItlwm.kext` (`v2.4.0` Tahoe WCL + `itlwm_he=1`) — native Tahoe Wi-Fi (`built-in` `en0`)
 - `IntelBluetoothFirmware.kext` (`v2.5.0`), `IntelBTPatcher.kext` (`v2.5.0`), `BlueToolFixup.kext` (`v2.7.3`)
