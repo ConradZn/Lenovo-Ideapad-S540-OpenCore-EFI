@@ -1,19 +1,37 @@
 <div align="center">
 
-![Lenovo IdeaPad S540-14IWL — macOS Tahoe 26](./banner.jpg)
+![Lenovo IdeaPad S540-14IWL — macOS Sequoia 15 & Tahoe 26](./banner.jpg)
 
-# Lenovo IdeaPad S540-14IWL (`81ND`) — macOS Tahoe 26 OpenCore EFI
+# Lenovo IdeaPad S540-14IWL (`81ND`) — macOS Sequoia 15 & Tahoe 26 OpenCore EFI
 
-[![macOS](https://img.shields.io/badge/macOS-Tahoe%2026.x-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
+[![macOS](https://img.shields.io/badge/macOS-Sequoia%2015%20%7C%20Tahoe%2026-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
 [![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-0071E3?style=for-the-badge)](https://github.com/acidanthera/OpenCorePkg)
-[![Release](https://img.shields.io/badge/Latest-v3.3--SharpScaler--Tahoe-7C3AED?style=for-the-badge)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
+[![Release](https://img.shields.io/badge/Latest-v3.4--Sequoia--Tahoe-7C3AED?style=for-the-badge)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
 [![Status](https://img.shields.io/badge/Status-Fully%20Working-22C55E?style=for-the-badge)](#-what-works)
 [![SIP](https://img.shields.io/badge/SIP-Enabled%20(No%20OCLP)-10B981?style=for-the-badge)](#-why-this-build)
 
-**A complete, fully working, plug-and-play OpenCore `1.0.8` EFI for running macOS Tahoe 26.x on the Lenovo IdeaPad S540-14IWL (`81ND`).**  
+**Complete, plug-and-play OpenCore `1.0.8` EFI builds for running macOS 15 Sequoia or macOS 26 Tahoe on the Lenovo IdeaPad S540-14IWL (`81ND`).**  
 No OCLP-Mod root patching needed • Full SIP enabled • True overnight S3 Sleep • Wi-Fi, Bluetooth, Audio, iGPU, Trackpad & CPU Turbo all working out of the box.
 
 </div>
+
+---
+
+## 📦 Two Ready-to-Boot Builds (Sequoia vs Tahoe)
+
+Every Release ships **both** dedicated OpenCore `1.0.8` EFI packages side-by-side — pick the one matching your macOS version:
+
+| Component | `OpenCore-1.0.8-S540-Sequoia.zip` *(macOS 15.x)* | `OpenCore-1.0.8-S540-Tahoe.zip` *(macOS 26.x)* |
+| :--- | :--- | :--- |
+| **Target macOS** | **macOS 15 Sequoia** (`Darwin 24.x`) — fastest UI/scrolling on Intel UHD 620 (no Liquid Glass blur) | **macOS 26 Tahoe** (`Darwin 25.x`) — latest macOS with Liquid Glass UI |
+| **Wi-Fi & AirDrop** | **[`ForbiddenItlwm.kext`](https://github.com/retropineaple/ForbiddenItlwm)** (`v0.7.0-beta.3-Sequoia`) — Intel Wi-Fi + native AWDL AirDrop | `AirportItlwm.kext` (`v2.4.0` Tahoe WCL) — native Tahoe Wi-Fi (`en0`) |
+| **Bluetooth** | `IntelBluetoothFirmware` + `BlueToolFixup` + **`BTLEAdvFixup.kext`** (`v0.9.12-Sequoia`, `-btleadv`, replaces `IntelBTPatcher`) | `IntelBluetoothFirmware` + `IntelBTPatcher` + `BlueToolFixup` |
+| **Audio** | **Native `AppleHDA` + `AppleALC.kext`** (`layout-id = 15`) — no `SimpleHDA` needed | `AppleALC.kext` + **`SimpleHDA.kext`** (`MinKernel = 25.0.0`, restores Tahoe audio) |
+| **USB Port Map** | **`USBMap-Sequoia.kext`** (native codeless `AppleUSBHostMergeProperties`, 9 ports, `24.0.0–24.99.99`) | **`USBMap-Tahoe.kext`** (native codeless `AppleUSBHostMergeProperties`, 9 ports, `25.0.0+`) |
+| **`SharpScaler.kext`** | Included in `Kexts/` (**disabled by default** — enable in `config.plist` if needed) | **Enabled by default** (`ssfilter=2` — hardware `PS_1A Edge Enhance`) |
+| **Shared Core** | OpenCore `1.0.8`, `Lilu`, `VirtualSMC`, **`LenSMC.kext` (`v1.1.0`)**, `WhateverGreen` (`-igfxblt igfxrpsc=1`), `CPUFriend`, `VoodooI2C`, `VoodooPS2`, Full SIP (`00000000`), overnight S3 Sleep & RTC fixes | Same shared core |
+
+> **Updating macOS Sequoia with `ForbiddenItlwm`:** Before running a macOS Sequoia point update (e.g., `15.6.1 → 15.8.x`), temporarily remove `-btleadv` from `boot-args` (or disable `BTLEAdvFixup.kext`), finish the update, then re-enable it.
 
 ---
 
@@ -29,21 +47,21 @@ No OCLP-Mod root patching needed • Full SIP enabled • True overnight S3 Slee
 
 ## ✅ What Works
 
-Everything you need for daily use works natively on **macOS 26.7.3 Tahoe**:
+Everything you need for daily use works natively on **macOS 15 Sequoia** and **macOS 26 Tahoe**:
 
 | Feature | Status | Notes |
 | :--- | :---: | :--- |
 | **Intel UHD 620 Graphics** | ✅ Works | Full Metal acceleration, RPS clock fix (`igfxrpsc=1`, flicker-free fullscreen QuickTime/video), `2048 MB` VRAM, brightness slider & hotkeys |
-| **Display Scaling & Sharpness** | ✅ Works | Built-in **[SharpScaler](https://github.com/ConradZn/SharpScaler)** (`SharpScaler.kext` v1.1.0 + `SharpScaler.app` v2.2.0) — Native `HW PIPE 2×` Retina HiDPI (`1280×720` recommended, `1344×756`, `1440×810`) with hardware Intel `PS_1A` `Edge Enhance` (`0x81000000`) |
+| **Display Scaling & Sharpness** | ✅ Works | Built-in **[SharpScaler](https://github.com/ConradZn/SharpScaler)** (`SharpScaler.kext` v1.1.0 + `SharpScaler.app` v2.2.0) — Native `HW PIPE 2×` Retina HiDPI (`1280×720` recommended, `1344×756`, `1440×810`) + hardware `PS_1A Edge Enhance` (active on Tahoe, optional toggle on Sequoia) |
 | **CPU Power & Max Turbo** | ✅ Works | Custom `CPUFriend` tuned for i3-8145U (`800 MHz` cool idle → `3.9 GHz` Max Turbo, `EPP 0x40`) |
 | **Lenovo Thermal & EC Controls** | ✅ Works | Native **[LenSMC](https://github.com/ConradZn/LenSMC)** (`LenSMC.kext` + `LenSMC.app`) — DYTC thermal profiles (`Fn+Q`), Conservation Mode, Rapid Charge, FnLock, localized HUD & sensors |
-| **Wi-Fi (Intel AX210)** | ✅ Works | Native macOS Tahoe Wi-Fi 6/6E (`built-in` `en0` for iServices) — **no OCLP-Mod required** |
-| **Bluetooth (Intel AX210)** | ✅ Works | Properly mapped as Internal (`255`) — survives sleep & connects headphones cleanly |
-| **Speakers, Mic & Headphone Jack** | ✅ Works | Native audio (`SimpleHDA` + `AppleALC`) — **no OCLP-Mod required** |
-| **Precision Touchpad** | ✅ Works | Full native macOS multitouch gestures |
+| **Wi-Fi (Intel AX210)** | ✅ Works | **Sequoia:** `ForbiddenItlwm` (Wi-Fi + native AWDL AirDrop) · **Tahoe:** `AirportItlwm` WCL (`built-in` `en0`) — **no OCLP-Mod required** |
+| **Bluetooth (Intel AX210)** | ✅ Works | Properly mapped as Internal (`255`) — `BTLEAdvFixup` on Sequoia / `IntelBTPatcher` on Tahoe |
+| **Speakers, Mic & Headphone Jack** | ✅ Works | **Sequoia:** Native `AppleHDA` + `AppleALC` (`layout-id = 15`) · **Tahoe:** `SimpleHDA` + `AppleALC` — **no OCLP-Mod required** |
+| **Precision Touchpad** | ✅ Works | Full native macOS multitouch gestures (+ optional **[Aera](https://github.com/ConradZn/Aera)** `0 ms` double-tap drag) |
 | **Keyboard & Hotkeys** | ✅ Works | Internal keyboard + brightness keys + Lenovo Fn hotkeys |
 | **Sleep & Wake (Overnight S3)** | ✅ Works | Fixed instant wake (`SSDT-GPRW`) & 5-min overnight RTC DarkWake crashes |
-| **USB Ports & Webcam** | ✅ Works | Native Tahoe 9-port USB map (2× USB-A, 1× USB-C, Webcam, Bluetooth) |
+| **USB Ports & Webcam** | ✅ Works | Native codeless 9-port `AppleUSBHostMergeProperties` map (`USBMap-Sequoia.kext` / `USBMap-Tahoe.kext`) |
 | **Battery Percentage** | ✅ Works | Accurate battery readout & power management |
 | **Graphical Boot Menu** | ✅ Works | Clean OpenCanopy GUI (`Flavours-OSX26`) with FAT32 USB Recovery support out of the box |
 | **Fingerprint Reader** | ❌ No | Not supported on macOS (hardware limitation) |
@@ -265,17 +283,17 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 ### Kexts (`EFI/OC/Kexts/`)
 - `Lilu.kext` (`v1.7.3`)
 - `VirtualSMC.kext` (`v1.3.9`) + `SMCProcessor.kext`, `SMCBatteryManager.kext`
-- [`LenSMC.kext`](https://github.com/ConradZn/LenSMC) (`v1.1.0`) — custom macOS 26 SDK build (based on YogaSMC, GPL-2.0) for Lenovo `VPC2004` (`IdeaVPC`, `IdeaSMC`, `DYTC` v4 Balance fix, battery conservation, rapid charge, sensors & hotkeys)
+- [`LenSMC.kext`](https://github.com/ConradZn/LenSMC) (`v1.1.0`) — Lenovo `VPC2004` EC / DYTC thermal profiles (`Fn+Q`), battery conservation, rapid charge, sensors & hotkeys
 - `WhateverGreen.kext` (`v1.7.2`)
-- [`SharpScaler.kext`](https://github.com/ConradZn/SharpScaler) (`v1.1.0`, `MinKernel = 22.0.0`) — WhateverGreen-safe Lilu plugin for live Intel Pipe Scaler (`PS_1A` `Edge Enhance` `0x81000000`, `HQ 7×5`, `1:1 Centered`, `Integer k×`, `ssfilter=2`, `-ssoff` kill-switch)
-- `AppleALC.kext` (`v1.9.9`) + `SimpleHDA.kext` (`v1.0.2`) — native Tahoe audio
-- `AirportItlwm.kext` (`v2.4.0` Tahoe WCL + `itlwm_he=1`) — native Tahoe Wi-Fi (`built-in` `en0`)
-- `IntelBluetoothFirmware.kext` (`v2.5.0`), `IntelBTPatcher.kext` (`v2.5.0`), `BlueToolFixup.kext` (`v2.7.3`)
-- `CPUFriend.kext` (`v1.3.0`) + `CPUFriendDataProvider.kext` (`v1.0.2`, fixed valid XML DOCTYPE) — Balanced-Perf Turbo for i3-8145U (`LFM 800 MHz`, `CPUFloor 800`, `EPP 0x40`, `perf-bias 0x01`, `3.9 GHz`)
-- `USBMap-Tahoe.kext` (`v1.0.0`, `MinKernel = 25.0.0`) — native `AppleUSBHostMergeProperties` 9-port map (`HS06`/`HS07`/`HS10` = Internal `255`)
-- `USBToolBox.kext` (`v1.2.0`) + `UTBMap.kext` (`v1.1`, `MaxKernel = 24.99.99`) — Sequoia & older fallback
+- [`SharpScaler.kext`](https://github.com/ConradZn/SharpScaler) (`v1.1.0`, `MinKernel = 22.0.0`) — Intel Pipe Scaler control (enabled in Tahoe build with `ssfilter=2`; bundled disabled in Sequoia build)
+- **Audio:** `AppleALC.kext` (`v1.9.9`, `layout-id = 15`) on Sequoia *(uses native `AppleHDA`)*; `AppleALC.kext` + `SimpleHDA.kext` (`v1.0.2`, `MinKernel = 25.0.0`) on Tahoe
+- **Wi-Fi & Bluetooth:**
+  - *Sequoia build:* [`ForbiddenItlwm.kext`](https://github.com/retropineaple/ForbiddenItlwm) (`v0.7.0-beta.3-Sequoia`) + `BTLEAdvFixup.kext` (`v0.9.12-Sequoia`, `-btleadv`) + `IntelBluetoothFirmware.kext` (`v2.5.0`) + `BlueToolFixup.kext` (`v2.7.3`)
+  - *Tahoe build:* `AirportItlwm.kext` (`v2.4.0` Tahoe WCL) + `IntelBluetoothFirmware.kext` (`v2.5.0`) + `IntelBTPatcher.kext` (`v2.5.0`) + `BlueToolFixup.kext` (`v2.7.3`)
+- `CPUFriend.kext` (`v1.3.0`) + `CPUFriendDataProvider.kext` (`v1.0.2`) — Balanced-Perf Turbo for i3-8145U (`800 MHz` → `3.9 GHz`)
+- **USB Map:** `USBMap-Sequoia.kext` (`24.0.0–24.99.99`, Sequoia build) / `USBMap-Tahoe.kext` (`25.0.0+`, Tahoe build) — native codeless `AppleUSBHostMergeProperties` 9-port map (`HS06`/`HS07`/`HS10` = Internal `255`)
 - `NVMeFix.kext` (`v1.1.4`), `BrightnessKeys.kext` (`v1.0.4`)
-- `VoodooPS2Controller.kext` (`v2.3.8`, keyboard plugin), `VoodooI2C.kext` (`v2.9.1`) + `VoodooI2CHID.kext`
+- `VoodooPS2Controller.kext` (`v2.3.8`), `VoodooI2C.kext` (`v2.9.1`) + `VoodooI2CHID.kext`
 
 </details>
 
