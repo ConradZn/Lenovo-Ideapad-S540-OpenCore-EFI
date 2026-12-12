@@ -20,7 +20,7 @@ Both builds share the same OpenCore `1.0.8` core (`Lilu`, `VirtualSMC`, `LenSMC`
 | **Bluetooth** | `IntelBluetoothFirmware` + `BlueToolFixup` + `BTLEAdvFixup` (`-btleadv`) | `IntelBluetoothFirmware` + `BlueToolFixup` + `IntelBTPatcher` |
 | **Audio** | Native `AppleHDA` + `AppleALC` (`layout-id = 15`) | `AppleALC` + `SimpleHDA` (`MinKernel 25.0.0`) |
 | **USB Map** | `USBMap-Sequoia.kext` (9 ports, `24.x`) | `USBMap-Tahoe.kext` (9 ports, `25.x+`) |
-| **SharpScaler** | Bundled in `Kexts/` (disabled by default) | Enabled (`ssfilter=2`) |
+| **SharpScaler** | Enabled (`ssfilter=2`) | Enabled (`ssfilter=2`) |
 
 > When running a Sequoia point update (e.g. `15.6.1 → 15.8.x`), temporarily remove `-btleadv` from `boot-args` or disable `BTLEAdvFixup.kext`, then turn it back on after the update finishes.
 
