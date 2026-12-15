@@ -2,10 +2,13 @@
 
 # Lenovo IdeaPad S540-14IWL (81ND) — OpenCore EFI
 
-OpenCore `1.0.8` EFI builds for **macOS 15 Sequoia** and **macOS 26 Tahoe** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
+**[Project Page](https://conradzn.github.io/Lenovo-Ideapad-S540-OpenCore-EFI/)** · [Stable Release (`v3.4` · OC `1.0.8`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) · [Nightly / Dev (`OC 1.0.9-dev`)](./nightly/)
+
+OpenCore `1.0.8` *(stable)* and `1.0.9-dev` *(nightly)* EFI builds for **macOS 15 Sequoia** and **macOS 26 Tahoe** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
 No OCLP root patching, full SIP enabled (`00000000`), tested on real hardware with `ocvalidate` (0 errors).
 
-[Latest Release (`v3.4`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) · [Sequoia EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v3.4-Sequoia-Tahoe/OpenCore-1.0.8-S540-Sequoia.zip) · [Tahoe EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v3.4-Sequoia-Tahoe/OpenCore-1.0.8-S540-Tahoe.zip)
+- **Stable (`v3.4` · OC `1.0.8`):** [Sequoia EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v3.4-Sequoia-Tahoe/OpenCore-1.0.8-S540-Sequoia.zip) · [Tahoe EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v3.4-Sequoia-Tahoe/OpenCore-1.0.8-S540-Tahoe.zip)
+- **Nightly / Dev (`OC 1.0.9-dev` `85cfe71` · `CPUFriend 1.3.1` · `RestrictEvents 1.1.7`):** [Sequoia Nightly](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Sequoia.zip) · [Tahoe Nightly](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Tahoe.zip) *(kept in [`nightly/`](./nightly/), outside Releases)*
 
 ---
 
