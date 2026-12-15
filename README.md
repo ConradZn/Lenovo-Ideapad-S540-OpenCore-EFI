@@ -20,7 +20,9 @@ Both builds share the same OpenCore `1.0.8` core (`Lilu`, `VirtualSMC`, `LenSMC`
 | **Bluetooth** | `IntelBluetoothFirmware` + `BlueToolFixup` + `BTLEAdvFixup` (`-btleadv`) | `IntelBluetoothFirmware` + `BlueToolFixup` + `IntelBTPatcher` |
 | **Audio** | Native `AppleHDA` + `AppleALC` (`layout-id = 15`) | `AppleALC` + `SimpleHDA` (`MinKernel 25.0.0`) |
 | **USB Map** | `USBMap-Sequoia.kext` (9 ports, `24.x`) | `USBMap-Tahoe.kext` (9 ports, `25.x+`) |
-| **SharpScaler** | Enabled (`ssfilter=2`) | Enabled (`ssfilter=2`) |
+| **SharpScaler** | Enabled (read-only; `ssfilter` optional) | Enabled (read-only; `ssfilter` optional) |
+
+> `SharpScaler.kext` loads in safe read-only mode by default (`ssfilter` is optional — toggle filters live in **SharpScaler.app** or add `ssfilter=2` to `boot-args` to apply edge-enhance at boot).
 
 > When running a Sequoia point update (e.g. `15.6.1 → 15.8.x`), temporarily remove `-btleadv` from `boot-args` or disable `BTLEAdvFixup.kext`, then turn it back on after the update finishes.
 
@@ -30,7 +32,7 @@ Both builds share the same OpenCore `1.0.8` core (`Lilu`, `VirtualSMC`, `LenSMC`
 
 - **Graphics:** Intel UHD 620, full Metal acceleration, `2048 MB` VRAM, `igfxrpsc=1` fullscreen video fix, brightness control
 - **Display scaling:** Native 2× HiDPI (`1280×720` recommended for UHD 620, plus `1344×756` / `1440×810`) via [SharpScaler](https://github.com/ConradZn/SharpScaler)
-- **CPU & power:** `CPUFriend` tuned for i3-8145U (`800 MHz` idle to `3.9 GHz` turbo, `EPP 0x40`), accurate battery status
+- **CPU & power:** Improved `CPUFriend` + `CPUFriendDataProvider` tuning for i3-8145U (`800 MHz` idle to `3.9 GHz` turbo, `EPP 0x40`), accurate battery status
 - **Lenovo EC:** [LenSMC](https://github.com/ConradZn/LenSMC) (`Fn+Q` thermal profiles, 60% battery conservation, Rapid Charge, FnLock, sensors)
 - **Wireless:** Intel AX210 Wi-Fi and Bluetooth (no OCLP required; after deep S3 sleep, BT takes ~15s to reload firmware)
 - **Audio:** Speakers, mic, and headphone jack (`layout-id = 15`)
