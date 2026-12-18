@@ -2,10 +2,10 @@
 
 # Lenovo IdeaPad S540-14IWL (81ND) — OpenCore EFI
 
-**[Project Page](https://conradzn.github.io/Lenovo-Ideapad-S540-OpenCore-EFI/)** · [4.0 Final Release (`v4.0-Final` · OC `1.0.8`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) · [Nightly / Dev (`OC 1.0.9-dev`)](./nightly/)
+**[Project Page](https://conradzn.github.io/Lenovo-Ideapad-S540-OpenCore-EFI/)** · [4.1 Final Release (`v4.1-Final` · OC `1.0.9-dev`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) · [Nightly / Dev (`OC 1.0.9-dev`)](./nightly/)
 
-OpenCore `1.0.8` **4.0 Final** EFI builds for **macOS 15 Sequoia** *(Recommended)* and **macOS 26 Tahoe** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
-No OCLP root patching, validated on real hardware with OpenCore `1.0.8`.
+Unified **4.1 Final** OpenCore `1.0.9-dev` (`f2b0aba`) + latest Dortania nightly kext builds for **macOS 15 Sequoia** *(Recommended)* and **macOS 26 Tahoe** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
+No OCLP root patching, validated with `ocvalidate 1.0.9` (0 issues) on real hardware.
 
 > **Recommended: macOS 15 Sequoia Build (`4.0 Final`)**  
 > This laptop is **Lightning Fast** on the **Sequoia** build — you can even enable native 2× **HiDPI** scaling (via [SharpScaler](https://github.com/ConradZn/SharpScaler)) and the laptop stays just as fast and responsive.  
@@ -15,15 +15,16 @@ No OCLP root patching, validated on real hardware with OpenCore `1.0.8`.
 > **Maintenance Status — 4.0 Final**  
 > This EFI has reached its **Final** stage (`4.0 Final`). Going forward, it will only be updated for new kext releases and new OpenCore bootloader versions.
 
-- **4.0 Final (`v4.0-Final` · OC `1.0.8`):** [Sequoia EFI — Recommended](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Sequoia.zip) · [Tahoe EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Tahoe.zip)
-- **Nightly / Dev (`OC 1.0.9-dev` · `CPUFriend 1.3.1` · `RestrictEvents 1.1.7`):** [Sequoia Nightly](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Sequoia.zip) · [Tahoe Nightly](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Tahoe.zip) *(kept in [`nightly/`](./nightly/), outside Releases)*
+- **4.1 Final (`v4.1-Final` · OC `1.0.9-dev` + latest nightly kexts):** [Sequoia EFI — Recommended](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.1-Final/OpenCore-1.0.9-dev-S540-Sequoia.zip) · [Tahoe EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.1-Final/OpenCore-1.0.9-dev-S540-Tahoe.zip)
+- **Direct mirror (`nightly/`):** [Sequoia](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Sequoia.zip) · [Tahoe](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Tahoe.zip)
 
 ---
 
-## What's new in 4.0 Final
+## What's new in 4.1 Final
 
-- **Cleaner `boot-args`:** Removed both unnecessary legacy iGPU flags (`-igfxblt` and `igfxrpsc=1`).
-- **Lightning-Fast Sequoia build:** Built directly from the verified daily-driver Sequoia EFI (`MacBookPro15,2` SMBIOS) with smooth native HiDPI performance.
+- **Unified latest OpenCore & Nightly Kexts (`2026-12-18`):** Updated both Sequoia and Tahoe builds to **OpenCore `1.0.9-dev` (`f2b0aba`)**, `VoodooI2C 2.9.1` (`f8371ef`), `Lilu 1.7.3`, `VirtualSMC 1.3.9`, `WhateverGreen 1.7.2`, `AppleALC 1.9.9`, `CPUFriend 1.3.1`, `RestrictEvents 1.1.7`, `NVMeFix 1.1.4`, `BrcmPatchRAM 2.7.3`, `VoodooPS2 2.3.8`, `ECEnabler 1.0.6`, and `BrightnessKeys 1.0.4` (`ocvalidate 1.0.9`: 0 issues).
+- **Intel UHD 620 GuC + RPS tuning:** Added Apple GuC (`igfxfw = 02000000`) and full hardware GPU clock scaling (`rps-control = 01000000`) in `DeviceProperties` while keeping `boot-args` completely clean.
+- **Faster & cleaner boot:** Enabled `PollAppleHotKeys = True` (native Mac boot shortcuts) and shortened picker `Timeout` to `3s`.
 - **Glyph SSV ready:** Sequoia build ships with `csr-active-config = 03080000` so you can customize system & Finder icons with macOS 27 icon packs right away via [Glyph](https://github.com/ConradZn/Glyph) *(set `csr-active-config = 00000000` in `config.plist` if you prefer Full SIP enabled)*.
 
 ---
@@ -51,7 +52,7 @@ Both builds share the same OpenCore `1.0.8` core (`Lilu`, `VirtualSMC`, `LenSMC`
 
 ## What works
 
-- **Graphics:** Intel UHD 620, full Metal acceleration, Apple GuC firmware (`igfxfw=2`), `2048 MB` VRAM, brightness control (clean `boot-args`, no legacy `-igfxblt`/`igfxrpsc=1` needed)
+- **Graphics:** Intel UHD 620, full Metal acceleration, Apple GuC (`igfxfw=2`) + hardware RPS (`rps-control=1`), `2048 MB` VRAM, brightness control (clean `boot-args`)
 - **Display scaling:** Native 2× HiDPI (`1280×720` / `1344×756` / `1440×810`) via [SharpScaler](https://github.com/ConradZn/SharpScaler) — stays Lightning Fast on Sequoia!
 - **CPU & power:** Improved `CPUFriend` + `CPUFriendDataProvider` tuning for i3-8145U (`800 MHz` idle to `3.9 GHz` turbo, `EPP 0x40`), accurate battery status
 - **Lenovo EC:** [LenSMC](https://github.com/ConradZn/LenSMC) (`Fn+Q` thermal profiles, 60% battery conservation, Rapid Charge, FnLock, sensors)

@@ -2,11 +2,11 @@
 
 Bleeding-edge Dortania nightly/dev EFI builds for **Lenovo IdeaPad S540-14IWL (`81ND`)**, kept intentionally outside stable GitHub Releases.
 
-## Current Nightly (`2026-12-15`)
+## Current Nightly (`2026-12-18`)
 
-- **OpenCore:** `1.0.9-dev` (`85cfe71`, Dortania Release build + full `1.0.9` schema, `ocvalidate 1.0.9`: 0 errors)
-- **Updated Kexts:** `CPUFriend.kext` `1.3.1` (`30c7733`), `RestrictEvents.kext` `1.1.7` (`9265e78`)
-- **Defaults:** Clean `boot-args` (removed legacy `-igfxblt` & `igfxrpsc=1`), `SharpScaler.kext` in safe read-only mode (`ssfilter` optional), sanitized SMBIOS placeholders (`W00000000001` / `M0000000000000001` / `112233445566`).
+- **OpenCore:** `1.0.9-dev` (`f2b0aba`, Dortania Release build + full `1.0.9` schema, `ocvalidate 1.0.9`: 0 issues)
+- **Latest Nightly Kexts:** `Lilu 1.7.3` (`05001c3`), `VirtualSMC 1.3.9` (`ebea726`), `WhateverGreen 1.7.2` (`17a7874`), `AppleALC 1.9.9` (`ff01db2`), `CPUFriend 1.3.1` (`30c7733`), `RestrictEvents 1.1.7` (`9265e78`), `NVMeFix 1.1.4` (`de71dd7`), `BrcmPatchRAM 2.7.3` (`eea2846`), `VoodooI2C 2.9.1` (`f8371ef`), `VoodooPS2 2.3.8`, `ECEnabler 1.0.6`, `BrightnessKeys 1.0.4`
+- **GPU & Boot Tuning:** Apple GuC (`igfxfw = 02000000`) + full RPS scaling (`rps-control = 01000000`) in `DeviceProperties`, `PollAppleHotKeys = True`, `Timeout = 3`, clean `boot-args`, `SharpScaler.kext` in safe read-only mode, sanitized SMBIOS placeholders.
 
 | Build | Target macOS | Download |
 | :--- | :--- | :--- |
