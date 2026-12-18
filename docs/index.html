@@ -402,7 +402,7 @@
     /* Companion Apps */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
     .app-card {
@@ -471,14 +471,14 @@
         <span class="hero-grad" data-i18n="hero_2">Full SIP. Zero OCLP.</span>
       </h1>
       <p class="hero-sub" data-i18n="hero_sub">
-        Plug-and-play OpenCore EFI builds for macOS 15 Sequoia and macOS 26 Tahoe on Intel Core i3-8145U, UHD 620, and Intel AX210 — validated with ocvalidate (0 errors).
+        <strong>4.0 Final</strong> OpenCore EFI builds for Lenovo IdeaPad S540-14IWL (i3-8145U, UHD 620, Intel AX210). <strong>Sequoia build recommended</strong> — Lightning Fast even with native HiDPI! Want macOS 26/27 UI icons on Sequoia? Grab <a href="https://conradzn.github.io/Glyph/" style="text-decoration:underline;">Glyph</a>. Tahoe is slower on UHD 620, still included to try.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v3.4-Sequoia-Tahoe/OpenCore-1.0.8-S540-Tahoe.zip">
-          <span data-i18n="cta_tahoe">Download Tahoe EFI (v3.4)</span>
+        <a class="btn btn-primary" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Sequoia.zip">
+          <span data-i18n="cta_sequoia">Download Sequoia EFI (4.0 Final · Recommended)</span>
         </a>
-        <a class="btn btn-secondary" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v3.4-Sequoia-Tahoe/OpenCore-1.0.8-S540-Sequoia.zip">
-          <span data-i18n="cta_sequoia">Download Sequoia EFI (v3.4)</span>
+        <a class="btn btn-secondary" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Tahoe.zip">
+          <span data-i18n="cta_tahoe">Download Tahoe EFI (4.0 Final)</span>
         </a>
         <a class="btn btn-nightly" href="#downloads">
           <span data-i18n="cta_nightly">Nightly / Dev (OC 1.0.9)</span>
@@ -501,18 +501,18 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-top">
-            <h3 data-i18n="stable_h">Stable Release · v3.4</h3>
-            <span class="badge badge-stable">OpenCore 1.0.8</span>
+            <h3 data-i18n="stable_h">4.0 Final Release</h3>
+            <span class="badge badge-stable">OpenCore 1.0.8 · Final</span>
           </div>
           <ul class="meta-list">
-            <li data-i18n="stable_1">Official Acidanthera OpenCore <code>1.0.8</code> + full 1.0.8 schema (<code>ocvalidate</code> 0 errors)</li>
-            <li data-i18n="stable_2">Improved <code>CPUFriend</code> tuning (800 MHz–3.9 GHz, <code>EPP 0x40</code>) &amp; clean production <code>boot-args</code></li>
-            <li data-i18n="stable_3"><code>SharpScaler.kext</code> in read-only mode (<code>ssfilter</code> optional via SharpScaler.app or boot-args)</li>
-            <li data-i18n="stable_4">Full SIP (<code>00000000</code>), no OCLP root patching, overnight S3 sleep</li>
+            <li data-i18n="stable_1"><strong>Sequoia build recommended</strong> — Lightning Fast on S540 even with native 2× HiDPI enabled</li>
+            <li data-i18n="stable_2">Removed both unnecessary legacy iGPU <code>boot-args</code> (<code>-igfxblt</code> &amp; <code>igfxrpsc=1</code>)</li>
+            <li data-i18n="stable_3">Tahoe is slower on UHD 620 (still available); for macOS 26/27 icons on Sequoia, use <a href="https://conradzn.github.io/Glyph/" style="text-decoration:underline;">Glyph</a></li>
+            <li data-i18n="stable_4">EFI is now in <strong>Final</strong> stage — maintained for future kext &amp; OpenCore bootloader updates</li>
           </ul>
           <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v3.4-Sequoia-Tahoe/OpenCore-1.0.8-S540-Tahoe.zip">Tahoe ZIP</a>
-            <a class="btn btn-secondary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v3.4-Sequoia-Tahoe/OpenCore-1.0.8-S540-Sequoia.zip">Sequoia ZIP</a>
+            <a class="btn btn-primary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Sequoia.zip">Sequoia ZIP (Recommended)</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Tahoe.zip">Tahoe ZIP</a>
             <a class="btn btn-secondary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest" target="_blank" rel="noreferrer" data-i18n="all_assets">All Release Assets</a>
           </div>
         </div>
@@ -579,7 +579,7 @@
             </tr>
             <tr>
               <td>CPU &amp; EC</td>
-              <td colspan="2">Improved <code>CPUFriend</code> (<code>800 MHz</code>–<code>3.9 GHz</code>, <code>EPP 0x40</code>) · <code>LenSMC 1.1.0</code> · <code>WhateverGreen</code> (<code>-igfxblt igfxrpsc=1</code>)</td>
+              <td colspan="2">Improved <code>CPUFriend</code> (<code>800 MHz</code>–<code>3.9 GHz</code>, <code>EPP 0x40</code>) · <code>LenSMC 1.1.0</code> · <code>WhateverGreen</code> (clean <code>boot-args</code>)</td>
             </tr>
           </tbody>
         </table>
@@ -600,7 +600,7 @@
             <div class="spec-item"><div class="spec-k">Graphics</div><div class="spec-v">Intel UHD 620 (2048 MB · 00009B3E)</div></div>
             <div class="spec-item"><div class="spec-k">Wireless</div><div class="spec-v">Intel AX210 Wi-Fi &amp; Bluetooth</div></div>
             <div class="spec-item"><div class="spec-k">Audio</div><div class="spec-v">Synaptics CX8070 (layout-id 15)</div></div>
-            <div class="spec-item"><div class="spec-k">SMBIOS / SIP</div><div class="spec-v">MacBookPro16,2 · SIP 00000000</div></div>
+            <div class="spec-item"><div class="spec-k">SMBIOS</div><div class="spec-v">MacBookPro15,2 (Sequoia) / 16,2 (Tahoe)</div></div>
           </div>
           <p style="font-size:12.5px; color:var(--ink-muted);" data-i18n="hw_note">
             Not supported: fingerprint reader, built-in BayHubTech SD card reader.
@@ -625,6 +625,10 @@
         <h2 class="sec-title" data-i18n="apps_title">Companion Apps</h2>
       </div>
       <div class="apps-grid">
+        <a class="app-card" href="https://conradzn.github.io/Glyph/" target="_blank" rel="noreferrer">
+          <div class="app-name">Glyph</div>
+          <div class="app-desc" data-i18n="app_glyph">Bring macOS 27 icons to Sequoia (SIP-safe &amp; SSV).</div>
+        </a>
         <a class="app-card" href="https://conradzn.github.io/SharpScaler/" target="_blank" rel="noreferrer">
           <div class="app-name">SharpScaler</div>
           <div class="app-desc" data-i18n="app_ss">Native 2× HiDPI &amp; live Intel Pipe Scaler filters.</div>
@@ -678,18 +682,18 @@
       nav_apps: 'Aplikace',
       hero_1: 'macOS pro IdeaPad S540.',
       hero_2: 'Plné SIP. Bez OCLP.',
-      hero_sub: 'Připravené OpenCore EFI buildy pro macOS 15 Sequoia a macOS 26 Tahoe na Intel Core i3-8145U, UHD 620 a Intel AX210 — ověřeno přes ocvalidate (0 chyb).',
-      cta_tahoe: 'Stáhnout Tahoe EFI (v3.4)',
-      cta_sequoia: 'Stáhnout Sequoia EFI (v3.4)',
+      hero_sub: '<strong>4.0 Final</strong> OpenCore EFI buildy pro Lenovo IdeaPad S540-14IWL (i3-8145U, UHD 620, Intel AX210). <strong>Doporučen Sequoia build</strong> — notebook je na něm Lightning Fast i se zapnutým HiDPI! Chceš trochu UI z macOS 26/27? Stáhni <a href="https://conradzn.github.io/Glyph/" style="text-decoration:underline;">Glyph</a> a změň ikonky na macOS 27 z GitHubu. Tahoe je bohužel pomalejší, ale můžeš ho vyzkoušet.',
+      cta_tahoe: 'Stáhnout Tahoe EFI (4.0 Final)',
+      cta_sequoia: 'Stáhnout Sequoia EFI (4.0 Final · Doporučeno)',
       cta_nightly: 'Nightly / Dev (OC 1.0.9)',
       dl_label: 'Kanály',
-      dl_title: 'Stabilní Release & Nightly / Dev Buildy',
-      dl_desc: 'Pro běžný provoz zvol stabilní OpenCore 1.0.8 release, nebo stáhni nejnovější Dortania nightly/dev build přímo z repa (mimo Releases).',
-      stable_h: 'Stabilní Release · v3.4',
-      stable_1: 'Oficiální Acidanthera OpenCore <code>1.0.8</code> + kompletní 1.0.8 schéma (<code>ocvalidate</code> 0 chyb)',
-      stable_2: 'Vylepšený <code>CPUFriend</code> (800 MHz–3.9 GHz, <code>EPP 0x40</code>) a čisté produkční <code>boot-args</code>',
-      stable_3: '<code>SharpScaler.kext</code> v read-only režimu (<code>ssfilter</code> volitelný přes SharpScaler.app nebo boot-args)',
-      stable_4: 'Plné SIP (<code>00000000</code>), bez OCLP root patchů, funkční noční S3 spánek',
+      dl_title: '4.0 Final Release & Nightly / Dev Buildy',
+      dl_desc: 'EFI je ve finální fázi (4.0 Final) — dále bude aktualizováno jen podle nových kextů a OpenCore bootloaderu.',
+      stable_h: '4.0 Final Release',
+      stable_1: '<strong>Doporučen Sequoia build</strong> — notebook je na něm Lightning Fast i při použití nativního 2× HiDPI',
+      stable_2: 'Odstraněny oba nepotřebné staré iGPU <code>boot-args</code> (<code>-igfxblt</code> a <code>igfxrpsc=1</code>)',
+      stable_3: 'Tahoe je pomalejší (volitelně k vyzkoušení); pro vzhled macOS 26/27 na Sequoii použij <a href="https://conradzn.github.io/Glyph/" style="text-decoration:underline;">Glyph</a> a ikonky z GitHubu',
+      stable_4: 'EFI je ve <strong>Final</strong> fázi — aktualizace podle nových kextů a OpenCore bootloaderu',
       all_assets: 'Všechny soubory releasu',
       dev_h: 'Nightly / Dev Buildy',
       dev_1: 'Dortania nightly <code>OpenCore 1.0.9</code> (<code>85cfe71</code>) + 1.0.9 schéma (<code>ocvalidate</code> 0 chyb)',
@@ -709,6 +713,7 @@
       st_3: 'Při prvním bootu dej <code>Mezerník</code> → <strong>Reset NVRAM</strong> a po instalaci nastav noční S3 spánek:',
       apps_label: 'Ekosystém',
       apps_title: 'Doprovodné aplikace',
+      app_glyph: 'Změň ikonky na Sequoii do stylu macOS 27 z GitHubu.',
       app_ss: 'Nativní 2× HiDPI a živé Intel Pipe Scaler filtry.',
       app_len: 'Lenovo Fn+Q profily, 60% limit baterie a senzory.',
       app_aera: '0 ms uvolnění drag gesta na I2C trackpadu.',
