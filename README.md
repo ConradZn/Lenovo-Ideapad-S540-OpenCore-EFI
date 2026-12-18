@@ -51,7 +51,7 @@ Both builds share the same OpenCore `1.0.8` core (`Lilu`, `VirtualSMC`, `LenSMC`
 
 ## What works
 
-- **Graphics:** Intel UHD 620, full Metal acceleration, `2048 MB` VRAM, brightness control (clean `boot-args`, no legacy `-igfxblt`/`igfxrpsc=1` needed)
+- **Graphics:** Intel UHD 620, full Metal acceleration, Apple GuC firmware (`igfxfw=2`), `2048 MB` VRAM, brightness control (clean `boot-args`, no legacy `-igfxblt`/`igfxrpsc=1` needed)
 - **Display scaling:** Native 2× HiDPI (`1280×720` / `1344×756` / `1440×810`) via [SharpScaler](https://github.com/ConradZn/SharpScaler) — stays Lightning Fast on Sequoia!
 - **CPU & power:** Improved `CPUFriend` + `CPUFriendDataProvider` tuning for i3-8145U (`800 MHz` idle to `3.9 GHz` turbo, `EPP 0x40`), accurate battery status
 - **Lenovo EC:** [LenSMC](https://github.com/ConradZn/LenSMC) (`Fn+Q` thermal profiles, 60% battery conservation, Rapid Charge, FnLock, sensors)
