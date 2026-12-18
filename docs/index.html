@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>IdeaPad S540-14IWL — OpenCore EFI for macOS Sequoia & Tahoe</title>
-  <meta name="description" content="OpenCore 1.0.8 stable and 1.0.9-dev nightly EFI builds for macOS 15 Sequoia and macOS 26 Tahoe on Lenovo IdeaPad S540-14IWL (81ND). Full SIP, zero OCLP." />
+  <meta name="description" content="4.1 Final OpenCore 1.0.9-dev EFI builds for macOS 15 Sequoia and macOS 26 Tahoe on Lenovo IdeaPad S540-14IWL (81ND). Zero OCLP." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta name="theme-color" content="#090909" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -464,24 +464,21 @@
     <section class="hero" style="border-top:none;">
       <div class="eyebrow">
         <span class="dot"></span>
-        <span>Lenovo IdeaPad S540-14IWL (81ND) · OpenCore 1.0.8 &amp; 1.0.9-dev</span>
+        <span>Lenovo IdeaPad S540-14IWL (81ND) · OpenCore 1.0.9-dev · 4.1 Final</span>
       </div>
       <h1>
         <span data-i18n="hero_1">macOS on IdeaPad S540.</span>
         <span class="hero-grad" data-i18n="hero_2">Full SIP. Zero OCLP.</span>
       </h1>
       <p class="hero-sub" data-i18n="hero_sub">
-        <strong>4.0 Final</strong> OpenCore EFI builds for Lenovo IdeaPad S540-14IWL (i3-8145U, UHD 620, Intel AX210). <strong>Sequoia build recommended</strong> — Lightning Fast even with native HiDPI! Want macOS 26/27 UI icons on Sequoia? Grab <a href="https://conradzn.github.io/Glyph/" style="text-decoration:underline;">Glyph</a>. Tahoe is slower on UHD 620, still included to try.
+        <strong>4.1 Final</strong> OpenCore EFI builds for Lenovo IdeaPad S540-14IWL (i3-8145U, UHD 620, Intel AX210). <strong>Sequoia build recommended</strong> — Lightning Fast even with native HiDPI! Want macOS 26/27 UI icons on Sequoia? Grab <a href="https://conradzn.github.io/Glyph/" style="text-decoration:underline;">Glyph</a>. Tahoe is slower on UHD 620, still included to try.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Sequoia.zip">
-          <span data-i18n="cta_sequoia">Download Sequoia EFI (4.0 Final · Recommended)</span>
+        <a class="btn btn-primary" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.1-Final/OpenCore-1.0.9-dev-S540-Sequoia.zip">
+          <span data-i18n="cta_sequoia">Download Sequoia EFI (4.1 Final · Recommended)</span>
         </a>
-        <a class="btn btn-secondary" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Tahoe.zip">
-          <span data-i18n="cta_tahoe">Download Tahoe EFI (4.0 Final)</span>
-        </a>
-        <a class="btn btn-nightly" href="#downloads">
-          <span data-i18n="cta_nightly">Nightly / Dev (OC 1.0.9)</span>
+        <a class="btn btn-secondary" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.1-Final/OpenCore-1.0.9-dev-S540-Tahoe.zip">
+          <span data-i18n="cta_tahoe">Download Tahoe EFI (4.1 Final)</span>
         </a>
       </div>
       <div class="banner-frame">
@@ -491,48 +488,28 @@
 
     <section id="downloads">
       <div class="sec-head">
-        <div class="sec-label" data-i18n="dl_label">Channels</div>
-        <h2 class="sec-title" data-i18n="dl_title">Stable Releases &amp; Nightly / Dev Builds</h2>
+        <div class="sec-label" data-i18n="dl_label">Release</div>
+        <h2 class="sec-title" data-i18n="dl_title">4.1 Final Release</h2>
         <p class="sec-desc" data-i18n="dl_desc">
-          Pick the stable OpenCore 1.0.8 release for daily use, or grab the latest Dortania nightly/dev build directly from the repo (kept outside Releases).
+          Unified OpenCore 1.0.9-dev (f2b0aba) build with the latest kexts, Apple GuC + RPS GPU tuning, and 0 issues in ocvalidate.
         </p>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-top">
-            <h3 data-i18n="stable_h">4.0 Final Release</h3>
-            <span class="badge badge-stable">OpenCore 1.0.8 · Final</span>
-          </div>
-          <ul class="meta-list">
-            <li data-i18n="stable_1"><strong>Sequoia build recommended</strong> — Lightning Fast on S540 even with native 2× HiDPI enabled</li>
-            <li data-i18n="stable_2">Removed both unnecessary legacy iGPU <code>boot-args</code> (<code>-igfxblt</code> &amp; <code>igfxrpsc=1</code>)</li>
-            <li data-i18n="stable_3">Tahoe is slower on UHD 620 (still available); for macOS 26/27 icons on Sequoia, use <a href="https://conradzn.github.io/Glyph/" style="text-decoration:underline;">Glyph</a></li>
-            <li data-i18n="stable_4">EFI is now in <strong>Final</strong> stage — maintained for future kext &amp; OpenCore bootloader updates</li>
-          </ul>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Sequoia.zip">Sequoia ZIP (Recommended)</a>
-            <a class="btn btn-secondary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Tahoe.zip">Tahoe ZIP</a>
-            <a class="btn btn-secondary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest" target="_blank" rel="noreferrer" data-i18n="all_assets">All Release Assets</a>
-          </div>
+      <div class="card">
+        <div class="card-top">
+          <h3 data-i18n="stable_h">4.1 Final Release</h3>
+          <span class="badge badge-stable">OpenCore 1.0.9-dev · Final</span>
         </div>
-
-        <div class="card card-nightly">
-          <div class="card-top">
-            <h3 data-i18n="dev_h">Nightly / Dev Builds</h3>
-            <span class="badge badge-dev">OpenCore 1.0.9-dev · 85cfe71</span>
-          </div>
-          <ul class="meta-list">
-            <li data-i18n="dev_1">Dortania nightly <code>OpenCore 1.0.9</code> (<code>85cfe71</code>) + full 1.0.9 schema (<code>ocvalidate</code> 0 errors)</li>
-            <li data-i18n="dev_2">Updated kexts: <code>CPUFriend 1.3.1</code> (<code>30c7733</code>), <code>RestrictEvents 1.1.7</code> (<code>9265e78</code>)</li>
-            <li data-i18n="dev_3">Same sanitized placeholders, clean <code>boot-args</code>, and optional <code>ssfilter</code></li>
-            <li data-i18n="dev_4">Hosted in <code>nightly/</code> on <code>main</code> — intentionally kept separate from Releases</li>
-          </ul>
-          <div class="card-actions">
-            <a class="btn btn-nightly btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Tahoe.zip">Tahoe Nightly ZIP</a>
-            <a class="btn btn-secondary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Sequoia.zip">Sequoia Nightly ZIP</a>
-            <a class="btn btn-secondary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/tree/main/nightly" target="_blank" rel="noreferrer">nightly/</a>
-          </div>
+        <ul class="meta-list">
+          <li data-i18n="stable_1"><strong>Sequoia build recommended</strong> — Lightning Fast on S540 even with native 2× HiDPI enabled</li>
+          <li data-i18n="stable_2">Intel UHD 620 tuned with Apple GuC (<code>igfxfw=2</code>) + hardware RPS (<code>rps-control=1</code>) and clean <code>boot-args</code></li>
+          <li data-i18n="stable_3">Tahoe is slower on UHD 620 (still available); for macOS 26/27 icons on Sequoia, use <a href="https://conradzn.github.io/Glyph/" style="text-decoration:underline;">Glyph</a></li>
+          <li data-i18n="stable_4">Latest kexts (<code>VoodooI2C 2.9.1</code>, <code>Lilu 1.7.3</code>, <code>VirtualSMC 1.3.9</code>, <code>WhateverGreen 1.7.2</code>, <code>CPUFriend 1.3.1</code>, <code>RestrictEvents 1.1.7</code>), <code>PollAppleHotKeys = True</code> &amp; <code>3s</code> boot timeout</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.1-Final/OpenCore-1.0.9-dev-S540-Sequoia.zip">Sequoia ZIP (Recommended)</a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.1-Final/OpenCore-1.0.9-dev-S540-Tahoe.zip">Tahoe ZIP</a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest" target="_blank" rel="noreferrer" data-i18n="all_assets">All Release Assets</a>
         </div>
       </div>
     </section>
@@ -659,7 +636,6 @@
       <div class="footer-links">
         <a href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI" target="_blank" rel="noreferrer">Repository</a>
         <a href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases" target="_blank" rel="noreferrer">Releases</a>
-        <a href="https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/tree/main/nightly" target="_blank" rel="noreferrer">Nightly</a>
       </div>
     </div>
   </footer>
@@ -682,24 +658,18 @@
       nav_apps: 'Aplikace',
       hero_1: 'macOS pro IdeaPad S540.',
       hero_2: 'Plné SIP. Bez OCLP.',
-      hero_sub: '<strong>4.0 Final</strong> OpenCore EFI buildy pro Lenovo IdeaPad S540-14IWL (i3-8145U, UHD 620, Intel AX210). <strong>Doporučen Sequoia build</strong> — notebook je na něm Lightning Fast i se zapnutým HiDPI! Chceš trochu UI z macOS 26/27? Stáhni <a href="https://conradzn.github.io/Glyph/" style="text-decoration:underline;">Glyph</a> a změň ikonky na macOS 27 z GitHubu. Tahoe je bohužel pomalejší, ale můžeš ho vyzkoušet.',
-      cta_tahoe: 'Stáhnout Tahoe EFI (4.0 Final)',
-      cta_sequoia: 'Stáhnout Sequoia EFI (4.0 Final · Doporučeno)',
-      cta_nightly: 'Nightly / Dev (OC 1.0.9)',
-      dl_label: 'Kanály',
-      dl_title: '4.0 Final Release & Nightly / Dev Buildy',
-      dl_desc: 'EFI je ve finální fázi (4.0 Final) — dále bude aktualizováno jen podle nových kextů a OpenCore bootloaderu.',
-      stable_h: '4.0 Final Release',
+      hero_sub: '<strong>4.1 Final</strong> OpenCore EFI buildy pro Lenovo IdeaPad S540-14IWL (i3-8145U, UHD 620, Intel AX210). <strong>Doporučen Sequoia build</strong> — notebook je na něm Lightning Fast i se zapnutým HiDPI! Chceš trochu UI z macOS 26/27? Stáhni <a href="https://conradzn.github.io/Glyph/" style="text-decoration:underline;">Glyph</a> a změň ikonky na macOS 27 z GitHubu. Tahoe je bohužel pomalejší, ale můžeš ho vyzkoušet.',
+      cta_tahoe: 'Stáhnout Tahoe EFI (4.1 Final)',
+      cta_sequoia: 'Stáhnout Sequoia EFI (4.1 Final · Doporučeno)',
+      dl_label: 'Release',
+      dl_title: '4.1 Final Release',
+      dl_desc: 'Sjednocený OpenCore 1.0.9-dev (f2b0aba) build s nejnovějšími kexty, Apple GuC + RPS laděním GPU a 0 chybami v ocvalidate.',
+      stable_h: '4.1 Final Release',
       stable_1: '<strong>Doporučen Sequoia build</strong> — notebook je na něm Lightning Fast i při použití nativního 2× HiDPI',
-      stable_2: 'Odstraněny oba nepotřebné staré iGPU <code>boot-args</code> (<code>-igfxblt</code> a <code>igfxrpsc=1</code>)',
+      stable_2: 'Intel UHD 620 vyladěno přes Apple GuC (<code>igfxfw=2</code>) + hardwarové RPS (<code>rps-control=1</code>) a čisté <code>boot-args</code>',
       stable_3: 'Tahoe je pomalejší (volitelně k vyzkoušení); pro vzhled macOS 26/27 na Sequoii použij <a href="https://conradzn.github.io/Glyph/" style="text-decoration:underline;">Glyph</a> a ikonky z GitHubu',
-      stable_4: 'EFI je ve <strong>Final</strong> fázi — aktualizace podle nových kextů a OpenCore bootloaderu',
+      stable_4: 'Nejnovější kexty (<code>VoodooI2C 2.9.1</code>, <code>Lilu 1.7.3</code>, <code>VirtualSMC 1.3.9</code>, <code>WhateverGreen 1.7.2</code>, <code>CPUFriend 1.3.1</code>, <code>RestrictEvents 1.1.7</code>), <code>PollAppleHotKeys = True</code> a <code>3s</code> boot timeout',
       all_assets: 'Všechny soubory releasu',
-      dev_h: 'Nightly / Dev Buildy',
-      dev_1: 'Dortania nightly <code>OpenCore 1.0.9</code> (<code>85cfe71</code>) + 1.0.9 schéma (<code>ocvalidate</code> 0 chyb)',
-      dev_2: 'Aktualizované kexty: <code>CPUFriend 1.3.1</code> (<code>30c7733</code>), <code>RestrictEvents 1.1.7</code> (<code>9265e78</code>)',
-      dev_3: 'Stejné bezpečné placeholdery, čisté <code>boot-args</code> a volitelný <code>ssfilter</code>',
-      dev_4: 'Uloženo v <code>nightly/</code> na větvi <code>main</code> — odděleno od stabilních Releases',
       mat_label: 'Porovnání',
       mat_title: 'Sequoia vs Tahoe buildy',
       th_comp: 'Komponenta',

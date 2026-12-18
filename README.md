@@ -2,9 +2,9 @@
 
 # Lenovo IdeaPad S540-14IWL (81ND) — OpenCore EFI
 
-**[Project Page](https://conradzn.github.io/Lenovo-Ideapad-S540-OpenCore-EFI/)** · [4.1 Final Release (`v4.1-Final` · OC `1.0.9-dev`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) · [Nightly / Dev (`OC 1.0.9-dev`)](./nightly/)
+**[Project Page](https://conradzn.github.io/Lenovo-Ideapad-S540-OpenCore-EFI/)** · [4.1 Final Release (`v4.1-Final` · OC `1.0.9-dev`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest)
 
-Unified **4.1 Final** OpenCore `1.0.9-dev` (`f2b0aba`) + latest Dortania nightly kext builds for **macOS 15 Sequoia** *(Recommended)* and **macOS 26 Tahoe** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
+Unified **4.1 Final** OpenCore `1.0.9-dev` (`f2b0aba`) EFI builds for **macOS 15 Sequoia** *(Recommended)* and **macOS 26 Tahoe** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
 No OCLP root patching, validated with `ocvalidate 1.0.9` (0 issues) on real hardware.
 
 > **Recommended: macOS 15 Sequoia Build (`4.0 Final`)**  
@@ -15,14 +15,13 @@ No OCLP root patching, validated with `ocvalidate 1.0.9` (0 issues) on real hard
 > **Maintenance Status — 4.0 Final**  
 > This EFI has reached its **Final** stage (`4.0 Final`). Going forward, it will only be updated for new kext releases and new OpenCore bootloader versions.
 
-- **4.1 Final (`v4.1-Final` · OC `1.0.9-dev` + latest nightly kexts):** [Sequoia EFI — Recommended](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.1-Final/OpenCore-1.0.9-dev-S540-Sequoia.zip) · [Tahoe EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.1-Final/OpenCore-1.0.9-dev-S540-Tahoe.zip)
-- **Direct mirror (`nightly/`):** [Sequoia](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Sequoia.zip) · [Tahoe](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Tahoe.zip)
+- **4.1 Final (`v4.1-Final` · OC `1.0.9-dev`):** [Sequoia EFI — Recommended](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.1-Final/OpenCore-1.0.9-dev-S540-Sequoia.zip) · [Tahoe EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.1-Final/OpenCore-1.0.9-dev-S540-Tahoe.zip)
 
 ---
 
 ## What's new in 4.1 Final
 
-- **Unified latest OpenCore & Nightly Kexts (`2026-12-18`):** Updated both Sequoia and Tahoe builds to **OpenCore `1.0.9-dev` (`f2b0aba`)**, `VoodooI2C 2.9.1` (`f8371ef`), `Lilu 1.7.3`, `VirtualSMC 1.3.9`, `WhateverGreen 1.7.2`, `AppleALC 1.9.9`, `CPUFriend 1.3.1`, `RestrictEvents 1.1.7`, `NVMeFix 1.1.4`, `BrcmPatchRAM 2.7.3`, `VoodooPS2 2.3.8`, `ECEnabler 1.0.6`, and `BrightnessKeys 1.0.4` (`ocvalidate 1.0.9`: 0 issues).
+- **Unified latest OpenCore & Kexts (`2026-12-18`):** Updated both Sequoia and Tahoe builds to **OpenCore `1.0.9-dev` (`f2b0aba`)**, `VoodooI2C 2.9.1` (`f8371ef`), `Lilu 1.7.3`, `VirtualSMC 1.3.9`, `WhateverGreen 1.7.2`, `AppleALC 1.9.9`, `CPUFriend 1.3.1`, `RestrictEvents 1.1.7`, `NVMeFix 1.1.4`, `BrcmPatchRAM 2.7.3`, `VoodooPS2 2.3.8`, `ECEnabler 1.0.6`, and `BrightnessKeys 1.0.4` (`ocvalidate 1.0.9`: 0 issues).
 - **Intel UHD 620 GuC + RPS tuning:** Added Apple GuC (`igfxfw = 02000000`) and full hardware GPU clock scaling (`rps-control = 01000000`) in `DeviceProperties` while keeping `boot-args` completely clean.
 - **Faster & cleaner boot:** Enabled `PollAppleHotKeys = True` (native Mac boot shortcuts) and shortened picker `Timeout` to `3s`.
 - **Glyph SSV ready:** Sequoia build ships with `csr-active-config = 03080000` so you can customize system & Finder icons with macOS 27 icon packs right away via [Glyph](https://github.com/ConradZn/Glyph) *(set `csr-active-config = 00000000` in `config.plist` if you prefer Full SIP enabled)*.
@@ -31,9 +30,9 @@ No OCLP root patching, validated with `ocvalidate 1.0.9` (0 issues) on real hard
 
 ## Builds
 
-Both builds share the same OpenCore `1.0.8` core (`Lilu`, `VirtualSMC`, `LenSMC`, `WhateverGreen`, `CPUFriend`, `VoodooI2C`, `VoodooPS2`, overnight S3 sleep & RTC patches). Pick the one that matches your macOS version:
+Both builds share the same OpenCore `1.0.9-dev` core (`Lilu`, `VirtualSMC`, `LenSMC`, `WhateverGreen`, `CPUFriend`, `VoodooI2C`, `VoodooPS2`, overnight S3 sleep & RTC patches). Pick the one that matches your macOS version:
 
-| | `OpenCore-1.0.8-S540-Sequoia.zip` *(Recommended)* | `OpenCore-1.0.8-S540-Tahoe.zip` *(Optional)* |
+| | `OpenCore-1.0.9-dev-S540-Sequoia.zip` *(Recommended)* | `OpenCore-1.0.9-dev-S540-Tahoe.zip` *(Optional)* |
 | :--- | :--- | :--- |
 | **macOS** | **macOS 15 Sequoia (`24.x`) — Lightning Fast + full-speed HiDPI** | macOS 26 Tahoe (`25.x`) — slower UI on UHD 620 |
 | **SMBIOS** | `MacBookPro15,2` | `MacBookPro16,2` |
