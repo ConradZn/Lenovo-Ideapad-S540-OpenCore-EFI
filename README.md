@@ -231,3 +231,21 @@ Built specifically for this setup and other macOS machines:
 - `CPUFriend` (`1.3.0`) + `CPUFriendDataProvider` (`1.0.2`), `USBMap-Sequoia` / `USBMap-Tahoe`, `NVMeFix` (`1.1.4`), `BrightnessKeys` (`1.0.4`), `VoodooPS2Controller` (`2.3.8`), `VoodooI2C` (`2.9.1`) + `VoodooI2CHID`
 
 </details>
+
+---
+
+## Credits
+
+Huge thanks to the open-source Hackintosh community and maintainers whose projects make this EFI possible:
+
+- **[Apple](https://www.apple.com)** for macOS
+- **[Acidanthera](https://github.com/acidanthera)** for [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg), [Lilu](https://github.com/acidanthera/Lilu), [VirtualSMC](https://github.com/acidanthera/VirtualSMC), [WhateverGreen](https://github.com/acidanthera/WhateverGreen), [AppleALC](https://github.com/acidanthera/AppleALC), [CPUFriend](https://github.com/acidanthera/CPUFriend), [NVMeFix](https://github.com/acidanthera/NVMeFix), [BrightnessKeys](https://github.com/acidanthera/BrightnessKeys), [BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) (`BlueToolFixup`), [RestrictEvents](https://github.com/acidanthera/RestrictEvents), and [VoodooPS2](https://github.com/acidanthera/VoodooPS2)
+- **[OpenIntelWireless](https://github.com/OpenIntelWireless)** for [itlwm / AirportItlwm](https://github.com/OpenIntelWireless/itlwm) and [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware)
+- **[retropineaple](https://github.com/retropineaple/ForbiddenItlwm)** for `ForbiddenItlwm` & `BTLEAdvFixup` (native AWDL AirDrop on Sequoia)
+- **[laobamac](https://github.com/laobamac)** for `SimpleHDA` and `AirportItlwm` Tahoe WCL support
+- **[VoodooI2C](https://github.com/VoodooI2C/VoodooI2C)** for I2C precision trackpad drivers (`VoodooI2C` & `VoodooI2CHID`)
+- **[1Revenger1](https://github.com/1Revenger1/ECEnabler)** for `ECEnabler`
+- **[zhen-zen](https://github.com/zhen-zen/YogaSMC)** for `YogaSMC` (upstream base for [LenSMC](https://github.com/ConradZn/LenSMC))
+- **[corpnewt](https://github.com/corpnewt)** for [USBMap](https://github.com/corpnewt/USBMap), [CPUFriendFriend](https://github.com/corpnewt/CPUFriendFriend), and [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS)
+- **[Dortania](https://dortania.github.io/OpenCore-Install-Guide/)** for the OpenCore Install Guide and nightly builds
+- **[ic005k](https://github.com/ic005k/OCAuxiliaryTools)** for `OCAuxiliaryTools`
