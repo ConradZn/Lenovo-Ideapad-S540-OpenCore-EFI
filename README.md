@@ -23,7 +23,7 @@ No OCLP root patching, validated with `ocvalidate 1.0.9` (0 issues) on real hard
 
 - **Unified latest OpenCore & Kexts (`2026-12-18`):** Updated both Sequoia and Tahoe builds to **OpenCore `1.0.9-dev` (`f2b0aba`)**, `VoodooI2C 2.9.1` (`f8371ef`), `Lilu 1.7.3`, `VirtualSMC 1.3.9`, `WhateverGreen 1.7.2`, `AppleALC 1.9.9`, `CPUFriend 1.3.1`, `RestrictEvents 1.1.7`, `NVMeFix 1.1.4`, `BrcmPatchRAM 2.7.3`, `VoodooPS2 2.3.8`, `ECEnabler 1.0.6`, and `BrightnessKeys 1.0.4` (`ocvalidate 1.0.9`: 0 issues).
 - **Intel UHD 620 GuC + RPS tuning:** Added Apple GuC (`igfxfw = 02000000`) and full hardware GPU clock scaling (`rps-control = 01000000`) in `DeviceProperties` while keeping `boot-args` completely clean.
-- **Faster & cleaner boot:** Enabled `PollAppleHotKeys = True` (native Mac boot shortcuts) and shortened picker `Timeout` to `3s`.
+- **Faster & cleaner boot:** Enabled `HideAuxiliary = True` (clean bootpicker showing only macOS; press `Spacebar` for Recovery / Reset NVRAM), `PollAppleHotKeys = True`, and `5s` picker `Timeout`.
 - **Glyph SSV ready:** Sequoia build ships with `csr-active-config = 03080000` so you can customize system & Finder icons with macOS 27 icon packs right away via [Glyph](https://github.com/ConradZn/Glyph) *(set `csr-active-config = 00000000` in `config.plist` if you prefer Full SIP enabled)*.
 
 ---
