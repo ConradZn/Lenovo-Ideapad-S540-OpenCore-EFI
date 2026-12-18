@@ -2,13 +2,29 @@
 
 # Lenovo IdeaPad S540-14IWL (81ND) — OpenCore EFI
 
-**[Project Page](https://conradzn.github.io/Lenovo-Ideapad-S540-OpenCore-EFI/)** · [Stable Release (`v3.4` · OC `1.0.8`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) · [Nightly / Dev (`OC 1.0.9-dev`)](./nightly/)
+**[Project Page](https://conradzn.github.io/Lenovo-Ideapad-S540-OpenCore-EFI/)** · [4.0 Final Release (`v4.0-Final` · OC `1.0.8`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) · [Nightly / Dev (`OC 1.0.9-dev`)](./nightly/)
 
-OpenCore `1.0.8` *(stable)* and `1.0.9-dev` *(nightly)* EFI builds for **macOS 15 Sequoia** and **macOS 26 Tahoe** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
-No OCLP root patching, full SIP enabled (`00000000`), tested on real hardware with `ocvalidate` (0 errors).
+OpenCore `1.0.8` **4.0 Final** EFI builds for **macOS 15 Sequoia** *(Recommended)* and **macOS 26 Tahoe** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
+No OCLP root patching, validated on real hardware with OpenCore `1.0.8`.
 
-- **Stable (`v3.4` · OC `1.0.8`):** [Sequoia EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v3.4-Sequoia-Tahoe/OpenCore-1.0.8-S540-Sequoia.zip) · [Tahoe EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v3.4-Sequoia-Tahoe/OpenCore-1.0.8-S540-Tahoe.zip)
-- **Nightly / Dev (`OC 1.0.9-dev` `85cfe71` · `CPUFriend 1.3.1` · `RestrictEvents 1.1.7`):** [Sequoia Nightly](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Sequoia.zip) · [Tahoe Nightly](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Tahoe.zip) *(kept in [`nightly/`](./nightly/), outside Releases)*
+> **Recommended: macOS 15 Sequoia Build (`4.0 Final`)**  
+> This laptop is **Lightning Fast** on the **Sequoia** build — you can even enable native 2× **HiDPI** scaling (via [SharpScaler](https://github.com/ConradZn/SharpScaler)) and the laptop stays just as fast and responsive.  
+> **macOS 26 Tahoe** is unfortunately noticeably slower on Intel UHD 620, though the Tahoe build is still included if you want to try it.  
+> Want a touch of the **macOS 26/27 UI** while keeping Sequoia's speed? Download **[Glyph](https://github.com/ConradZn/Glyph)** and apply **macOS 27 icons from GitHub**!
+
+> **Maintenance Status — 4.0 Final**  
+> This EFI has reached its **Final** stage (`4.0 Final`). Going forward, it will only be updated for new kext releases and new OpenCore bootloader versions.
+
+- **4.0 Final (`v4.0-Final` · OC `1.0.8`):** [Sequoia EFI — Recommended](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Sequoia.zip) · [Tahoe EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v4.0-Final/OpenCore-1.0.8-S540-Tahoe.zip)
+- **Nightly / Dev (`OC 1.0.9-dev` · `CPUFriend 1.3.1` · `RestrictEvents 1.1.7`):** [Sequoia Nightly](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Sequoia.zip) · [Tahoe Nightly](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/raw/main/nightly/OpenCore-1.0.9-dev-S540-Tahoe.zip) *(kept in [`nightly/`](./nightly/), outside Releases)*
+
+---
+
+## What's new in 4.0 Final
+
+- **Cleaner `boot-args`:** Removed both unnecessary legacy iGPU flags (`-igfxblt` and `igfxrpsc=1`).
+- **Lightning-Fast Sequoia build:** Built directly from the verified daily-driver Sequoia EFI (`MacBookPro15,2` SMBIOS) with smooth native HiDPI performance.
+- **Glyph SSV ready:** Sequoia build ships with `csr-active-config = 03080000` so you can customize system & Finder icons with macOS 27 icon packs right away via [Glyph](https://github.com/ConradZn/Glyph) *(set `csr-active-config = 00000000` in `config.plist` if you prefer Full SIP enabled)*.
 
 ---
 
@@ -16,9 +32,11 @@ No OCLP root patching, full SIP enabled (`00000000`), tested on real hardware wi
 
 Both builds share the same OpenCore `1.0.8` core (`Lilu`, `VirtualSMC`, `LenSMC`, `WhateverGreen`, `CPUFriend`, `VoodooI2C`, `VoodooPS2`, overnight S3 sleep & RTC patches). Pick the one that matches your macOS version:
 
-| | `OpenCore-1.0.8-S540-Sequoia.zip` | `OpenCore-1.0.8-S540-Tahoe.zip` |
+| | `OpenCore-1.0.8-S540-Sequoia.zip` *(Recommended)* | `OpenCore-1.0.8-S540-Tahoe.zip` *(Optional)* |
 | :--- | :--- | :--- |
-| **macOS** | macOS 15 Sequoia (`24.x`) — faster UI on UHD 620 | macOS 26 Tahoe (`25.x`) |
+| **macOS** | **macOS 15 Sequoia (`24.x`) — Lightning Fast + full-speed HiDPI** | macOS 26 Tahoe (`25.x`) — slower UI on UHD 620 |
+| **SMBIOS** | `MacBookPro15,2` | `MacBookPro16,2` |
+| **boot-args** | `-ibtcompatbeta itlwm_he=1 -btleadv` | `-ibtcompatbeta itlwm_he=1` |
 | **Wi-Fi** | [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) (`v0.7.0-beta.3`, native AWDL AirDrop) | `AirportItlwm` (`v2.4.0` WCL, `en0`) |
 | **Bluetooth** | `IntelBluetoothFirmware` + `BlueToolFixup` + `BTLEAdvFixup` (`-btleadv`) | `IntelBluetoothFirmware` + `BlueToolFixup` + `IntelBTPatcher` |
 | **Audio** | Native `AppleHDA` + `AppleALC` (`layout-id = 15`) | `AppleALC` + `SimpleHDA` (`MinKernel 25.0.0`) |
@@ -33,8 +51,8 @@ Both builds share the same OpenCore `1.0.8` core (`Lilu`, `VirtualSMC`, `LenSMC`
 
 ## What works
 
-- **Graphics:** Intel UHD 620, full Metal acceleration, `2048 MB` VRAM, `igfxrpsc=1` fullscreen video fix, brightness control
-- **Display scaling:** Native 2× HiDPI (`1280×720` recommended for UHD 620, plus `1344×756` / `1440×810`) via [SharpScaler](https://github.com/ConradZn/SharpScaler)
+- **Graphics:** Intel UHD 620, full Metal acceleration, `2048 MB` VRAM, brightness control (clean `boot-args`, no legacy `-igfxblt`/`igfxrpsc=1` needed)
+- **Display scaling:** Native 2× HiDPI (`1280×720` / `1344×756` / `1440×810`) via [SharpScaler](https://github.com/ConradZn/SharpScaler) — stays Lightning Fast on Sequoia!
 - **CPU & power:** Improved `CPUFriend` + `CPUFriendDataProvider` tuning for i3-8145U (`800 MHz` idle to `3.9 GHz` turbo, `EPP 0x40`), accurate battery status
 - **Lenovo EC:** [LenSMC](https://github.com/ConradZn/LenSMC) (`Fn+Q` thermal profiles, 60% battery conservation, Rapid Charge, FnLock, sensors)
 - **Wireless:** Intel AX210 Wi-Fi and Bluetooth (no OCLP required; after deep S3 sleep, BT takes ~15s to reload firmware)
@@ -58,14 +76,14 @@ Both builds share the same OpenCore `1.0.8` core (`Lilu`, `VirtualSMC`, `LenSMC`
 ### 2. USB & Serial Numbers
 
 1. Create a macOS installer USB using `macrecovery.py` (Wi-Fi works inside Recovery) or `createinstallmedia`.
-2. Download the Sequoia or Tahoe ZIP from [Releases](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) and copy the `EFI` folder to your USB's EFI partition.
-3. Open `EFI/OC/config.plist` in [OCAuxiliaryTools](https://github.com/ic005k/OCAuxiliaryTools) or GenSMBIOS, go to `PlatformInfo → Generic`, keep **`MacBookPro16,2`**, and generate your own `SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM`.
+2. Download the **Sequoia** *(Recommended)* or Tahoe ZIP from [Releases](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) and copy the `EFI` folder to your USB's EFI partition.
+3. Open `EFI/OC/config.plist` in [OCAuxiliaryTools](https://github.com/ic005k/OCAuxiliaryTools) or GenSMBIOS, go to `PlatformInfo → Generic`, keep **`MacBookPro15,2`** *(Sequoia)* or **`MacBookPro16,2`** *(Tahoe)*, and generate your own `SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM`.
 
 ### 3. Boot
 
 Press `F12` on startup, boot from USB, press `Spacebar` → **Reset NVRAM** once, then install macOS onto an APFS / GUID partition. After installation, copy the same `EFI` folder to the internal SSD's EFI partition.
 
-*(To show only macOS in the boot menu afterwards, set `Misc → Boot → HideAuxiliary = true` and `Misc → Security → ScanPolicy = 257`. Leave `ScanPolicy = 0` or `1793` if dual-booting Windows.)*
+*(Sequoia 4.0 Final ships with `HideAuxiliary = true` and `ScanPolicy = 17760515`. Press `Spacebar` at the OpenCore picker to reveal Reset NVRAM or Recovery, and set `ScanPolicy = 0` if you dual-boot other OSes on unusual filesystems.)*
 
 ---
 
@@ -77,9 +95,9 @@ Press `F12` on startup, boot from USB, press `Spacebar` → **Reset NVRAM** once
 sudo pmset -a hibernatemode 0 womp 0 standby 0 autopoweroff 0 powernap 0 proximitywake 0 tcpkeepalive 0
 ```
 
-### 2. Native HiDPI scaling
+### 2. Native HiDPI scaling *(Stays Lightning Fast on Sequoia)*
 
-Download `SharpScaler-2.2.0-App.zip` from [Releases](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest), open **SharpScaler**, click **Install HiDPI**, reboot once, and pick **`1280×720` (`HW PIPE 2×`)** (or `1344×756` / `1440×810`).
+Download `SharpScaler-2.2.0-App.zip` from [Releases](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest), open **SharpScaler**, click **Install HiDPI**, reboot once, and pick **`1280×720`** or **`1344×756` (`HW PIPE 2×`)** (or `1440×810`).
 
 <details>
 <summary>Manual display override (without SharpScaler.app)</summary>
@@ -127,7 +145,11 @@ Reboot once, then pick your HiDPI resolution in **System Settings → Displays**
 
 </details>
 
-### 3. Bluetooth stability on 8 GB RAM *(Tahoe)*
+### 3. macOS 26/27 look on Sequoia *(Optional)*
+
+Want a touch of the macOS 26/27 visual style without sacrificing Sequoia's speed? Download **[Glyph](https://github.com/ConradZn/Glyph/releases/latest)** and apply **macOS 27 icons from GitHub** (works out of the box with Sequoia 4.0 Final's SSV configuration, or via SIP-safe mode!).
+
+### 4. Bluetooth stability on 8 GB RAM *(Tahoe)*
 
 <details>
 <summary>Optional LaunchAgent to prevent <code>bluetoothd</code> disconnects on 8 GB RAM</summary>
@@ -168,6 +190,7 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 
 Built specifically for this setup and other macOS machines:
 
+- **[Glyph](https://conradzn.github.io/Glyph/)** — switch your Sequoia icons to macOS 27 style (SIP-safe & 1-click SSV bulk icon packs)
 - **[SharpScaler](https://conradzn.github.io/SharpScaler/)** — native HiDPI installer & live Intel Pipe Scaler filters
 - **[LenSMC](https://conradzn.github.io/LenSMC/)** — Lenovo thermal profiles (`Fn+Q`), 60% battery cap, sensors & Fn HUD
 - **[Aera](https://conradzn.github.io/Aera/)** — 0 ms trackpad double-tap drag release
@@ -186,12 +209,12 @@ Built specifically for this setup and other macOS machines:
 | :--- | :--- |
 | **Model / BIOS** | Lenovo IdeaPad S540-14IWL (`81ND`, `LNVNB161216`, `AHCN28WW V2.05`) |
 | **CPU** | Intel Core i3-8145U (Whiskey Lake-U, 2C/4T, `800 MHz`–`3.9 GHz`) |
-| **iGPU** | Intel UHD Graphics 620 (`8086:3EA0`, 1920×1080 @ 60 Hz, `00009B3E`, `-igfxblt igfxrpsc=1`) |
+| **iGPU** | Intel UHD Graphics 620 (`8086:3EA0`, 1920×1080 @ 60 Hz, `00009B3E`) |
 | **Audio** | Intel Cannon Point-LP (`8086:9DC8`) + Synaptics CX8070 (`layout-id = 15`) |
 | **Wi-Fi / BT** | Intel AX210 (`8086:2725`) + Intel Bluetooth (`8087:0032` on `HS10`) |
 | **Storage** | SK Hynix NVMe SSD (`AHCI`) |
 | **Input / Cam** | I2C HID Precision Touchpad (`MSFT0001`), PS/2 keyboard, USB webcam (`HS06`) |
-| **SMBIOS / SIP** | `MacBookPro16,2` · `csr-active-config = 00000000` |
+| **SMBIOS / SIP** | `MacBookPro15,2` (Sequoia) / `MacBookPro16,2` (Tahoe) · `csr-active-config = 03080000` (Sequoia) / `00000000` (Tahoe) |
 
 ### ACPI SSDTs
 `SSDT-PLUG.aml`, `SSDT-AWAC.aml`, `SSDT-EC-USBX.aml`, `SSDT-PNLF.aml`, `SSDT-XOSI.aml`, `SSDT-SBUS-MCHC.aml`, `SSDT-GPRW.aml`
