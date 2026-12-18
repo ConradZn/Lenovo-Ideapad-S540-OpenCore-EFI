@@ -57,7 +57,7 @@ Both builds share the same OpenCore `1.0.8` core (`Lilu`, `VirtualSMC`, `LenSMC`
 - **Lenovo EC:** [LenSMC](https://github.com/ConradZn/LenSMC) (`Fn+Q` thermal profiles, 60% battery conservation, Rapid Charge, FnLock, sensors)
 - **Wireless:** Intel AX210 Wi-Fi and Bluetooth (no OCLP required; after deep S3 sleep, BT takes ~15s to reload firmware)
 - **Audio:** Speakers, mic, and headphone jack (`layout-id = 15`)
-- **Input:** I2C precision trackpad with gestures, internal keyboard, brightness and Fn keys
+- **Input:** I2C precision trackpad with native GPIO interrupt mode (`SSDT-TPAD.aml`, Pin `0x38`) and full gestures, internal keyboard, brightness and Fn keys
 - **Sleep & USB:** Overnight S3 sleep (`SSDT-GPRW` + RTC wake patch), 9-port USB map, webcam
 
 **Not supported:** Fingerprint reader, built-in BayHubTech SD card reader.
@@ -217,7 +217,7 @@ Built specifically for this setup and other macOS machines:
 | **SMBIOS / SIP** | `MacBookPro15,2` (Sequoia) / `MacBookPro16,2` (Tahoe) · `csr-active-config = 03080000` (Sequoia) / `00000000` (Tahoe) |
 
 ### ACPI SSDTs
-`SSDT-PLUG.aml`, `SSDT-AWAC.aml`, `SSDT-EC-USBX.aml`, `SSDT-PNLF.aml`, `SSDT-XOSI.aml`, `SSDT-SBUS-MCHC.aml`, `SSDT-GPRW.aml`
+`SSDT-PLUG.aml`, `SSDT-AWAC.aml`, `SSDT-EC-USBX.aml`, `SSDT-PNLF.aml`, `SSDT-XOSI.aml`, `SSDT-SBUS-MCHC.aml`, `SSDT-GPRW.aml`, `SSDT-TPAD.aml`
 
 ### Drivers
 `OpenRuntime.efi`, `OpenCanopy.efi` (`Flavours-OSX26`), `HfsPlus.efi`, `ResetNvramEntry.efi`
