@@ -122,24 +122,12 @@
       text-align: center;
     }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--hairline);
-      background: var(--surface);
+      display: block;
       font-family: var(--font-mono);
       font-size: 12px;
+      letter-spacing: 0.02em;
       color: var(--ink-secondary);
-      margin-bottom: 22px;
-    }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      display: inline-block;
+      margin-bottom: 18px;
     }
     .hero h1 {
       font-size: clamp(2.4rem, 1.4rem + 3.8vw, 4.4rem);
@@ -152,10 +140,7 @@
     }
     .hero-grad {
       display: block;
-      background: linear-gradient(110deg, #FFFFFF 0%, #D4E4FF 42%, #E4DBFF 75%, #F4E3D6 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: rgba(255, 255, 255, 0.68);
     }
     .hero-sub {
       margin: 20px auto 0;
@@ -463,7 +448,6 @@
   <main class="wrap">
     <section class="hero" style="border-top:none;">
       <div class="eyebrow">
-        <span class="dot"></span>
         <span>Lenovo IdeaPad S540-14IWL (81ND) · OpenCore 1.0.9-dev · v5.0</span>
       </div>
       <h1>
