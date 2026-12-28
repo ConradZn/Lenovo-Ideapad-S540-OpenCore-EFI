@@ -18,7 +18,7 @@ No OCLP root patching, verified on real hardware.
 
 ## What's new in v5.0
 
-- **Skalea (`v1.0.48`) built-in by default (Tahoe):** Added `Skalea.kext v1.0.48` (`MinKernel 25.0.0`, `Enabled: true`) for true 1:1 native-framebuffer fractional scaling (`1920×1080` → `1707×960` → `1600×900` → `1536×864` → `1440×810` → `1344×756` → `1280×720` → `1200×675` → `1097×617` → `1024×576`) with full WindowServer, Metal, Liquid Glass, Dock, and Chromium/Electron support — plus `Skalea.app` (PrismUI 3 Studio & Menu Bar control in 16 languages) included in the release.
+- **Skalea (`v1.0.48`) built-in by default (Tahoe):** Added `Skalea.kext v1.0.48` (`MinKernel 25.0.0`, `Enabled: true`) for true 1:1 native-framebuffer fractional scaling (`1920×1080` → `1707×960` → `1600×900` → `1536×864` → `1440×810` → `1344×756` → `1280×720` → `1200×675` → `1097×617` → `1024×576`) with full WindowServer, Metal, Liquid Glass, Dock, and Chromium/Electron support — plus `Skalea.app` (Native macOS 26 Liquid Glass Studio & Menu Bar control in 16 languages) included in the release.
 - **SharpScaler removed:** Removed `SharpScaler.kext` from both Tahoe and Sequoia EFI builds and configs.
 - **Clean OpenCore bootpicker:** Both builds ship with `HideAuxiliary = True` (bootpicker shows only macOS; press `Spacebar` for Recovery and Reset NVRAM), `PollAppleHotKeys = True`, and `5s` picker `Timeout`.
 - **Unified OpenCore `1.0.9-dev` (`e1340b5`) & latest kexts:** `VoodooI2C 2.9.1`, `Lilu 1.7.3`, `VirtualSMC 1.3.9`, `WhateverGreen 1.7.2`, `AppleALC 1.9.9`, `CPUFriend 1.3.1`, `RestrictEvents 1.1.7`, `NVMeFix 1.1.4`, `BrcmPatchRAM 2.7.3`, `VoodooPS2 2.3.8`, `ECEnabler 1.0.6`, and `BrightnessKeys 1.0.4`.
@@ -151,7 +151,7 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 
 Built specifically for this setup and other macOS machines:
 
-- **[Skalea](https://conradzn.github.io/Skalea/)** — first-ever native 1:1 non-Retina fractional HiDPI scaler for macOS (zero 2× upscaling, PrismUI 3 Studio & Menu Bar in 16 languages)
+- **[Skalea](https://conradzn.github.io/Skalea/)** — first-ever native 1:1 non-Retina fractional HiDPI scaler for macOS (zero 2× upscaling, Native macOS 26 Liquid Glass Studio & Menu Bar in 16 languages)
 - **[Glyph](https://conradzn.github.io/Glyph/)** — switch your Sequoia icons to macOS 27 style (SIP-safe & 1-click SSV bulk icon packs)
 - **[LenSMC](https://conradzn.github.io/LenSMC/)** — Lenovo thermal profiles (`Fn+Q`), 60% battery cap, sensors & Fn HUD
 - **[Aera](https://conradzn.github.io/Aera/)** — 0 ms trackpad double-tap drag release
