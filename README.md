@@ -39,7 +39,7 @@ Both builds share the same OpenCore `1.0.9-dev` core (`Lilu`, `VirtualSMC`, `Len
 | **Display Scaler** | **[Skalea](https://conradzn.github.io/Skalea/) `v1.0.48` (`MinKernel 25.0.0`, default ON)** | Standard macOS display modes |
 | **Wi-Fi** | `AirportItlwm` (`v2.4.0` WCL, `en1`, warm-reboot kernel patches) + `NullEthernet` (`en0` built-in) | [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) (`v0.7.0-beta.3`, native AWDL AirDrop) |
 | **Bluetooth** | `IntelBluetoothFirmware` + `BlueToolFixup` + `IntelBTPatcher` | `IntelBluetoothFirmware` + `BlueToolFixup` + `BTLEAdvFixup` (`-btleadv`) |
-| **Audio** | `AppleALC` + `SimpleHDA` (`MinKernel 25.0.0`) | Native `AppleHDA` + `AppleALC` (`layout-id = 15`) |
+| **Audio** | `AppleALC` + `SimpleHDA` (`MinKernel 25.0.0`) | Native `AppleHDA` + `AppleALC` (`layout-id = 21`) |
 | **USB Map** | `USBMap-Tahoe.kext` (9 ports, `25.x+`) | `USBMap-Sequoia.kext` (9 ports, `24.x`) |
 | **Bootpicker** | `HideAuxiliary = True` · `Timeout = 5s` (`Space` = Recovery/NVRAM) | `HideAuxiliary = True` · `Timeout = 5s` (`Space` = Recovery/NVRAM) |
 
@@ -56,7 +56,7 @@ Both builds share the same OpenCore `1.0.9-dev` core (`Lilu`, `VirtualSMC`, `Len
 - **CPU & power:** Improved `CPUFriend` + `CPUFriendDataProvider` tuning for i3-8145U (`800 MHz` idle to `3.9 GHz` turbo, `EPP 0x20`), accurate battery status
 - **Lenovo EC:** [LenSMC](https://conradzn.github.io/LenSMC/) (`Fn+Q` thermal profiles, 60% battery conservation, Rapid Charge, FnLock, sensors)
 - **Wireless:** Intel AX210 Wi-Fi and Bluetooth (no OCLP required; after deep S3 sleep, BT takes ~15s to reload firmware)
-- **Audio:** Speakers, mic, and headphone jack (`layout-id = 15`)
+- **Audio:** Speakers, mic, and headphone jack (`layout-id = 21` — separate Internal Mic & combo-jack Line In)
 - **Input:** I2C precision trackpad with gestures, internal keyboard, brightness and Fn keys
 - **Sleep & USB:** Overnight S3 sleep (`SSDT-GPRW` + RTC wake patch), 9-port USB map, webcam
 
@@ -171,7 +171,7 @@ Built specifically for this setup and other macOS machines:
 | **Model / BIOS** | Lenovo IdeaPad S540-14IWL (`81ND`, `LNVNB161216`, `AHCN28WW V2.05`) |
 | **CPU** | Intel Core i3-8145U (Whiskey Lake-U, 2C/4T, `800 MHz`–`3.9 GHz`) |
 | **iGPU** | Intel UHD Graphics 620 (`8086:3EA0`, 1920×1080 @ 60 Hz, `00009B3E`) |
-| **Audio** | Intel Cannon Point-LP (`8086:9DC8`) + Synaptics CX8070 (`layout-id = 15`) |
+| **Audio** | Intel Cannon Point-LP (`8086:9DC8`) + Synaptics CX8070 (`layout-id = 21`) |
 | **Wi-Fi / BT** | Intel AX210 (`8086:2725`) + Intel Bluetooth (`8087:0032` on `HS10`) |
 | **Storage** | SK Hynix NVMe SSD (`AHCI`) |
 | **Input / Cam** | I2C HID Precision Touchpad (`MSFT0001`), PS/2 keyboard, USB webcam (`HS06`) |
