@@ -145,6 +145,24 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.local.warmbluetoot
 
 </details>
 
+### 5. PrintScreen (`PrtSc`) for screenshots *(Optional)*
+
+<details>
+<summary>Bind the <code>PrtSc</code> key (<code>F13</code> via VoodooPS2Keyboard) to native macOS screenshots</summary>
+
+- **`PrtSc`** — select area & save to file (`Cmd+Shift+4`; press `Space` for window capture)
+- **`Ctrl + PrtSc`** — select area & copy to clipboard (`Cmd+Ctrl+Shift+4`)
+- **`Shift + PrtSc`** — open Screenshot & recording toolbar (`Cmd+Shift+5`)
+
+```bash
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 30 '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>105</integer><integer>8388608</integer></array><key>type</key><string>standard</string></dict></dict>'
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 31 '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>105</integer><integer>8650752</integer></array><key>type</key><string>standard</string></dict></dict>'
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 184 '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>105</integer><integer>8519680</integer></array><key>type</key><string>standard</string></dict></dict>'
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+```
+
+</details>
+
 ---
 
 ## Companion apps
