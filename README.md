@@ -2,25 +2,29 @@
 
 # Lenovo IdeaPad S540-14IWL (81ND) — OpenCore EFI
 
-**[Project Page](https://conradzn.github.io/Lenovo-Ideapad-S540-OpenCore-EFI/)** · [v5.1 Release (`v5.1` · OC `1.0.9-dev`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) · **[Skalea 1:1 Scaler](https://conradzn.github.io/Skalea/)**
+**[Project Page](https://conradzn.github.io/Lenovo-Ideapad-S540-OpenCore-EFI/)** · [v5.2 Release (`v5.2` · OC `1.0.9`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) · **[Skalea 1:1 Scaler](https://conradzn.github.io/Skalea/)**
 
-Unified **v5.1** OpenCore `1.0.9-dev` (`e1340b5`) EFI builds for **macOS 26 Tahoe** *(with **[Skalea](https://conradzn.github.io/Skalea/)** `v1.0.54` native 1:1 non-Retina scaler built-in by default — zero app required)* and **macOS 15 Sequoia** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
+Unified **v5.2** OpenCore `1.0.9` (`e1340b5`) EFI builds for **macOS 26 Tahoe** *(with **[Skalea](https://conradzn.github.io/Skalea/)** `v1.0.54` native 1:1 non-Retina scaler built-in by default — zero app required)* and **macOS 15 Sequoia** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
 No OCLP root patching, verified on real hardware.
 
-> **New in v5.1 — [Skalea](https://conradzn.github.io/Skalea/) `v1.0.54` (Zero App Required) + Combo-Jack Mic Fix**  
+> **New in v5.2 — [Skalea](https://conradzn.github.io/Skalea/) `v1.0.54` (Zero App Required) + Combo-Jack Mic Fix**  
 > Built-in **`Skalea.kext v1.0.54`** unlocks Apple's **native 5-tile System Settings → Displays picker** (*Larger Text · — · Default · — · More Space*) right out of the box with no companion app required, crisp SwiftUI / System Settings text, smooth resolution transitions without black wallpaper strips, and fixed intermittent Finder / Liquid Glass clipping.  
 > Also includes `AppleALC layout-id = 21` (separate Internal Mic & combo-jack Line In) and an updated **macOS 15 Sequoia** build — pair Sequoia with **[Glyph](https://conradzn.github.io/Glyph/)** to apply **macOS 27 icons** in one click.
 
-- **v5.1 (`v5.1` · OC `1.0.9-dev`):** [Tahoe EFI (Skalea `v1.0.54` Default)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v5.1/OpenCore-1.0.9-dev-S540-Tahoe.zip) · [Sequoia EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v5.1/OpenCore-1.0.9-dev-S540-Sequoia.zip)
+- **v5.2 (`v5.2` · OC `1.0.9`):** [Tahoe EFI (Skalea `v1.0.54` Default)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v5.2/OpenCore-1.0.9-S540-Tahoe.zip) · [Sequoia EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v5.2/OpenCore-1.0.9-S540-Sequoia.zip)
 
 ---
 
-## What's new in v5.1
+## What's new in v5.2
+
+- **Official stable OpenCore `1.0.9`:** Upgraded from `1.0.9-dev` to the official `1.0.9` release (`RebuildAppleMemoryMap`, `SyncRuntimePermissions`, `AppleRtcRam`, and `OpenCanopy` fixes; `ocvalidate` 0 issues on both builds).
+- **`VoodooI2C` (`dc1d2df`) sleep/wakeup fix:** Includes upstream PR #606 (*recover from a wakeup missed before transfer sleeps*), preventing unresponsive I2C touchpad after sleep/wake.
+- **`SimpleHDA 1.0.3` (Tahoe):** Updated from `1.0.2` to `1.0.3` (adds embedded AppleALC/VoodooHDA backends while keeping full external `AppleALC` `layout-id = 21` compatibility).
 
 - **Skalea updated to `v1.0.54` (Tahoe, zero app required):** Unlocks macOS's native 5-tile Retina scaling picker right inside **System Settings → Displays** (`1440×810 @ 1.33×` centered as *Default*), crisp SwiftUI / System Settings text (`CGDrawingLayer` & `RBDrawingLayer`), smooth resolution transitions without black wallpaper strips (`CoreDisplay` fade-in settle), Safari 1px seam fix, Apple Music `1.125×` crash fix, Save overwrite dialog fix, and fixed intermittent Finder / Liquid Glass window clipping.
 - **Combo-jack microphone fix (`layout-id = 21`):** Switched Synaptics CX8070 `AppleALC` layout-id from `15` to `21` in both Tahoe and Sequoia builds for separate Internal Mic and combo-jack Line In.
 - **Clean OpenCore bootpicker:** Both builds ship with `HideAuxiliary = True` (bootpicker shows only macOS; press `Spacebar` for Recovery and Reset NVRAM), `PollAppleHotKeys = True`, and `5s` picker `Timeout`.
-- **Unified OpenCore `1.0.9-dev` (`e1340b5`) & latest kexts:** `VoodooI2C 2.9.1`, `Lilu 1.7.3`, `VirtualSMC 1.3.9`, `WhateverGreen 1.7.2`, `AppleALC 1.9.9`, `CPUFriend 1.3.1`, `RestrictEvents 1.1.7`, `NVMeFix 1.1.4`, `BrcmPatchRAM 2.7.3`, `VoodooPS2 2.3.8`, `ECEnabler 1.0.6`, and `BrightnessKeys 1.0.4`.
+- **Unified OpenCore `1.0.9` (`e1340b5`) & latest kexts:** `VoodooI2C 2.9.1 (dc1d2df)`, `Lilu 1.7.3`, `VirtualSMC 1.3.9`, `WhateverGreen 1.7.2`, `AppleALC 1.9.9`, `CPUFriend 1.3.1`, `RestrictEvents 1.1.7`, `NVMeFix 1.1.4`, `BrcmPatchRAM 2.7.3`, `VoodooPS2 2.3.8`, `ECEnabler 1.0.6`, and `BrightnessKeys 1.0.4`.
 - **iServices (iMessage/FaceTime) & warm-reboot fixes (Tahoe):** `NullEthernet.kext` + `SSDT-RMNE.aml` (`en0` built-in Ethernet), `UpdateSMBIOSMode = Create` (`CustomSMBIOSGuid = False`) + `AdviseFeatures = True`, `FadtEnableReset = True`, and 2 `AirportItlwm 2.4.0` kernel patches eliminating `ItlIwx::intrFilter` warm-reboot panics.
 - **Intel UHD 620 GuC + RPS tuning:** Apple GuC (`igfxfw = 02000000`) + hardware GPU clock scaling (`rps-control = 01000000`) in `DeviceProperties` with clean `boot-args`.
 
@@ -28,9 +32,9 @@ No OCLP root patching, verified on real hardware.
 
 ## Builds
 
-Both builds share the same OpenCore `1.0.9-dev` core (`Lilu`, `VirtualSMC`, `LenSMC`, `WhateverGreen`, `CPUFriend`, `VoodooI2C`, `VoodooPS2`, overnight S3 sleep & RTC patches). Pick the one that matches your macOS version:
+Both builds share the same OpenCore `1.0.9` core (`Lilu`, `VirtualSMC`, `LenSMC`, `WhateverGreen`, `CPUFriend`, `VoodooI2C`, `VoodooPS2`, overnight S3 sleep & RTC patches). Pick the one that matches your macOS version:
 
-| | `OpenCore-1.0.9-dev-S540-Tahoe.zip` | `OpenCore-1.0.9-dev-S540-Sequoia.zip` |
+| | `OpenCore-1.0.9-S540-Tahoe.zip` | `OpenCore-1.0.9-S540-Sequoia.zip` |
 | :--- | :--- | :--- |
 | **macOS** | **macOS 26 Tahoe (`25.x`) — Native 1:1 Skalea scaling** | **macOS 15 Sequoia (`24.x`) — Lightning Fast** |
 | **SMBIOS** | `MacBookPro16,2` | `MacBookPro15,2` |
@@ -75,14 +79,14 @@ Both builds share the same OpenCore `1.0.9-dev` core (`Lilu`, `VirtualSMC`, `Len
 ### 2. USB & Serial Numbers
 
 1. Create a macOS installer USB using `macrecovery.py` (Wi-Fi works inside Recovery) or `createinstallmedia`.
-2. Download the **Tahoe** or **Sequoia** ZIP from [Releases (`v5.1`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) and copy the `EFI` folder to your USB's EFI partition.
+2. Download the **Tahoe** or **Sequoia** ZIP from [Releases (`v5.2`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) and copy the `EFI` folder to your USB's EFI partition.
 3. Open `EFI/OC/config.plist` in [OCAuxiliaryTools](https://github.com/ic005k/OCAuxiliaryTools) or GenSMBIOS, go to `PlatformInfo → Generic`, keep **`MacBookPro16,2`** *(Tahoe)* or **`MacBookPro15,2`** *(Sequoia)*, and generate your own `SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM`.
 
 ### 3. Boot
 
 Press `F12` on startup, boot from USB, press `Spacebar` → **Reset NVRAM** once, then install macOS onto an APFS / GUID partition. After installation, copy the same `EFI` folder to the internal SSD's EFI partition.
 
-*(Both v5.1 builds ship with `HideAuxiliary = true` and `Timeout = 5s` — only macOS is shown by default; press `Spacebar` at the OpenCore picker to reveal Recovery and Reset NVRAM.)*
+*(Both v5.2 builds ship with `HideAuxiliary = true` and `Timeout = 5s` — only macOS is shown by default; press `Spacebar` at the OpenCore picker to reveal Recovery and Reset NVRAM.)*
 
 ---
 
@@ -96,7 +100,7 @@ sudo pmset -a hibernatemode 0 womp 0 standby 0 autopoweroff 0 powernap 0 proximi
 
 ### 2. Native 1:1 Fractional Scaling with Skalea *(Default on Tahoe)*
 
-`Skalea.kext v1.0.54` is already installed and enabled by default in the Tahoe `v5.1` EFI — **no app required**:
+`Skalea.kext v1.0.54` is already installed and enabled by default in the Tahoe `v5.2` EFI — **no app required**:
 
 1. Open **System Settings → Displays** and choose from Apple's native 5-tile Retina picker (*Larger Text · — · Default (`1440×810` @ `1.33×`) · — · More Space*).
 2. Recommended text clarity setting on non-Retina 1080p panels:
@@ -203,7 +207,7 @@ Built specifically for this setup and other macOS machines:
 ### Kexts
 - `Lilu` (`1.7.3`), `VirtualSMC` (`1.3.9`), `SMCProcessor`, `SMCBatteryManager`
 - `LenSMC` (`1.1.0`), `WhateverGreen` (`1.7.2`), **`Skalea` (`1.0.54`, Tahoe default)**
-- `AppleALC` (`1.9.9`) + `SimpleHDA` (`1.0.2`, Tahoe only)
+- `AppleALC` (`1.9.9`) + `SimpleHDA` (`1.0.3`, Tahoe only)
 - Tahoe wireless: `AirportItlwm` (`2.4.0` WCL), `IntelBluetoothFirmware` (`2.5.0`), `IntelBTPatcher` (`2.5.0`), `BlueToolFixup` (`2.7.3`)
 - Sequoia wireless: `ForbiddenItlwm` (`0.7.0-beta.3`), `BTLEAdvFixup` (`0.9.12`), `IntelBluetoothFirmware` (`2.5.0`), `BlueToolFixup` (`2.7.3`)
 - `CPUFriend` (`1.3.1`) + `CPUFriendDataProvider` (`1.0.2`), `USBMap-Tahoe` / `USBMap-Sequoia`, `NVMeFix` (`1.1.4`), `BrightnessKeys` (`1.0.4`), `VoodooPS2Controller` (`2.3.8`), `VoodooI2C` (`2.9.1`) + `VoodooI2CHID`
