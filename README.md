@@ -2,27 +2,26 @@
 
 # Lenovo IdeaPad S540-14IWL (81ND) — OpenCore EFI
 
-**[Project Page](https://conradzn.github.io/Lenovo-Ideapad-S540-OpenCore-EFI/)** · [v5.0 Release (`v5.0` · OC `1.0.9-dev`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) · **[Skalea 1:1 Scaler](https://conradzn.github.io/Skalea/)**
+**[Project Page](https://conradzn.github.io/Lenovo-Ideapad-S540-OpenCore-EFI/)** · [v5.1 Release (`v5.1` · OC `1.0.9-dev`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) · **[Skalea 1:1 Scaler](https://conradzn.github.io/Skalea/)**
 
-Unified **v5.0** OpenCore `1.0.9-dev` (`e1340b5`) EFI builds for **macOS 26 Tahoe** *(with **[Skalea](https://conradzn.github.io/Skalea/)** native 1:1 non-Retina scaler built-in by default)* and **macOS 15 Sequoia** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
+Unified **v5.1** OpenCore `1.0.9-dev` (`e1340b5`) EFI builds for **macOS 26 Tahoe** *(with **[Skalea](https://conradzn.github.io/Skalea/)** `v1.0.54` native 1:1 non-Retina scaler built-in by default — zero app required)* and **macOS 15 Sequoia** on the Lenovo IdeaPad S540-14IWL (`81ND`).  
 No OCLP root patching, verified on real hardware.
 
-> **New in v5.0 — Native 1:1 Non-Retina Scaling with [Skalea](https://conradzn.github.io/Skalea/)**  
-> `SharpScaler` has been removed and replaced by **[Skalea](https://conradzn.github.io/Skalea/)** (`Skalea.kext v1.0.48`, enabled by default on Tahoe) — the **first-ever native 1:1 non-Retina fractional HiDPI scaler for macOS**.  
-> Unlike classic 2× HiDPI that forces an oversized `2880×1620` virtual buffer and crushes Intel UHD 620, **Skalea** renders fractional UI (`1.125×`–`1.875×`, e.g. `1440×810` or `1280×720`) directly into the panel's physical `1920×1080` pixels with **0% upscaling** and up to **68% less GPU load** — making macOS 26 Tahoe crisp and smooth on the S540!  
-> Prefer **macOS 15 Sequoia** for maximum raw speed? The Sequoia build is also updated in `v5.0` — and with **[Glyph](https://conradzn.github.io/Glyph/)** you can apply **macOS 27 icons** on Sequoia in one click.
+> **New in v5.1 — [Skalea](https://conradzn.github.io/Skalea/) `v1.0.54` (Zero App Required) + Combo-Jack Mic Fix**  
+> Built-in **`Skalea.kext v1.0.54`** unlocks Apple's **native 5-tile System Settings → Displays picker** (*Larger Text · — · Default · — · More Space*) right out of the box with no companion app required, crisp SwiftUI / System Settings text, smooth resolution transitions without black wallpaper strips, and fixed intermittent Finder / Liquid Glass clipping.  
+> Also includes `AppleALC layout-id = 21` (separate Internal Mic & combo-jack Line In) and an updated **macOS 15 Sequoia** build — pair Sequoia with **[Glyph](https://conradzn.github.io/Glyph/)** to apply **macOS 27 icons** in one click.
 
-- **v5.0 (`v5.0` · OC `1.0.9-dev`):** [Tahoe EFI (Skalea 1:1 Default)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v5.0/OpenCore-1.0.9-dev-S540-Tahoe.zip) · [Sequoia EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v5.0/OpenCore-1.0.9-dev-S540-Sequoia.zip) · [Skalea.app (`v1.0.48`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v5.0/Skalea-v1.0.48-App.zip)
+- **v5.1 (`v5.1` · OC `1.0.9-dev`):** [Tahoe EFI (Skalea `v1.0.54` Default)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v5.1/OpenCore-1.0.9-dev-S540-Tahoe.zip) · [Sequoia EFI](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/download/v5.1/OpenCore-1.0.9-dev-S540-Sequoia.zip)
 
 ---
 
-## What's new in v5.0
+## What's new in v5.1
 
-- **Skalea (`v1.0.48`) built-in by default (Tahoe):** Added `Skalea.kext v1.0.48` (`MinKernel 25.0.0`, `Enabled: true`) for true 1:1 native-framebuffer fractional scaling (`1920×1080` → `1707×960` → `1600×900` → `1536×864` → `1440×810` → `1344×756` → `1280×720` → `1200×675` → `1097×617` → `1024×576`) with full WindowServer, Metal, Liquid Glass, Dock, and Chromium/Electron support — plus `Skalea.app` (Native macOS 26 Liquid Glass Studio & Menu Bar control in 16 languages) included in the release.
-- **SharpScaler removed:** Removed `SharpScaler.kext` from both Tahoe and Sequoia EFI builds and configs.
+- **Skalea updated to `v1.0.54` (Tahoe, zero app required):** Unlocks macOS's native 5-tile Retina scaling picker right inside **System Settings → Displays** (`1440×810 @ 1.33×` centered as *Default*), crisp SwiftUI / System Settings text (`CGDrawingLayer` & `RBDrawingLayer`), smooth resolution transitions without black wallpaper strips (`CoreDisplay` fade-in settle), Safari 1px seam fix, Apple Music `1.125×` crash fix, Save overwrite dialog fix, and fixed intermittent Finder / Liquid Glass window clipping.
+- **Combo-jack microphone fix (`layout-id = 21`):** Switched Synaptics CX8070 `AppleALC` layout-id from `15` to `21` in both Tahoe and Sequoia builds for separate Internal Mic and combo-jack Line In.
 - **Clean OpenCore bootpicker:** Both builds ship with `HideAuxiliary = True` (bootpicker shows only macOS; press `Spacebar` for Recovery and Reset NVRAM), `PollAppleHotKeys = True`, and `5s` picker `Timeout`.
 - **Unified OpenCore `1.0.9-dev` (`e1340b5`) & latest kexts:** `VoodooI2C 2.9.1`, `Lilu 1.7.3`, `VirtualSMC 1.3.9`, `WhateverGreen 1.7.2`, `AppleALC 1.9.9`, `CPUFriend 1.3.1`, `RestrictEvents 1.1.7`, `NVMeFix 1.1.4`, `BrcmPatchRAM 2.7.3`, `VoodooPS2 2.3.8`, `ECEnabler 1.0.6`, and `BrightnessKeys 1.0.4`.
-- **iServices (iMessage/FaceTime) & warm-reboot fixes (Tahoe):** Added `NullEthernet.kext` + `SSDT-RMNE.aml` (`en0` built-in Ethernet), switched to `UpdateSMBIOSMode = Create` (`CustomSMBIOSGuid = False`) + `AdviseFeatures = True`, enabled `FadtEnableReset = True` (fixes SK Hynix NVMe warm-reboot prohibited sign), and added 2 `AirportItlwm 2.4.0` kernel patches eliminating `ItlIwx::intrFilter` warm-reboot panics.
+- **iServices (iMessage/FaceTime) & warm-reboot fixes (Tahoe):** `NullEthernet.kext` + `SSDT-RMNE.aml` (`en0` built-in Ethernet), `UpdateSMBIOSMode = Create` (`CustomSMBIOSGuid = False`) + `AdviseFeatures = True`, `FadtEnableReset = True`, and 2 `AirportItlwm 2.4.0` kernel patches eliminating `ItlIwx::intrFilter` warm-reboot panics.
 - **Intel UHD 620 GuC + RPS tuning:** Apple GuC (`igfxfw = 02000000`) + hardware GPU clock scaling (`rps-control = 01000000`) in `DeviceProperties` with clean `boot-args`.
 
 ---
@@ -36,7 +35,7 @@ Both builds share the same OpenCore `1.0.9-dev` core (`Lilu`, `VirtualSMC`, `Len
 | **macOS** | **macOS 26 Tahoe (`25.x`) — Native 1:1 Skalea scaling** | **macOS 15 Sequoia (`24.x`) — Lightning Fast** |
 | **SMBIOS** | `MacBookPro16,2` | `MacBookPro15,2` |
 | **boot-args** | `-ibtcompatbeta itlwm_he=1` | `-ibtcompatbeta itlwm_he=1 -btleadv` |
-| **Display Scaler** | **[Skalea](https://conradzn.github.io/Skalea/) `v1.0.48` (`MinKernel 25.0.0`, default ON)** | Standard macOS display modes |
+| **Display Scaler** | **[Skalea](https://conradzn.github.io/Skalea/) `v1.0.54` (`MinKernel 25.0.0`, default ON)** | Standard macOS display modes |
 | **Wi-Fi** | `AirportItlwm` (`v2.4.0` WCL, `en1`, warm-reboot kernel patches) + `NullEthernet` (`en0` built-in) | [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) (`v0.7.0-beta.3`, native AWDL AirDrop) |
 | **Bluetooth** | `IntelBluetoothFirmware` + `BlueToolFixup` + `IntelBTPatcher` | `IntelBluetoothFirmware` + `BlueToolFixup` + `BTLEAdvFixup` (`-btleadv`) |
 | **Audio** | `AppleALC` + `SimpleHDA` (`MinKernel 25.0.0`) | Native `AppleHDA` + `AppleALC` (`layout-id = 21`) |
@@ -76,14 +75,14 @@ Both builds share the same OpenCore `1.0.9-dev` core (`Lilu`, `VirtualSMC`, `Len
 ### 2. USB & Serial Numbers
 
 1. Create a macOS installer USB using `macrecovery.py` (Wi-Fi works inside Recovery) or `createinstallmedia`.
-2. Download the **Tahoe** or **Sequoia** ZIP from [Releases (`v5.0`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) and copy the `EFI` folder to your USB's EFI partition.
+2. Download the **Tahoe** or **Sequoia** ZIP from [Releases (`v5.1`)](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) and copy the `EFI` folder to your USB's EFI partition.
 3. Open `EFI/OC/config.plist` in [OCAuxiliaryTools](https://github.com/ic005k/OCAuxiliaryTools) or GenSMBIOS, go to `PlatformInfo → Generic`, keep **`MacBookPro16,2`** *(Tahoe)* or **`MacBookPro15,2`** *(Sequoia)*, and generate your own `SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM`.
 
 ### 3. Boot
 
 Press `F12` on startup, boot from USB, press `Spacebar` → **Reset NVRAM** once, then install macOS onto an APFS / GUID partition. After installation, copy the same `EFI` folder to the internal SSD's EFI partition.
 
-*(Both v5.0 builds ship with `HideAuxiliary = true` and `Timeout = 5s` — only macOS is shown by default; press `Spacebar` at the OpenCore picker to reveal Recovery and Reset NVRAM.)*
+*(Both v5.1 builds ship with `HideAuxiliary = true` and `Timeout = 5s` — only macOS is shown by default; press `Spacebar` at the OpenCore picker to reveal Recovery and Reset NVRAM.)*
 
 ---
 
@@ -97,14 +96,14 @@ sudo pmset -a hibernatemode 0 womp 0 standby 0 autopoweroff 0 powernap 0 proximi
 
 ### 2. Native 1:1 Fractional Scaling with Skalea *(Default on Tahoe)*
 
-`Skalea.kext v1.0.48` is already installed and enabled by default in the Tahoe `v5.0` EFI:
+`Skalea.kext v1.0.54` is already installed and enabled by default in the Tahoe `v5.1` EFI — **no app required**:
 
-1. Download **`Skalea-v1.0.48-App.zip`** from [Releases](https://github.com/ConradZn/Lenovo-Ideapad-S540-OpenCore-EFI/releases/latest) *(or [conradzn.github.io/Skalea](https://conradzn.github.io/Skalea/))* and drag **`Skalea.app`** to `/Applications/`.
-2. If macOS warns about an unsigned app, run:
+1. Open **System Settings → Displays** and choose from Apple's native 5-tile Retina picker (*Larger Text · — · Default (`1440×810` @ `1.33×`) · — · More Space*).
+2. Recommended text clarity setting on non-Retina 1080p panels:
    ```bash
-   xattr -cr /Applications/Skalea.app
+   defaults -currentHost write -g AppleFontSmoothing -int 1
    ```
-3. Launch **Skalea** and pick your preferred 1:1 fractional resolution (e.g. **`1440×810` @ `1.33×`** or **`1280×720` @ `1.50×`**) — a 10-second confirmation popup lets you safely keep or revert with `Esc`.
+3. Optional: if you want 1-click Diagnostics export or a one-click sRGB ColorSync fix, grab `Skalea.app` from [conradzn.github.io/Skalea](https://conradzn.github.io/Skalea/).
 
 ### 3. macOS 26/27 look on Sequoia *(Optional)*
 
@@ -169,7 +168,7 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 184 '<di
 
 Built specifically for this setup and other macOS machines:
 
-- **[Skalea](https://conradzn.github.io/Skalea/)** — first-ever native 1:1 non-Retina fractional HiDPI scaler for macOS (zero 2× upscaling, Native macOS 26 Liquid Glass Studio & Menu Bar in 16 languages)
+- **[Skalea](https://conradzn.github.io/Skalea/)** — first-ever native 1:1 non-Retina fractional HiDPI scaler for macOS (zero 2× upscaling, native 5-tile System Settings → Displays picker, zero app required)
 - **[Glyph](https://conradzn.github.io/Glyph/)** — switch your Sequoia icons to macOS 27 style (SIP-safe & 1-click SSV bulk icon packs)
 - **[LenSMC](https://conradzn.github.io/LenSMC/)** — Lenovo thermal profiles (`Fn+Q`), 60% battery cap, sensors & Fn HUD
 - **[Aera](https://conradzn.github.io/Aera/)** — 0 ms trackpad double-tap drag release
@@ -203,7 +202,7 @@ Built specifically for this setup and other macOS machines:
 
 ### Kexts
 - `Lilu` (`1.7.3`), `VirtualSMC` (`1.3.9`), `SMCProcessor`, `SMCBatteryManager`
-- `LenSMC` (`1.1.0`), `WhateverGreen` (`1.7.2`), **`Skalea` (`1.0.48`, Tahoe default)**
+- `LenSMC` (`1.1.0`), `WhateverGreen` (`1.7.2`), **`Skalea` (`1.0.54`, Tahoe default)**
 - `AppleALC` (`1.9.9`) + `SimpleHDA` (`1.0.2`, Tahoe only)
 - Tahoe wireless: `AirportItlwm` (`2.4.0` WCL), `IntelBluetoothFirmware` (`2.5.0`), `IntelBTPatcher` (`2.5.0`), `BlueToolFixup` (`2.7.3`)
 - Sequoia wireless: `ForbiddenItlwm` (`0.7.0-beta.3`), `BTLEAdvFixup` (`0.9.12`), `IntelBluetoothFirmware` (`2.5.0`), `BlueToolFixup` (`2.7.3`)
